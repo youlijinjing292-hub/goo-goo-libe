@@ -1,0 +1,103 @@
+---
+import Character from './Character.astro';
+import Icon from './Icon.astro';
+import AddressText from './AddressText.astro';
+import MapLink from './MapLink.astro';
+import { site, telHref, isConfigured } from '../lib/site';
+const year = new Date().getFullYear();
+const sns = [
+  { label: 'X（旧Twitter）', href: site.social.x },
+  { label: 'Facebook', href: site.social.facebook },
+  { label: 'Instagram', href: site.social.instagram },
+  { label: 'LINE公式アカウント', href: isConfigured(site.social.line) ? site.social.line : site.social.lineNewsPath },
+];
+---
+<footer class="site-footer">
+  <div class="wrap site-footer__grid">
+    <section class="nap" aria-labelledby="footer-org">
+      <h2 id="footer-org" class="nap__name">【{site.orgShortName}事務局】</h2>
+      <p class="nap__addr"><Icon name="pin" size={22} /> <AddressText /></p>
+      <p class="nap__note small">{site.address.mapNote}</p>
+      <p class="nap__map"><MapLink>Googleマップで場所を見る（2-19-11）</MapLink></p>
+      <p class="nap__tel num">
+        <Icon name="phone" size={22} /> TEL：<a href={telHref(site.tel)}>{site.tel}</a>／FAX：{site.fax}
+      </p>
+    </section>
+
+    <section aria-labelledby="footer-links">
+      <h2 id="footer-links" class="footer-h">ご案内</h2>
+      <ul class="footer-links">
+        <li><a href="/access/">アクセス</a></li>
+        <li><a href="/contact/">お問い合わせ</a></li>
+        <li><a href="/government/">行政の方へ</a></li>
+        <li><a href="/faq/">よくある質問</a></li>
+        <li><a href="/news/">お知らせ</a></li>
+        <li><a href="/reports/">活動レポート</a></li>
+        <li><a href="/events/">イベント情報</a></li>
+        <li><a href="/about/media/">メディア掲載・助成の実績</a></li>
+      </ul>
+      <h2 class="footer-h">SNS</h2>
+      <ul class="footer-links footer-links--sns">
+        {sns.map((s) => <li><a href={s.href} rel={/^https?:/.test(s.href) ? 'noopener' : undefined}>{s.label}</a></li>)}
+      </ul>
+    </section>
+
+    <section aria-labelledby="footer-support">
+      <h2 id="footer-support" class="footer-h">助成・ご協賛</h2>
+      <p class="small">
+        <a href={site.grantNotice.url} rel="noopener">{site.grantNotice.title}</a>
+      </p>
+      <p class="small">{site.grantNotice.text}</p>
+      {site.sponsors.map((s) => (
+        <p class="sponsor small">{s.label}：<img src={s.logo} alt={s.name} width="130" height="50" loading="lazy" decoding="async" /></p>
+      ))}
+    </section>
+  </div>
+
+  <div class="wrap site-footer__bottom">
+    <ul class="rules">
+      <li><a href="/privacy/">個人情報保護方針</a></li>
+      <li><a href="/privacy/disclosure/">個人情報開示の手続き</a></li>
+      <li><a href="/link/">リンクについて</a></li>
+    </ul>
+    <p class="copy small">© {year} {site.orgName}　Copyright © All Right Reserved.</p>
+  </div>
+
+  <!-- 演出⑦：ページの下半分で、画面の右端からキャラクターが覗く「うえへ」ボタン -->
+  <div class="to-top-clip">
+    <a href="#top" id="to-top" class="to-top" aria-label="ページのいちばん上へ">
+      <span class="to-top__char" aria-hidden="true"><Character width={44} /></span>
+      <span class="to-top__label hand">うえへ</span>
+    </a>
+  </div>
+</footer>
+
+<style>
+  .site-footer { margin-top: var(--space-6); border-top: var(--stroke) solid var(--line); background: var(--paper-2); padding: var(--space-4) 0 calc(var(--space-4) + 70px); }
+  .site-footer__grid { display: grid; gap: var(--space-3); }
+  .nap__name { font-size: 1.05rem; margin-bottom: 0.4em; }
+  .nap p { margin: 0 0 0.4em; }
+  .nap__addr, .nap__tel { display: flex; align-items: center; gap: 0.4em; flex-wrap: wrap; }
+  .nap__addr { flex-wrap: nowrap; }
+  .footer-h { font-size: 0.95rem; margin: 0.5em 0 0.4em; }
+  .footer-links { list-style: none; padding: 0; margin: 0 0 0.6em; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.15rem 1rem; font-size: 0.92rem; }
+  .sponsor img { vertical-align: middle; background: var(--white); border: 1px solid rgba(0,0,0,.1); border-radius: 4px; }
+  .site-footer__bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem 1rem; margin-top: var(--space-3); padding-top: var(--space-2); border-top: 2px dashed rgba(30, 27, 25, 0.3); }
+  .rules { list-style: none; display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; padding: 0; margin: 0; font-size: 0.9rem; }
+  .copy { margin: 0; width: 100%; }
+  @media (min-width: 900px) { .site-footer__grid { grid-template-columns: 1.3fr 1fr 1fr; } .site-footer { padding-bottom: var(--space-4); } }
+
+  /* 画面の右端で切り抜く枠（ボタンが画面外にはみ出して、ページが横にずれないように） */
+  .to-top-clip { position: fixed; right: 0; bottom: 84px; z-index: 45; width: 80px; height: 120px; overflow: hidden; pointer-events: none; }
+  @media (min-width: 900px) { .to-top-clip { bottom: 24px; } }
+  .to-top {
+    position: absolute; right: 0; bottom: 0; display: grid; justify-items: center; width: 76px; pointer-events: auto;
+    color: var(--ink); text-decoration: none;
+    transform: translateX(110%); transition: transform 300ms var(--ease-bounce), opacity 200ms;
+  }
+  .to-top.is-shown { transform: translateX(28%); }
+  .to-top:hover, .to-top:focus-visible { transform: translateX(6%); color: var(--ink); text-decoration: none; }
+  .to-top__char { display: block; width: 44px; filter: drop-shadow(2px 3px 0 rgba(30, 27, 25, 0.18)); }
+  .to-top__label { margin-top: -4px; padding: 0 0.5em; border: 2px solid var(--line); border-radius: 999px; background: var(--mustard); font-size: 0.8rem; }
+  @media (prefers-reduced-motion: reduce) { .to-top { transform: none; opacity: 0; } .to-top.is-shown { transform: translateX(28%); opacity: 1; } }
+</style>

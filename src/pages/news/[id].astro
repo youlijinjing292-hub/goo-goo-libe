@@ -1,0 +1,10 @@
+---
+/** 新しく書いたお知らせ（/news/{id}/）。旧サイトから移したものは /YYYYMMDD/postID/ */
+import ArticleView from '../../components/ArticleView.astro';
+import { getNews } from '../../lib/articles';
+export async function getStaticPaths() {
+  return (await getNews()).filter((n) => !n.data.legacyPath).map((n) => ({ params: { id: n.id }, props: { entry: n } }));
+}
+const { entry } = Astro.props;
+---
+<ArticleView entry={entry} />

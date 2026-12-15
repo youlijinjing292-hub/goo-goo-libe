@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import EventCard from '../../components/EventCard.astro';
+import { upcoming, eventPath } from '../../lib/events';
+import { itemListNode } from '../../lib/jsonld';
+
+const list = upcoming('event');
+const byMonth = new Map<string, typeof list>();
+for (const e of list) {
+  const k = `${Number(e.start.slice(0, 4))}年${Number(e.start.slice(5, 7))}月`;
+  byMonth.set(k, [...(byMonth.get(k) ?? []), e]);
+}
+---
+<BaseLayout
+  title="イベント・おはなし会"
+  description="ぐーぐーらいぶのおはなし会、ワークショップ、親子ひろば、マルシェ出店などのこれからの予定です。"
+  crumbs={[{ name: 'イベント情報', path: '/events/' }]}
+  jsonld={[itemListNode('/events/', list.map(eventPath))]}
+>
+  <PageHeader title="これからのイベント" doodle="zigzag" lead="開催を予定しているイベントをご紹介しています。各イベントをクリックすると、詳細情報をご覧いただけます。" />
+  <div class="wrap">
+    <p class="small">1階ぐーぐーぶっくすの営業日・2階ぐーぐー子ども文庫の開庫日は<a href="/calendar/">ひらいてる日カレンダー</a>をご覧ください。これまでのイベントは<a href="/archive/events/">過去のイベントの記録</a>にあります。</p>
+    {list.length === 0 && <p>いまお知らせできる予定はありません。</p>}
+    {[...byMonth].map(([month, evs]) => (
+      <section class="month" aria-label={month}>
+        <h2>{month}</h2>
+        <div class="grid">{evs.map((e) => <EventCard event={e} />)}</div>
+      </section>
+    ))}
+  </div>
+</BaseLayout>
+
+<style>
+  .month { margin-top: var(--space-3); }
+  .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); }
+</style>

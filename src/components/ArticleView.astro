@@ -1,0 +1,42 @@
+---
+/** お知らせ・活動レポートの本文表示（共通） */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from './PageHeader.astro';
+import { render } from 'astro:content';
+import { articlePath, excerpt, type ArticleEntry } from '../lib/articles';
+import { articleNode } from '../lib/jsonld';
+import { formatDateJa, absUrl } from '../lib/site';
+interface Props { entry: ArticleEntry }
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const path = articlePath(entry);
+const isNews = entry.collection === 'news';
+const desc = excerpt(entry, 110);
+// 同じ名前の定例レポート（例：○○＠本宿コミセン）が多いので、ページタイトル（検索結果に出る名前）には投稿日を添えて重複を防ぐ
+const docTitle = `${entry.data.title}（${formatDateJa(entry.data.date)}）`;
+const share = `https://twitter.com/intent/tweet?text=${encodeURIComponent(entry.data.title)}&url=${encodeURIComponent(absUrl(path))}`;
+---
+<BaseLayout
+  title={docTitle}
+  description={desc || docTitle}
+  ogType="article"
+  ogImage={entry.data.cover}
+  crumbs={[isNews ? { name: 'お知らせ', path: '/news/' } : { name: '活動レポート', path: '/reports/' }, { name: entry.data.title, path }]}
+  jsonld={[articleNode({ path, title: entry.data.title, date: entry.data.date, image: entry.data.cover, description: desc })]}
+  pageType="WebPage"
+>
+  <PageHeader title={entry.data.title} doodle={isNews ? 'scribble' : 'loop'}>
+    <p class="meta small"><span class="tag">{isNews ? 'お知らせ' : '活動レポート'}</span> 投稿日：<time datetime={entry.data.date.toISOString().slice(0, 10)}>{formatDateJa(entry.data.date)}</time></p>
+  </PageHeader>
+  <div class="wrap">
+    <article class="prose article"><Content /></article>
+    <p class="share small"><a href={share} rel="noopener">Xでシェアする</a></p>
+    <p><a href={isNews ? '/news/' : '/reports/'} class="btn btn--paper">{isNews ? 'お知らせ一覧へ' : '活動レポート一覧へ'}</a></p>
+  </div>
+</BaseLayout>
+
+<style>
+  .meta { margin: 0; }
+  .article { margin-top: var(--space-2); }
+  .share { margin-top: var(--space-3); }
+</style>

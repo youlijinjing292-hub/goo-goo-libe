@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import faq from '../data/faq.json';
+import { faqNode } from '../lib/jsonld';
+---
+<BaseLayout
+  title="よくある質問"
+  description="名前の由来、活動内容、会費、イベント、本の寄贈、ボランティア、おはなし会の依頼についてのよくある質問です。"
+  crumbs={[{ name: 'よくある質問', path: '/faq/' }]}
+  jsonld={[faqNode('/faq/', faq.items)]}
+>
+  <PageHeader title="よくある質問" doodle="zigzag" />
+  <div class="wrap">
+    <div class="faq">
+      {faq.items.map((it, i) => (
+        <div class="faq__item" id={`q${i + 1}`}>
+          <div class="faq__qrow"><span class="faq__q hand" aria-hidden="true">Q</span><h2 class="faq__title">{it.q}</h2></div>
+          <div class="faq__arow">
+            <span class="faq__a hand" aria-hidden="true">A</span>
+            <div>
+              <p>{it.a}</p>
+              {it.links.length > 0 && <p class="faq__links">{it.links.map((l) => <a href={l.href}>{l.label}</a>)}</p>}
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .faq { margin: var(--space-2) 0 0; display: grid; gap: 1rem; max-width: 50rem; }
+  .faq__item { padding: 1rem 1.2rem; background: var(--white); border: 2px solid var(--line); border-radius: var(--radius-soft); box-shadow: var(--shadow-paper); }
+  .faq__qrow { display: flex; gap: 0.6rem; align-items: baseline; }
+  .faq__title { font-size: 1.1rem; margin: 0; }
+  .faq__arow { margin: 0.5rem 0 0; display: flex; gap: 0.6rem; }
+  .faq__arow p { margin: 0 0 0.4rem; }
+  .faq__q, .faq__a { flex: none; display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border: 2px solid var(--line); border-radius: 50%; font-size: 1rem; }
+  .faq__q { background: var(--mustard); }
+  .faq__a { background: var(--mint); }
+  .faq__links { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; }
+</style>

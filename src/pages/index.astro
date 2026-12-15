@@ -1,0 +1,270 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HouseHero from '../components/HouseHero.astro';
+import WeekStrip from '../components/WeekStrip.astro';
+import ActionButton from '../components/ActionButton.astro';
+import Character from '../components/Character.astro';
+import Icon from '../components/Icon.astro';
+import ActivityCards from '../components/ActivityCards.astro';
+import EventCard from '../components/EventCard.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import SummaryBlock from '../components/SummaryBlock.astro';
+import BookFlip from '../components/BookFlip.astro';
+import { site } from '../lib/site';
+import { upcoming } from '../lib/events';
+import { getNews, getReports } from '../lib/articles';
+import media from '../data/media.json';
+
+const nextEvents = upcoming('event').slice(0, 3);
+const news = (await getNews()).slice(0, 3);
+const reports = (await getReports()).slice(0, 3);
+---
+<BaseLayout
+  title="トップ"
+  fullTitle="NPO法人ぐーぐーらいぶ｜吉祥寺の本屋ぐーぐーぶっくす・ぐーぐー子ども文庫"
+  description="図書館司書が中心のNPO法人ぐーぐーらいぶ。武蔵野市吉祥寺本町の「ぐーぐーさん家」1階で本屋ぐーぐーぶっくす、2階でぐーぐー子ども文庫を運営し、おはなし会や移動図書館にも取り組んでいます。"
+  about={['org', 'books', 'bunko']}
+>
+  <!-- ① ヒーロー：ぐーぐーさん家の断面図 -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero__grid">
+      <div class="hero__text">
+        <p class="hero__kicker hand">吉祥寺駅から徒歩5分ほど、一軒家の</p>
+        <h1 id="hero-title" class="hero__title">
+          <span class="hero__l1">吉祥寺の小さな本屋・図書館</span>
+          <span class="hero__name hero__name--books">ぐーぐーぶっくす<span class="hero__to">と</span></span>
+          <span class="hero__name hero__name--bunko">ぐーぐー子ども文庫</span>
+        </h1>
+        <p class="hero__sub">図書館司書がつくったNPO法人<strong>ぐーぐーらいぶ</strong>が運営しています。</p>
+        <div class="hero__cta">
+          <ActionButton href="/books/" icon="book">ぐーぐーぶっくすを見る</ActionButton>
+          <ActionButton href="/bunko/" icon="picturebook" tone="green">ぐーぐー子ども文庫を見る</ActionButton>
+        </div>
+      </div>
+      <HouseHero />
+    </div>
+  </section>
+
+  <!-- ② ひらいてる日 -->
+  <section class="section--tight" aria-labelledby="week-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="week-title"><span class="doodle-title" data-doodle="scribble">ひらいてる日</span></h2>
+        <a href="/calendar/" class="more">カレンダーを見る <span aria-hidden="true">→</span></a>
+      </div>
+      <WeekStrip />
+      <p class="small">1F＝ぐーぐーぶっくす（不定期営業）、2F＝ぐーぐー子ども文庫（{site.bunko.openDays} {site.bunko.openHours}）。お休みや時間の変更は、このカレンダーでお知らせします。</p>
+    </div>
+  </section>
+
+  <!-- ③ 直近のイベント（ファーストビューのすぐ下で、日程がすぐ目に入るように） -->
+  <section class="section--tight schedule" aria-labelledby="ev-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="ev-title"><span class="doodle-title" data-doodle="wave">これからのイベント</span></h2>
+        <a href="/events/" class="more">すべて見る <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="ev-grid">
+        {nextEvents.length ? nextEvents.map((e) => <EventCard event={e} />) : <p>いまお知らせできる予定はありません。</p>}
+      </div>
+    </div>
+  </section>
+
+  <!-- ③-2 ぐーぐーらいぶとは（これからのイベントのすぐ下） -->
+  <section class="section" aria-labelledby="about-title">
+    <div class="wrap about-grid">
+      <div>
+        <h2 id="about-title"><span class="doodle-title" data-doodle="wave">ぐーぐーらいぶとは</span></h2>
+        <SummaryBlock label="ぐーぐーらいぶとは" hideLabel><p>{site.summary}</p></SummaryBlock>
+        <ul class="facts">
+          <li><b class="num">2003年7月</b>情報格差の是正・支援をミッションとし、NPOを設立（同年12月 東京都より法人として認定）</li>
+          <li><b class="num">9年間</b>中野区立中央図書館業務の受託運営（2004年4月〜2013年3月末、委託制度全期間）</li>
+          <li><b class="num">54名</b>会員数（2026.3月現在）</li>
+        </ul>
+        <p>「ぐーぐーらいぶ」は「good-good-Librarian」（よい図書館員）を省略した名前です。</p>
+        <a href="/about/" class="btn btn--green">ミッション・組織概要</a>
+      </div>
+      <div>
+        <h3>メディア掲載</h3>
+        <ul class="media-list">
+          {media.media.slice(0, 4).map((m) => <li><span class="small num">{m.when}</span> <a href={m.source}>{m.name}</a></li>)}
+          {media.external.map((m) => <li><a href={m.url} rel="noopener">{m.name}「{m.title}」</a></li>)}
+        </ul>
+        <p><a href="/about/media/">メディア掲載・助成の実績をすべて見る</a></p>
+        <div class="about-char gg-stand" aria-hidden="true"><Character width={52} /></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ④ ぐーぐーぶっくす特集 -->
+  <section class="books-feature zone-1f section" aria-labelledby="books-title">
+    <div class="wrap books-feature__grid">
+      <div>
+        <p class="tag tag--1f">1階・本屋</p>
+        <h2 id="books-title" class="books-feature__title"><span class="doodle-title" data-doodle="wave">ぐーぐーぶっくす</span></h2>
+        <p class="books-feature__lead">NPO法人ぐーぐーらいぶが運営する本屋です。ぐーぐーさん家の1階で、古書を含む本を販売しています。</p>
+        <p>本の販売のほか、司書への本の相談、選書・お取り寄せ、マルシェでの出張販売、オリジナル本棚の受注もおこなっています。本のページをめくって見てください。</p>
+        <div class="hero__cta">
+          <ActionButton href="/books/" icon="book">ぐーぐーぶっくすを見る</ActionButton>
+          <a href="/calendar/" class="btn btn--paper">営業日を見る</a>
+        </div>
+      </div>
+      <BookFlip />
+    </div>
+  </section>
+
+  <!-- ⑤ ぐーぐー子ども文庫 -->
+  <section class="zone-2f section" aria-labelledby="bunko-title">
+    <div class="wrap bunko-feature">
+      <div>
+        <p class="tag tag--2f">2階・子ども文庫</p>
+        <h2 id="bunko-title"><span class="doodle-title" data-doodle="scribble">ぐーぐー子ども文庫</span></h2>
+        <p>NPO法人ぐーぐーらいぶが運営している、子ども優先の親子のための小さな図書館です。おばあちゃんの家に遊びに来るように、本や他の方にご配慮いただければ、おやつやお昼をもってきて食べても良いし、宿題をやったり、スタッフと一緒に遊んだり。</p>
+      </div>
+      <dl class="info-card">
+        <div><dt><Icon name="calendar" size={24} />開庫日時</dt><dd class="num">{site.bunko.openDays}<br />{site.bunko.openHours}</dd></div>
+        <div><dt><Icon name="yen" size={24} />利用料</dt><dd>{site.bunko.feeAdult}<br />{site.bunko.feeChild}<br /><small>{site.bunko.feeNote}</small></dd></div>
+        <div><dt><Icon name="clock" size={24} />利用時間</dt><dd>{site.bunko.timeLimit}</dd></div>
+        <div><dt><Icon name="letter" size={24} />ご予約</dt><dd>ご予約優先です。<a href="/contact/?type=bunko">お問い合わせフォーム</a>やLINE公式アカウントなどSNSで</dd></div>
+      </dl>
+      <div class="hero__cta">
+        <ActionButton href="/bunko/" icon="picturebook" tone="green">ぐーぐー子ども文庫を見る</ActionButton>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑥ 本がめぐるしくみ -->
+  <section class="section" aria-labelledby="cycle-title">
+    <div class="wrap">
+      <h2 id="cycle-title"><span class="doodle-title" data-doodle="loop">本がめぐるしくみ</span></h2>
+      <ol class="cycle">
+        <li><Icon name="letter" size={40} /><b>本の寄贈</b><span>1点からでも、郵送・持参・ブックポストへ</span></li>
+        <li><Icon name="picturebook" size={40} /><b>2階の文庫資料に</b><span>ぐーぐー子ども文庫・ぐーぐー文庫の本として子どもたちへ</span></li>
+        <li><Icon name="book" size={40} /><b>1階で販売・運営費に</b><span>売却した本は、ぐーぐーらいぶの運営費に充てられます</span></li>
+        <li><Icon name="heart" size={40} /><b>また子どもたちへ</b><span>本の購入のポイントは、2階の子ども文庫の利用料に使えます</span></li>
+      </ol>
+      <p><a href="/support/book-donation/">本の寄贈の方法・ブックポスト設置場所はこちら</a></p>
+    </div>
+  </section>
+
+  <!-- ⑦ おはなし会と出張 -->
+  <section class="zone-paper2 section" aria-labelledby="act-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="act-title"><span class="doodle-title" data-doodle="zigzag">おはなし会・活動</span></h2>
+        <a href="/activities/" class="more">活動をすべて見る <span aria-hidden="true">→</span></a>
+      </div>
+      <p class="measure">図書館司書が年齢に適したさまざまな絵本を紹介する「おはなしぱんだ」、人力の移動図書館「ぐーぐー文庫」、中野区の「ぐーぐーひろば」など。イベントや医療機関、学校や各種施設、ショッピングモールなど、規模の大小関わらず、おはなしぱんだは出張いたします！</p>
+      <ActivityCards keys={['ohanashi-panda', 'googoo-bunko', 'hiroba', 'seminar']} />
+      <div class="hero__cta">
+        <ActionButton href="/contact/?type=ohanashi" icon="letter" tone="paper">出張おはなし会を相談する</ActionButton>
+        <a href="/government/" class="btn btn--green">行政・施設の方へ</a>
+        <a href="/reports/" class="btn btn--paper">活動レポートを見る</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑧ お知らせ・活動レポート -->
+  <section class="section" aria-labelledby="news-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="news-title"><span class="doodle-title" data-doodle="scribble">お知らせ</span></h2>
+        <a href="/news/" class="more">すべて見る <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="cards cards--3">
+        {news.map((n, i) => <ArticleCard entry={n} tilt={[-1, 0.8, -0.5][i]} />)}
+      </div>
+      <div class="sec-head" style="margin-top:var(--space-4)">
+        <h2 class="h3-like">活動レポート</h2>
+        <a href="/reports/" class="more">すべて見る <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="cards cards--3">
+        {reports.map((n, i) => <ArticleCard entry={n} showExcerpt={false} tilt={[0.6, -0.8, 0.4][i]} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑨ 支援する -->
+  <section class="zone-paper2 section" aria-labelledby="support-title">
+    <div class="wrap">
+      <h2 id="support-title"><span class="doodle-title" data-doodle="loop">ぐーぐーらいぶを応援する</span></h2>
+      <p class="measure">わたしたちの活動に賛同され、サポーター会員として、また寄付という形で支援してくださる方を募集しています。</p>
+      <ul class="tiers">
+        <li class="tier"><p class="tier__name">おやつ会員</p><p class="tier__fee num">年会費 3,000円</p><p class="small">毎月おやつ1回分（250円/月）で、絵本2冊蔵書にいれることができます。</p></li>
+        <li class="tier tier--mid"><p class="tier__name">ランチ会員</p><p class="tier__fee num">年会費 6,000円</p><p class="small">毎月ランチ1回分（500円/月）で、おはなし会を一回開くことができます。</p></li>
+        <li class="tier"><p class="tier__name">ディナー会員</p><p class="tier__fee num">年会費 12,000円</p><p class="small">毎月ディナー1回分（1,000円/月）で、子ども文庫を一回開くことができます。</p></li>
+      </ul>
+      <div class="hero__cta">
+        <ActionButton href="/support/membership/" icon="heart">サポーター会員になる</ActionButton>
+        <a href="/support/donate/" class="btn btn--paper">寄付する</a>
+        <a href="/support/book-donation/" class="btn btn--paper">本を寄贈する</a>
+        <a href="/support/volunteer/" class="btn btn--paper">ボランティア</a>
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>
+
+<style>
+  .hero { padding: var(--space-3) 0 var(--space-4); }
+  .hero__grid { display: grid; gap: var(--space-3); align-items: center; }
+  .hero__kicker { margin: 0; color: var(--ink-sub); font-size: var(--fs-hand); }
+  .hero__title { font-size: clamp(1.7rem, 1.1rem + 3vw, 3rem); line-height: 1.35; margin: 0.2em 0 0.4em; }
+  .hero__l1 { display: block; font-size: 0.62em; letter-spacing: 0.08em; }
+  /* 「ぐーぐーぶっくす」と「ぐーぐー子ども文庫」は同じ大きさ・同じ太さ（色だけ1階＝赤、2階＝緑） */
+  .hero__name { display: block; font-size: 0.86em; letter-spacing: 0.04em; }
+  .hero__name--books { color: var(--red-deep); }
+  .hero__name--bunko { color: var(--green-deep); }
+  .hero__to { font-size: 0.7em; color: var(--ink); }
+  .hero__sub { margin: 0 0 1.2rem; }
+  /* ボタンの縁から全身のキャラが覗くので、ボタンの上と、段が折り返したときの行間に覗く分の余白をとる */
+  .hero__cta { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.8rem 1rem; margin-top: 0.8rem; }
+  @media (min-width: 900px) { .hero__grid { grid-template-columns: 1.1fr 1fr; } }
+
+  .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.8rem; }
+  .sec-head h2 { margin: 0; }
+  .more { font-weight: 700; white-space: nowrap; }
+  .h3-like { font-size: var(--fs-h3); }
+
+  .books-feature { border-block: var(--stroke) solid var(--line); }
+  .books-feature__grid { display: grid; gap: var(--space-4); align-items: center; }
+  /* 見出しの大きさは「ぐーぐー子ども文庫」の見出しと同じ（色だけ1階の赤） */
+  .books-feature__title { color: var(--red-deep); }
+  .bunko-feature h2 { color: var(--green-deep); }
+  .books-feature__lead { font-size: 1.1rem; font-weight: 700; }
+  @media (min-width: 900px) { .books-feature__grid { grid-template-columns: 1fr 1.05fr; } }
+
+
+  .bunko-feature { display: grid; gap: var(--space-3); }
+  .info-card { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 0.8rem; }
+  .info-card > div { background: var(--white); border: 2px solid var(--line); border-radius: var(--radius-soft); padding: 0.8rem 1rem; }
+  .info-card dt { display: flex; align-items: center; gap: 0.4rem; font-weight: 700; color: var(--green-deep); }
+  .info-card dd { margin: 0.2rem 0 0; }
+
+  .cycle { list-style: none; counter-reset: c; margin: 1rem 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 1.6rem 1rem; }
+  .cycle li { position: relative; counter-increment: c; display: grid; justify-items: start; gap: 0.2rem; padding: 1rem; background: var(--white); border: 2px solid var(--line); border-radius: var(--radius-wobble); }
+  /* 丸数字：円の上下左右の中央にぴったり（行の高さの影響を受けないよう line-height:1） */
+  .cycle li::before { content: counter(c); position: absolute; top: -0.95rem; right: 0.8rem; box-sizing: border-box; width: 1.9rem; height: 1.9rem; padding: 0; display: inline-flex; align-items: center; justify-content: center; line-height: 1; font-size: 1rem; font-weight: 700; font-variant-numeric: tabular-nums; text-align: center; background: var(--mustard); border: 2px solid var(--line); border-radius: 50%; }
+  .cycle b { font-size: 1.05rem; }
+  .cycle span { font-size: 0.92rem; }
+
+  .schedule { padding-top: 0; }
+  .ev-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); }
+  .cards { display: grid; gap: 1.4rem 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); }
+  .cards--3 { grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); }
+
+  .tiers { list-style: none; padding: 0; margin: 1rem 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+  .tier { background: var(--white); border: 2px solid var(--line); border-radius: 4px 4px 14px 14px; padding: 1rem; position: relative; }
+  .tier::before { content: ''; position: absolute; top: -2px; left: 1rem; width: 1.4rem; height: 2rem; background: var(--red); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 75%, 0 100%); }
+  .tier--mid::before { background: var(--green); }
+  .tier__name { font-weight: 700; font-size: 1.15rem; margin: 0.6rem 0 0; }
+  .tier__fee { font-weight: 700; color: var(--red-deep); margin: 0 0 0.4rem; }
+
+  .about-grid { display: grid; gap: var(--space-4); }
+  @media (min-width: 960px) { .about-grid { grid-template-columns: 1.4fr 1fr; } }
+  .facts { list-style: none; padding: 0; margin: 1rem 0; display: grid; gap: 0.6rem; }
+  .facts li { display: grid; grid-template-columns: 7.5rem 1fr; gap: 0.6rem; align-items: baseline; border-bottom: 2px dashed rgba(30,27,25,.25); padding-bottom: 0.5rem; }
+  .facts b { font-size: 1.15rem; color: var(--green-deep); }
+  .media-list { padding-left: 1.2em; }
+  .about-char { width: 52px; margin-left: auto; }
+</style>

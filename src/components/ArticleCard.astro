@@ -1,0 +1,35 @@
+---
+/** お知らせ・レポートのカード（マスキングテープで留めた写真） */
+import { articlePath, excerpt, type ArticleEntry } from '../lib/articles';
+import { formatDateJa } from '../lib/site';
+interface Props { entry: ArticleEntry; showExcerpt?: boolean; tilt?: number }
+const { entry, showExcerpt = true, tilt = 0 } = Astro.props;
+const href = articlePath(entry);
+const kind = entry.collection === 'news' ? 'お知らせ' : '活動レポート';
+---
+<article class="acard" style={`--tilt:${tilt}deg`}>
+  <a href={href} class="acard__link">
+    {entry.data.cover ? (
+      <span class="acard__photo"><img src={entry.data.cover} alt="" loading="lazy" decoding="async" width="300" height="225" /></span>
+    ) : (
+      <span class="acard__photo acard__photo--none" aria-hidden="true"></span>
+    )}
+    <span class="acard__meta small"><span class="tag">{kind}</span> <time datetime={entry.data.date.toISOString().slice(0, 10)}>{formatDateJa(entry.data.date)}</time></span>
+    <span class="acard__title">{entry.data.title}</span>
+    {showExcerpt && <span class="acard__excerpt small">{excerpt(entry, 70)}</span>}
+  </a>
+</article>
+
+<style>
+  .acard { position: relative; transform: rotate(var(--tilt)); }
+  .acard__link { display: grid; gap: 0.35rem; height: 100%; padding: 0.7rem 0.7rem 0.9rem; background: var(--white); border: 2px solid var(--line); border-radius: 6px 10px 8px 12px; box-shadow: var(--shadow-paper); color: var(--ink); text-decoration: none; }
+  .acard__link:hover { color: var(--ink); text-decoration: none; background: var(--paper); }
+  .acard__link:hover .acard__title { text-decoration: underline wavy var(--red) 2px; text-underline-offset: 0.25em; }
+  .acard::before { content: ''; position: absolute; z-index: 1; top: -10px; left: 50%; width: 70px; height: 20px; translate: -50% 0; background: url('/doodles/tape.svg') no-repeat center / contain; rotate: -2deg; }
+  .acard__photo { display: block; aspect-ratio: 4 / 3; overflow: hidden; background: var(--paper-2); border-radius: 3px; }
+  .acard__photo img { width: 100%; height: 100%; object-fit: cover; }
+  .acard__photo--none { background: var(--paper-2) url('/doodles/book-mark.svg') no-repeat center / 30%; }
+  .acard__title { font-weight: 700; line-height: 1.55; }
+  .acard__meta { display: flex; gap: 0.4rem; align-items: center; flex-wrap: wrap; }
+  .acard__excerpt { color: var(--ink-sub); }
+</style>

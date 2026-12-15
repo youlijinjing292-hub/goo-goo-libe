@@ -1,0 +1,112 @@
+{
+  "_comment": "サイト全体の基本情報。住所・電話はここ1か所だけに書く（フッター・アクセス・構造化データ・llms.txt がここを読む）。Pages CMS の「設定：基本情報」から編集できます。",
+  "siteUrl": "https://www.goo-goo-libe.jp",
+  "orgName": "特定非営利活動法人ぐーぐーらいぶ",
+  "orgShortName": "NPO法人ぐーぐーらいぶ",
+  "orgNameKana": "ぐーぐーらいぶ",
+  "catchcopy": "図書館司書が社会をサポートいたします",
+  "summary": "特定非営利活動法人ぐーぐーらいぶは、図書館司書が中心となって2003年に設立したNPO法人です。東京都武蔵野市吉祥寺本町の一軒家「ぐーぐーさん家」で、1階に本屋「ぐーぐーぶっくす」、2階に「ぐーぐー子ども文庫」を運営しています。",
+  "representative": "北川　史歩子",
+  "foundingDate": "2003-07",
+  "certifiedDate": "2003-12",
+  "address": {
+    "postalCode": "180-0004",
+    "region": "東京都",
+    "locality": "武蔵野市",
+    "street": "吉祥寺本町2-19-10",
+    "full": "〒180-0004 東京都武蔵野市吉祥寺本町2-19-10",
+    "mapNote": "※近隣が同じ番地ですのでお間違えの無いようにご注意ください。グーグルマップなどで検索すると2-19-11の場所がぐーぐーらいぶです。",
+    "geo": {
+      "latitude": null,
+      "longitude": null,
+      "_note": "{{要設定：ぐーぐーさん家（2-19-10）の緯度経度。Googleマップで建物を右クリックすると表示されます}}"
+    },
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=NPO%E6%B3%95%E4%BA%BA%E3%81%90%E3%83%BC%E3%81%90%E3%83%BC%E3%82%89%E3%81%84%E3%81%B6%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%AD%A6%E8%94%B5%E9%87%8E%E5%B8%82%E5%90%89%E7%A5%A5%E5%AF%BA%E6%9C%AC%E7%94%BA2-19-11",
+    "mapEmbedUrl": "https://maps.google.com/maps?q=NPO%E6%B3%95%E4%BA%BA%E3%81%90%E3%83%BC%E3%81%90%E3%83%BC%E3%82%89%E3%81%84%E3%81%B6%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%AD%A6%E8%94%B5%E9%87%8E%E5%B8%82%E5%90%89%E7%A5%A5%E5%AF%BA%E6%9C%AC%E7%94%BA2-19-11&z=17&hl=ja&output=embed",
+    "station": "吉祥寺駅から徒歩5分ほど"
+  },
+  "tel": "0422-27-2918",
+  "fax": "0422-27-2919",
+  "email": "googoolibeadm@gmail.com",
+  "house": {
+    "name": "ぐーぐーさん家",
+    "floor1": {
+      "name": "ぐーぐーぶっくす",
+      "label": "1階",
+      "note": "不定期：本屋さん"
+    },
+    "floor2": {
+      "name": "ぐーぐー子ども文庫",
+      "label": "2階",
+      "note": "基本毎週水・日の13:00～19:00開庫"
+    },
+    "bicycle": "駐輪場はありません。自転車をご利用の方は、近隣の駐輪場をご利用ください。",
+    "bicycleUrl": "https://manqoo.jp/public/?station=0013"
+  },
+  "bunko": {
+    "openDays": "基本毎週 水曜日と日曜日",
+    "openHours": "13:00～19:00",
+    "openingHours": [
+      {
+        "days": [
+          "Wednesday",
+          "Sunday"
+        ],
+        "opens": "13:00",
+        "closes": "19:00"
+      }
+    ],
+    "feeAdult": "大人：お一人500円",
+    "feeChild": "子ども：無料",
+    "feeNote": "大人1人に対して子ども3人まで",
+    "timeLimit": "混みあったら1.5時間まで"
+  },
+  "books": {
+    "_comment": "ぐーぐーぶっくすの基本の営業時間。決まったら openingHours に書くと、構造化データにも出ます（未記入なら「不定期」と表示）。",
+    "openingHours": [],
+    "scheduleNote": "不定期営業です。営業日はカレンダーでご確認ください。"
+  },
+  "social": {
+    "x": "https://twitter.com/NPOgoogoo",
+    "facebook": "https://www.facebook.com/googoolibe/",
+    "instagram": "https://www.instagram.com/googoolibe/",
+    "line": "{{要設定：LINE公式アカウントの友だち追加URL}}",
+    "lineNewsPath": "/20210118/post35978/",
+    "syncable": "https://syncable.biz/associate/goo-goo-libe/donate/",
+    "syncableMembership": "https://syncable.biz/associate/goo-goo-libe/donate/membership"
+  },
+  "sponsors": [
+    {
+      "name": "ribest",
+      "label": "ご協賛企業さま",
+      "logo": "/media/wp/2025/11/ribest-logo.webp",
+      "url": ""
+    }
+  ],
+  "grantNotice": {
+    "title": "令和7年度　独立行政法人社会福祉医療機構　社会福祉振興助成事業",
+    "text": "ぐーぐー子ども文庫は、令和７年度 独立行政法人社会福祉医療機構社会福祉振興助成事業を受けて実施しています。",
+    "url": "https://www.wam.go.jp/hp/cat/wamjosei/",
+    "banner": "/media/wp/2025/10/kodomobunko_reiwa07.webp"
+  },
+  "announcement": {
+    "_comment": "全ページ上部に出す一行のお知らせ。text を空にすると表示しません。期間（YYYY-MM-DD）を指定できます。",
+    "text": "",
+    "url": "",
+    "from": "",
+    "until": ""
+  },
+  "calendars": {
+    "_comment": "Googleカレンダーの「iCal形式の公開URL」。未設定の間は src/data/calendar-seed.json（旧サイトから移した予定）を表示します。",
+    "books": "{{要設定：Googleカレンダー「ぐーぐーぶっくす 営業日」の公開iCal URL}}",
+    "bunko": "{{要設定：Googleカレンダー「ぐーぐー子ども文庫 開庫日」の公開iCal URL}}",
+    "event": "{{要設定：Googleカレンダー「ぐーぐーらいぶ イベント」の公開iCal URL}}"
+  },
+  "contactForm": {
+    "endpoint": "https://api.web3forms.com/submit",
+    "accessKey": "{{要設定：Web3Forms のアクセスキー}}"
+  },
+  "analytics": {
+    "ga4": "{{要設定：GA4 測定ID（引き継ぐタグが決まったら）}}"
+  }
+}

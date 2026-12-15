@@ -1,0 +1,23 @@
+---
+/**
+ * 住所の表示（「〒000-0000」と住所を横に並べる）。
+ * 住所は「都道府県＋市区町村」と「それ以降」のまとまりで折り返し、番地の途中では改行しない。
+ * 狭い画面で2行になるときも、2行目は住所の1行目の頭にそろう。
+ */
+import { site } from '../lib/site';
+interface Props { text?: string; class?: string }
+const { text = site.address.full, class: cls } = Astro.props;
+const m = text.match(/^(〒\s*[\d０-９\-－]+)\s*(.*)$/);
+const zip = m ? m[1] : '';
+const rest = m ? m[2] : text;
+const c = rest.match(/^(.+?[都道府県].+?[市区町村])(.+)$/);
+const parts = c ? [c[1], c[2]] : [rest];
+---
+<span class:list={['addr', cls]}>{zip && <span class="addr__zip num">{zip}</span>}<span class="addr__main">{parts.map((p) => <span>{p}</span>)}</span></span>
+
+<style>
+  .addr { display: inline-flex; align-items: baseline; gap: 0.5em; min-width: 0; vertical-align: baseline; }
+  .addr__zip { flex: none; white-space: nowrap; }
+  .addr__main { min-width: 0; }
+  .addr__main > span { display: inline-block; white-space: nowrap; }
+</style>

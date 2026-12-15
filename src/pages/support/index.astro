@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import LegacyBody from '../../components/LegacyBody.astro';
+import ActionButton from '../../components/ActionButton.astro';
+import Icon from '../../components/Icon.astro';
+// 助成の実績（旧サイトの子ども文庫ページの本文をそのまま。新しい順）
+const grantParts = [
+  { id: 'child-library/07a-grant-r07', key: 'grant-r07' },
+  { id: 'child-library/09-grant-r05', key: 'grant-r05' },
+  { id: 'child-library/14-grant-2021', key: 'grant-2021' },
+  { id: 'child-library/10-grant-2018', key: 'grant-2018' },
+  { id: 'child-library/11-grant-tokyo', key: 'grant-tokyo' },
+];
+const ways = [
+  { href: '/support/membership/', icon: 'heart', title: '会員になる', text: 'おやつ会員（年3,000円）・ランチ会員（年6,000円）・ディナー会員（年12,000円）の3種類のサポーター会員制度があります。' },
+  { href: '/support/donate/', icon: 'yen', title: '寄付する', text: 'ゆうちょ銀行の寄附金口座（一口1,000円から）や、Webサービスからご寄付いただけます。' },
+  { href: '/support/book-donation/', icon: 'book', title: '本を寄贈する', text: '本の寄贈を1点から受け付けています。郵送・持参・ブックポストへの投函の3つの方法があります。' },
+  { href: '/support/volunteer/', icon: 'hand', title: 'ボランティアに参加する', text: '体験やご見学、面談のあとにご登録いただき、活動にご参加いただけます。' },
+] as const;
+---
+<BaseLayout
+  title="支援する｜会員・寄付・本の寄贈・ボランティア"
+  description="サポーター会員、寄付、本の寄贈、ボランティアで、ぐーぐーらいぶの活動を応援してください。"
+  crumbs={[{ name: '支援の方法', path: '/support/' }]}
+>
+  <PageHeader title="ぐーぐーらいぶを応援する" doodle="loop" />
+  <div class="wrap">
+    <LegacyBody id="parts/donation-intro" class="prose--full photos-row intro-card" />
+    <ul class="ways">
+      {ways.map((w) => (
+        <li><a href={w.href}><Icon name={w.icon} size={40} /><b>{w.title}</b><span>{w.text}</span></a></li>
+      ))}
+    </ul>
+    <section class="grants" aria-labelledby="grants">
+      <h2 id="grants"><Icon name="heart" size={34} /> 助成の実績</h2>
+      <div class="grant-grid">
+        {grantParts.map((p) => <article class="grant-card" id={p.key}><LegacyBody id={p.id} class="prose--full card-prose photo-fit" /></article>)}
+      </div>
+      <p class="small"><a href="/about/media/">メディア掲載・助成の実績の一覧</a></p>
+    </section>
+    <p><a href="/support/supporters/">ご支援いただいているサポーターのみなさま</a></p>
+    <ActionButton href="/support/membership/" icon="heart">サポーター会員になる</ActionButton>
+  </div>
+</BaseLayout>
+
+<style>
+  .ways { list-style: none; padding: 0; margin: var(--space-3) 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+  .ways a { display: grid; gap: 0.3rem; height: 100%; padding: 1rem 1.1rem 1.2rem; background: var(--white); border: 2px solid var(--line); border-radius: var(--radius-wobble); color: var(--ink); text-decoration: none; box-shadow: var(--shadow-paper); transition: transform 160ms var(--ease-bounce); }
+  .ways a:hover { color: var(--ink); transform: translateY(-3px) rotate(-0.5deg); }
+  .ways b { font-size: 1.15rem; }
+  .ways span { font-size: 0.92rem; }
+  /* 助成の実績（子ども文庫ページから移設。見た目は移設前と同じ白いカード） */
+  .grants { margin: var(--space-4) 0 var(--space-3); }
+  .grants h2 { display: flex; align-items: center; gap: 0.4rem; }
+  .grant-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+  .grant-card { padding: 1rem 1.1rem; background: var(--white); border: 2px solid var(--line); border-radius: 6px 12px 8px 14px; font-size: 0.95rem; }
+  .grant-card :global(.card-prose p) { margin: 0 0 0.7em; }
+  .grant-card :global(.card-prose p:last-child) { margin-bottom: 0; }
+  .grant-card :global(img) { display: block; width: 100%; max-width: 28rem; height: auto; margin: 0.4rem 0 0.8rem; box-shadow: none; padding: 0; }
+</style>

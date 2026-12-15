@@ -1,0 +1,10 @@
+// Cloudflare Workers（静的アセットのみ・無料プラン）の設定。サーバーのコードはありません。
+{
+  "name": "goo-goo-libe",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}

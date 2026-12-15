@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Character from '../../components/Character.astro';
+---
+<BaseLayout title="送信しました" description="お問い合わせを受け付けました。" crumbs={[{ name: 'お問い合わせ', path: '/contact/' }, { name: '送信しました', path: '/contact/thanks/' }]} noindex>
+  <div class="wrap thanks">
+    <!-- 演出⑧：送信完了で、キャラクターがジャンプして吹き出し -->
+    <div class="thanks__char gg-stand" data-once aria-hidden="true"><Character width={64} eager /></div>
+    <p class="bubble hand">とどいたよ！</p>
+    <h1>お問い合わせを受け付けました</h1>
+    <p>内容を確認の上、担当者よりご連絡致します。</p>
+    <p><a href="/" class="btn btn--paper">トップページへ</a></p>
+  </div>
+</BaseLayout>
+
+<style>
+  .thanks { text-align: center; padding-top: var(--space-4); }
+  .thanks__char { width: 64px; margin: 0 auto; }
+  .thanks__char:global(.is-in) { animation: jump 450ms var(--ease-bounce) 1; }
+  .bubble { display: inline-block; margin: 0.4rem 0 1rem; padding: 0.3rem 1rem; border: 2px solid var(--line); border-radius: 18px 18px 18px 4px; background: var(--white); }
+  @keyframes jump { 0% { transform: translateY(0); } 50% { transform: translateY(-14px); } 100% { transform: translateY(0); } }
+</style>

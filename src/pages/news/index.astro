@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { getNews, articlePath } from '../../lib/articles';
+import { formatDateDots } from '../../lib/site';
+const news = await getNews();
+const byYear = new Map<number, typeof news>();
+for (const n of news) { const y = Number(formatDateDots(n.data.date).slice(0, 4)); byYear.set(y, [...(byYear.get(y) ?? []), n]); }
+---
+<BaseLayout title="お知らせ" description="NPO法人ぐーぐーらいぶからのお知らせの一覧です。" crumbs={[{ name: 'お知らせ', path: '/news/' }]}>
+  <PageHeader title="お知らせ" doodle="scribble" lead={`${news.length}件`} />
+  <div class="wrap">
+    {[...byYear].map(([y, list]) => (
+      <section>
+        <h2 class="h3">{y}年</h2>
+        <ul class="nlist">
+          {list.map((n) => <li><time class="num small" datetime={n.data.date.toISOString().slice(0, 10)}>{formatDateDots(n.data.date)}</time><a href={articlePath(n)}>{n.data.title}</a></li>)}
+        </ul>
+      </section>
+    ))}
+    <p class="small"><a href="/news/rss.xml">RSSフィード</a></p>
+  </div>
+</BaseLayout>
+
+<style>
+  .h3 { font-size: var(--fs-h3); margin-top: 1.6em; }
+  .nlist { list-style: none; padding: 0; margin: 0; max-width: 48rem; }
+  .nlist li { display: grid; grid-template-columns: 6.5em 1fr; gap: 0.8rem; padding: 0.55rem 0; border-bottom: 2px dashed rgba(30,27,25,.22); }
+  @media (max-width: 520px) { .nlist li { grid-template-columns: 1fr; gap: 0; } }
+</style>

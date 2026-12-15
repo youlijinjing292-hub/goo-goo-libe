@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+.wrangler/
+scripts/tmp/
+.env
+.env.*
+.DS_Store
+desktop.ini

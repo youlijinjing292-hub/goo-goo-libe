@@ -1,0 +1,38 @@
+---
+/** ヘッダーの「きょう」の営業・開庫状況（ビルド時に計算。1時間ごとの自動ビルドで更新される） */
+import { daysAhead, timeRange } from '../lib/events';
+const today = daysAhead(1)[0];
+const books = today.books[0];
+const bunko = today.bunko[0];
+// せまい画面用の短い日付（例：12/15）。中身は広い画面の「12月15日」と同じ
+const mdShort = today.md.replace('月', '/').replace('日', '');
+---
+<a href="/calendar/" class="status" aria-label="きょうの営業・開庫状況（カレンダーを見る）">
+  <span class="status__day hand">きょう <span class="status__md">{today.md}</span><span class="status__md-short">{mdShort}</span>（{today.wd}）</span>
+  <span class="status__rows">
+    <span class:list={['status__row', 'status__row--1f', { on: !!books }]}>
+      <b>1F</b><span class="status__what">ぶっくす </span>{books ? timeRange(books) : 'おやすみ'}
+    </span>
+    <span class:list={['status__row', 'status__row--2f', { on: !!bunko }]}>
+      <b>2F</b><span class="status__what">文庫 </span>{bunko ? timeRange(bunko) : 'おやすみ'}
+    </span>
+  </span>
+</a>
+
+<style>
+  .status { position: relative; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.25rem 0.6rem; border: 2px solid var(--line); border-radius: var(--radius-soft); background: var(--white); color: var(--ink); text-decoration: none; font-size: 0.75rem; line-height: 1.35; }
+  .status:hover { color: var(--ink); text-decoration: none; background: var(--paper-2); }
+  /* せまい画面でも「きょう ○月○日」を小さく1行目に出す（PCと同じ情報） */
+  .status { flex-wrap: wrap; row-gap: 0; }
+  .status__day { display: block; flex-basis: 100%; font-size: 0.6rem; line-height: 1.2; white-space: nowrap; letter-spacing: 0; }
+  .status__md { display: none; }
+  .status__rows { display: grid; }
+  .status__row { white-space: nowrap; color: var(--ink-sub); }
+  .status__row b { display: inline-block; min-width: 1.9em; margin-right: 0.25em; padding: 0 0.25em; border-radius: 4px; color: var(--white); text-align: center; font-size: 0.7rem; }
+  .status__row--1f b { background: var(--red); }
+  .status__row--2f b { background: var(--green); }
+  .status__row.on { color: var(--ink); font-weight: 700; }
+  /* せまい画面では「ぶっくす」「文庫」の文字を読み上げ専用にして、ヘッダーに収める */
+  @media (max-width: 479px) { .status { padding: 0.2rem 0.35rem; font-size: 0.7rem; } .status__what { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
+  @media (min-width: 640px) { .status { flex-wrap: nowrap; font-size: 0.8rem; } .status__day { display: inline; flex-basis: auto; font-size: inherit; } .status__md { display: inline; } .status__md-short { display: none; } }
+</style>

@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import ActivityCards from '../../components/ActivityCards.astro';
+import ActionButton from '../../components/ActionButton.astro';
+import activities from '../../data/activities.json';
+---
+<BaseLayout
+  title="活動内容｜おはなし会・移動図書館・子育て支援"
+  description="図書館司書によるおはなし会「おはなしぱんだ」、移動図書館「ぐーぐー文庫」、中野区のぐーぐーひろばなど、ぐーぐーらいぶの活動の一覧です。"
+  crumbs={[{ name: '活動内容', path: '/activities/' }]}
+>
+  <PageHeader title="私たちの活動" doodle="loop" />
+  <div class="wrap">
+    {activities.groups.map((g) => (
+      <section class="group" aria-labelledby={`g-${g.key}`}>
+        <h2 id={`g-${g.key}`}>{g.title}</h2>
+        <p class="measure">{g.lead}</p>
+        <ActivityCards keys={g.items} />
+      </section>
+    ))}
+    <section class="group" aria-labelledby="reports-link">
+      <h2 id="reports-link">活動レポート</h2>
+      <p class="measure">すべての活動のようすを、活動レポートとしてお伝えしています。</p>
+      <ActionButton href="/reports/" icon="picturebook">活動レポートを見る</ActionButton>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .group { margin-top: var(--space-4); }
+  .group + .group { padding-top: var(--space-3); border-top: 2px dashed rgba(30, 27, 25, 0.25); }
+</style>

@@ -1,0 +1,37 @@
+---
+/**
+ * 色付きのアクションボタン（CTA）。ボタンの内容に合った手描き風アイコン（Icon.astro と同じセット）を左に置く。
+ * 例：本を見る＝本／予約＝カレンダー／問い合わせ・相談＝手紙／会員・寄付＝ハート
+ */
+import Icon from './Icon.astro';
+
+interface Props {
+  href: string;
+  icon: 'book' | 'picturebook' | 'calendar' | 'letter' | 'heart' | 'hand' | 'search' | 'house' | 'phone';
+  tone?: 'red' | 'green' | 'paper';
+  class?: string;
+  small?: boolean;
+}
+const { href, icon, tone = 'red', class: cls, small = false } = Astro.props;
+const external = /^https?:\/\//.test(href);
+---
+<a
+  href={href}
+  class:list={['btn', 'action-btn', { 'btn--green': tone === 'green', 'btn--paper': tone === 'paper', 'btn--small': small }, cls]}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener' : undefined}
+>
+  <span class="action-btn__icon" aria-hidden="true"><Icon name={icon} size={small ? 22 : 26} /></span>
+  <span class="action-btn__label"><slot /></span>
+  {external && <span class="visually-hidden">（新しいタブで開きます）</span>}
+</a>
+
+<style>
+  .action-btn { gap: 0.55em; padding-left: 0.85em; text-align: left; }
+  /* アイコンは紙色の丸に入れて、赤・緑のボタンの上でもくっきり見えるように */
+  .action-btn__icon { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 2.05em; height: 2.05em; border-radius: 50%; background: var(--paper); border: 2px solid var(--line); transform: rotate(-4deg); transition: transform 180ms var(--ease-bounce); }
+  .btn--paper .action-btn__icon { background: var(--white); }
+  .action-btn:hover .action-btn__icon, .action-btn:focus-visible .action-btn__icon { transform: rotate(6deg) scale(1.06); }
+  .action-btn__label { min-width: 0; }
+  @media (prefers-reduced-motion: reduce) { .action-btn__icon { transition: none; } }
+</style>

@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import LegacyBody from '../components/LegacyBody.astro';
+import ActionButton from '../components/ActionButton.astro';
+const links = [
+  { href: '/activities/ohanashi-panda/', label: '出張おはなし会（おはなしぱんだ）' },
+  { href: '/activities/googoo-bunko/', label: '移動図書館（ぐーぐー文庫）' },
+  { href: '/activities/library-contract/', label: '図書館業務受託の実績（中野区立中央図書館・9年間）' },
+  { href: '/activities/seminar/', label: '講演会・セミナー・ワークショップ' },
+  { href: '/books/', label: '本の選書・受注販売（ぐーぐーぶっくす）' },
+  { href: '/about/organization/', label: '組織概要・定款・事業報告' },
+];
+---
+<BaseLayout
+  title="行政・施設・団体の方へ"
+  description="中野区立中央図書館の業務を9年間受託した実績をもとに、おはなし会の開催や独自の図書館活動で地域の読書活動に貢献しています。"
+  crumbs={[{ name: '行政の方へ', path: '/government/' }]}
+>
+  <PageHeader title="行政の方へ" doodle="scribble" />
+  <div class="wrap">
+    <LegacyBody id="government" />
+    <section class="prose" aria-labelledby="can">
+      <h2 id="can">ご依頼・ご相談いただけること（各ページ）</h2>
+      <ul>{links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+    </section>
+    <p class="cta"><ActionButton href="/contact/?type=government" icon="letter" tone="green">お問い合わせはこちらから</ActionButton></p>
+  </div>
+</BaseLayout>
+<style>section { margin-top: var(--space-4); } .cta { margin-top: var(--space-3); padding-top: 0.6rem; }</style>

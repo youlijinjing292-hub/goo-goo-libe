@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import media from '../../data/media.json';
+---
+<BaseLayout
+  title="メディア掲載・助成の実績"
+  description="毎日新聞、読売新聞、クーヨン、夕刊フジ、TOKYO FMなどへの掲載と、WAM助成・年賀寄附金などの助成の実績です。"
+  crumbs={[{ name: 'ぐーぐーらいぶについて', path: '/about/' }, { name: 'メディア掲載・助成の実績', path: '/about/media/' }]}
+>
+  <PageHeader title="メディア掲載・助成の実績" doodle="wave" />
+  <div class="wrap prose">
+    <h2>メディア掲載</h2>
+    <ul>
+      {media.media.map((m) => <li><span class="num">{m.when}</span>　{m.name}：{m.title}（<a href={m.source}>くわしく</a>）</li>)}
+    </ul>
+    <h2>ぐーぐーらいぶを紹介している記事</h2>
+    <ul>{media.external.map((m) => <li><a href={m.url} rel="noopener">{m.name}「{m.title}」</a></li>)}</ul>
+    <h2>助成・クラウドファンディングの実績</h2>
+    <table>
+      <thead><tr><th scope="col">時期</th><th scope="col">助成・制度</th><th scope="col">対象の事業</th></tr></thead>
+      <tbody>
+        {media.grants.map((g) => <tr><td class="num">{g.period}</td><td>{g.url ? <a href={g.url} rel="noopener">{g.name}</a> : g.name}</td><td>{g.target}</td></tr>)}
+      </tbody>
+    </table>
+    <p class="small">いずれも旧サイトのお知らせ・活動ページに記載されていた内容をまとめたものです。</p>
+  </div>
+</BaseLayout>

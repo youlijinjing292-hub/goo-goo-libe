@@ -1,0 +1,59 @@
+/* デザイントークン（site-blueprint.md §2）。色・書体・余白はここ以外で直接指定しない。 */
+:root {
+  color-scheme: light;
+
+  /* 紙とインク */
+  --paper: #fbf6ec;
+  --paper-2: #f3eada;
+  --ink: #2b2724;
+  --ink-sub: #5c534a;
+  --line: #1e1b19;
+  --white: #ffffff;
+
+  /* 1階：ぐーぐーぶっくす（赤） */
+  --char-red: #e0201a; /* キャラクター・イラスト専用。24px以上の文字のみ可 */
+  --red: #c8291e;
+  --red-deep: #a3231a;
+  --peach: #f8e1d6;
+
+  /* 2階：ぐーぐー子ども文庫（緑） */
+  --green: #2f6b5e;
+  --green-deep: #24544a;
+  --mint: #ddebe3;
+
+  /* アクセント（塗り専用。文字・細線には使わない） */
+  --mustard: #e8b53a;
+
+  /* 書体 */
+  --font-body: 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', 'BIZ UDPGothic', 'Yu Gothic', 'Meiryo', sans-serif;
+  --font-hand: 'Klee One', 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', sans-serif;
+
+  /* 文字サイズ（モバイル → デスクトップ） */
+  --fs-h1: clamp(1.75rem, 1.2rem + 2.4vw, 2.75rem);
+  --fs-h2: clamp(1.375rem, 1.05rem + 1.4vw, 2rem);
+  --fs-h3: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  --fs-body: 1.0625rem; /* 17px 固定 */
+  --fs-small: clamp(0.875rem, 0.85rem + 0.1vw, 0.9375rem);
+  --fs-hand: clamp(0.9375rem, 0.85rem + 0.4vw, 1.125rem);
+
+  /* 余白（リズムを変えるため、詰める・標準・ゆったりの3段） */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4rem;
+  --space-6: 6rem;
+  --gutter: clamp(1rem, 0.6rem + 2vw, 2rem);
+  --measure: 38em;
+  --wide: 72rem;
+
+  /* 線・影 */
+  --stroke: 2.75px;
+  --shadow-paper: 3px 4px 0 rgba(30, 27, 25, 0.12);
+  --radius-wobble: 255px 15px 225px 15px / 15px 225px 15px 255px; /* 手描き風の不揃いな角 */
+  --radius-soft: 14px 18px 12px 20px;
+
+  /* 動き */
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}

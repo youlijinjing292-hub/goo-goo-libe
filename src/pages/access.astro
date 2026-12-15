@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Icon from '../components/Icon.astro';
+import MapEmbed from '../components/MapEmbed.astro';
+import AddressText from '../components/AddressText.astro';
+import { site, telHref } from '../lib/site';
+---
+<BaseLayout
+  title="アクセス｜吉祥寺駅から徒歩5分ほど・ぐーぐーさん家"
+  description={`${site.address.full}。1階ぐーぐーぶっくす、2階ぐーぐー子ども文庫。地図アプリでは2-19-11と表示されます。`}
+  crumbs={[{ name: 'アクセス', path: '/access/' }]}
+  about={['org', 'books', 'bunko']}
+>
+  <PageHeader title="アクセス" doodle="wave" />
+  <div class="wrap access">
+    <div class="floors">
+      <a href="/bunko/" class="fl fl--2"><b>2F</b><span>{site.house.floor2.name}</span><small>{site.house.floor2.note}</small></a>
+      <a href="/books/" class="fl fl--1"><b>1F</b><span>{site.house.floor1.name}</span><small>{site.house.floor1.note}</small></a>
+    </div>
+    <dl class="nap">
+      <div><dt><Icon name="pin" size={24} />住所</dt><dd><AddressText /><br /><small>{site.address.mapNote}</small>
+        <MapEmbed />
+      </dd></div>
+      <div><dt><Icon name="house" size={24} />自転車</dt><dd>{site.house.bicycle}（<a href={site.house.bicycleUrl} rel="noopener">近隣の駐輪場</a>）</dd></div>
+      <div><dt><Icon name="phone" size={24} />電話</dt><dd class="num"><a href={telHref(site.tel)}>{site.tel}</a> ／ FAX {site.fax}</dd></div>
+      <div><dt><Icon name="letter" size={24} />お問い合わせ</dt><dd><a href="/contact/">お問い合わせフォーム</a></dd></div>
+    </dl>
+    <figure class="house-photo"><img src="/media/wp/2025/01/IMG_3953-rotated.webp" alt="ぐーぐーさん家の外観" width="480" height="640" loading="lazy" decoding="async" /><figcaption class="small">ぐーぐーさん家（外観）</figcaption></figure>
+  </div>
+</BaseLayout>
+
+<style>
+  .floors { display: grid; max-width: 30rem; margin: var(--space-3) 0; border: 4px solid var(--line); border-radius: 6px; overflow: hidden; }
+  .fl { display: grid; gap: 0.1rem; padding: 0.9rem 1rem; color: var(--ink); text-decoration: none; }
+  .fl:hover { color: var(--ink); text-decoration: none; }
+  .fl b { justify-self: start; padding: 0 0.4em; border-radius: 4px; color: var(--white); font-size: 0.8rem; }
+  .fl span { font-weight: 700; font-size: 1.2rem; }
+  .fl--2 { background: var(--mint); border-bottom: 4px solid var(--line); }
+  .fl--2 b { background: var(--green); }
+  .fl--1 { background: var(--peach); }
+  .fl--1 b { background: var(--red); }
+  .nap { display: grid; gap: 0.7rem; margin: 0 0 1rem; }
+  .nap div { display: grid; grid-template-columns: 9em 1fr; gap: 0.6rem; padding-bottom: 0.6rem; border-bottom: 2px dashed rgba(30,27,25,.25); }
+  .nap dt { display: flex; align-items: center; align-self: start; gap: 0.3rem; font-weight: 700; min-height: 1.9em; }
+  .nap dd { margin: 0; min-width: 0; }
+  .house-photo { margin: 0 0 0.4rem; }
+  .house-photo img { display: block; width: min(100%, 18rem); height: auto; border: 3px solid var(--line); border-radius: var(--radius-soft); }
+  .house-photo figcaption { margin-top: 0.3rem; color: var(--ink-sub); }
+  @media (max-width: 560px) { .nap div { grid-template-columns: 1fr; } }
+</style>

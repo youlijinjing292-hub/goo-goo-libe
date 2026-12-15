@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import LegacyBody from '../../components/LegacyBody.astro';
+import Icon from '../../components/Icon.astro';
+import { annualReports as reports } from '../../lib/annualReports';
+---
+<BaseLayout
+  title="組織概要・定款・事業報告"
+  description="特定非営利活動法人ぐーぐーらいぶの団体概要、所在地、活動内容、定款、事業報告書です。"
+  crumbs={[{ name: 'ぐーぐーらいぶについて', path: '/about/' }, { name: '組織概要', path: '/about/organization/' }]}
+>
+  <PageHeader title="組織概要" doodle="scribble" />
+  <div class="wrap">
+    <LegacyBody id="organization" class="org" />
+    <section class="prose" aria-labelledby="docs">
+      <h2 id="docs">定款・事業報告</h2>
+      <ul class="docs">
+        <li><a href="/files/teikan.pdf"><Icon name="book" size={24} />特定非営利活動法人ぐーぐーらいぶ定款（PDF）</a></li>
+        {reports.map((r) => <li><a href={r.href} data-fiscal-year={r.fiscalYear}><Icon name="pencil" size={24} />{r.label}（PDF）</a></li>)}
+      </ul>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .org :global(table) { max-width: 60rem; }
+  .org :global(th.kind) { background: var(--mint); }
+  section { margin-top: var(--space-4); }
+  .docs { list-style: none; padding: 0; }
+  .docs li { margin-bottom: 0.5rem; }
+  .docs a { display: inline-flex; align-items: center; gap: 0.4rem; }
+</style>

@@ -1,0 +1,33 @@
+---
+/**
+ * 「ぐーぐーらいぶ」を Googleマップで開くリンク（別タブ）。
+ * 表記の住所は 2-19-10 だが、近隣が同じ番地のため、Googleマップでは 2-19-11 の位置に「ぐーぐーらいぶ」のピンが立つ。
+ * リンク先（site.address.mapUrl）は「NPO法人ぐーぐーらいぶ 東京都武蔵野市吉祥寺本町2-19-11」の検索で、
+ * Googleマップに登録されている「ぐーぐーらいぶ」（吉祥寺本町2丁目19−11）の場所がそのまま開く（2026-12-14 確認）。
+ */
+import Icon from './Icon.astro';
+import { site } from '../lib/site';
+
+interface Props {
+  /** button：アクセスページなどの目立つボタン／text：フッターなどの文字リンク */
+  variant?: 'button' | 'text';
+  class?: string;
+}
+const { variant = 'text', class: cls } = Astro.props;
+---
+<a
+  href={site.address.mapUrl}
+  target="_blank"
+  rel="noopener noreferrer"
+  class:list={['map-link', variant === 'button' ? 'btn btn--paper map-link--button' : 'map-link--text', cls]}
+>
+  <Icon name="pin" size={variant === 'button' ? 26 : 20} />
+  <span><slot>Googleマップで開く</slot></span>
+  <span class="visually-hidden">（新しいタブで開きます）</span>
+</a>
+
+<style>
+  .map-link { display: inline-flex; align-items: center; gap: 0.4em; }
+  .map-link--text { font-weight: 700; }
+  .map-link :global(.icon) { flex: none; }
+</style>

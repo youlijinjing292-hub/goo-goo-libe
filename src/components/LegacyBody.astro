@@ -1,0 +1,15 @@
+---
+/**
+ * 旧サイトの固定ページ本文（src/content/legacy/*.md）をそのまま表示する。文言は変えない。
+ * Pages CMS の「固定ページの本文」から担当者が編集できる。
+ */
+import { getEntry, render } from 'astro:content';
+interface Props { id: string; class?: string }
+const { id, class: cls } = Astro.props;
+const entry = await getEntry('legacy', id);
+if (!entry) throw new Error(`legacy page not found: ${id}`);
+const { Content } = await render(entry);
+---
+<div class:list={['prose', cls]} data-legacy={id}>
+  <Content />
+</div>

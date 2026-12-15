@@ -1,0 +1,31 @@
+---
+import Icon from './Icon.astro';
+const path = Astro.url.pathname;
+const tabs = [
+  { href: '/books/', label: 'ぶっくす', icon: 'book' },
+  { href: '/bunko/', label: '子ども文庫', icon: 'picturebook' },
+  { href: '/calendar/', label: 'ひらいてる日', icon: 'calendar' },
+  { href: '/access/', label: 'アクセス', icon: 'pin' },
+] as const;
+---
+<nav class="tabbar" aria-label="よく使うページ">
+  {tabs.map((t) => (
+    <a href={t.href} class="tabbar__item" aria-current={path.startsWith(t.href) ? 'page' : undefined}>
+      <Icon name={t.icon} size={26} />
+      <span class="tabbar__label">{t.label}</span>
+    </a>
+  ))}
+</nav>
+
+<style>
+  .tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 44; display: grid; grid-template-columns: repeat(4, 1fr); background: var(--paper); border-top: var(--stroke) solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
+  .tabbar__item { display: grid; justify-items: center; gap: 1px; padding: 0.35rem 0.2rem 0.4rem; min-height: 56px; color: var(--ink); text-decoration: none; font-size: 0.72rem; font-weight: 700; }
+  .tabbar__item:hover { color: var(--ink); text-decoration: none; }
+  /* 4つとも同じ背景。いま見ているページだけ、見出しと同じ手描きの波線を文字の下に引く */
+  .tabbar__label { position: relative; display: inline-block; padding-bottom: 0.3em; }
+  .tabbar__label::after { content: ''; position: absolute; left: -0.25em; right: -0.25em; bottom: -0.05em; height: 0.6em; background: url('/doodles/underline-wave.svg') no-repeat center / 100% 100%; opacity: 0; transform: scaleX(0.6); transition: opacity 180ms, transform 220ms var(--ease-out); }
+  .tabbar__item[aria-current='page'] .tabbar__label::after,
+  .tabbar__item:active .tabbar__label::after { opacity: 1; transform: scaleX(1); }
+  @media (prefers-reduced-motion: reduce) { .tabbar__label::after { transition: none; } }
+  @media (min-width: 900px) { .tabbar { display: none; } }
+</style>

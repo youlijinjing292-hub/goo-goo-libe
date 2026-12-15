@@ -1,0 +1,156 @@
+@import './tokens.css';
+
+/* ---------- リセットと土台 ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 5rem; overflow-x: clip; }
+body {
+  margin: 0;
+  background-color: var(--paper);
+  /* 紙のざらつき（4KB前後のタイル。実行時のSVGフィルターは使わない） */
+  background-image: url('/textures/paper.webp');
+  background-size: 240px 240px;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: 1.9;
+  letter-spacing: 0.04em;
+  font-feature-settings: 'palt' 0;
+  overflow-wrap: anywhere;
+  overflow-x: clip; /* めくれる本のページなどが、ページを横に広げないように */
+  word-break: normal;
+  /* 日本語を文節ごとに折り返す（Chrome・Edge・Android）。対応していないブラウザは上の normal のまま */
+  word-break: auto-phrase;
+  line-break: strict;
+}
+/* サイトでよく使う名前（ぐーぐーぶっくす・吉祥寺など）を途中で改行しない。ビルド時に src/integrations/keep-words.mjs が囲む */
+g-nw { white-space: nowrap; }
+/* カレンダーのマスのように極端に狭い場所では、名前の途中でも折り返す */
+.cal__mark g-nw, .slot g-nw { white-space: normal; }
+img, svg, video { max-width: 100%; height: auto; }
+img { display: inline-block; vertical-align: middle; }
+a { color: var(--red-deep); text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
+a:hover { color: var(--red); text-decoration-style: wavy; }
+:focus-visible { outline: 3px solid var(--line); outline-offset: 3px; border-radius: 6px; }
+h1, h2, h3, h4 { line-height: 1.4; letter-spacing: 0.03em; margin: 0 0 0.6em; font-weight: 700; text-wrap: balance; }
+h1 { font-size: var(--fs-h1); line-height: 1.35; letter-spacing: 0.02em; }
+h2 { font-size: var(--fs-h2); }
+h3 { font-size: var(--fs-h3); line-height: 1.5; }
+p { margin: 0 0 1em; }
+small, .small { font-size: var(--fs-small); color: var(--ink-sub); line-height: 1.7; }
+.num { font-variant-numeric: tabular-nums; }
+.hand { font-family: var(--font-hand); font-weight: 600; }
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.skip-link { position: absolute; left: 1rem; top: -4rem; z-index: 100; background: var(--line); color: var(--white); padding: 0.5rem 1rem; border-radius: 8px; }
+.skip-link:focus { top: 1rem; color: var(--white); }
+
+/* ---------- レイアウト ---------- */
+.wrap { width: min(100% - var(--gutter) * 2, var(--wide)); margin-inline: auto; }
+.measure { max-width: var(--measure); }
+.section { padding-block: var(--space-5); }
+.section--tight { padding-block: var(--space-4); }
+.section--loose { padding-block: var(--space-6); }
+.zone-1f { background: var(--peach); }
+.zone-2f { background: var(--mint); }
+.zone-paper2 { background: var(--paper-2); }
+.stack > * + * { margin-top: var(--space-2); }
+
+/* ---------- 見出しの手描き下線（4種類。ページごとに変える） ---------- */
+.doodle-title { position: relative; display: inline-block; padding-bottom: 0.35em; }
+.doodle-title::after {
+  content: ''; position: absolute; left: -0.2em; right: -0.2em; bottom: 0; height: 0.55em;
+  background: no-repeat center / 100% 100%; pointer-events: none;
+}
+.doodle-title[data-doodle='wave']::after { background-image: url('/doodles/underline-wave.svg'); }
+.doodle-title[data-doodle='scribble']::after { background-image: url('/doodles/underline-scribble.svg'); }
+.doodle-title[data-doodle='loop']::after { background-image: url('/doodles/underline-loop.svg'); }
+.doodle-title[data-doodle='zigzag']::after { background-image: url('/doodles/underline-zigzag.svg'); }
+
+/* ---------- ボタン ---------- */
+.btn {
+  --btn-bg: var(--red); --btn-fg: var(--white);
+  position: relative; display: inline-flex; align-items: center; gap: 0.5em;
+  min-height: 48px; padding: 0.7em 1.4em; border: var(--stroke) solid var(--line);
+  border-radius: var(--radius-wobble); background: var(--btn-bg); color: var(--btn-fg);
+  font: 700 1rem/1.4 var(--font-body); letter-spacing: 0.06em; text-decoration: none;
+  box-shadow: var(--shadow-paper); cursor: pointer;
+  transition: transform 160ms var(--ease-out), box-shadow 160ms var(--ease-out), background-color 160ms;
+}
+.btn:hover { color: var(--btn-fg); text-decoration: none; background: var(--btn-hover, var(--red-deep)); }
+.btn:active { transform: translate(2px, 3px); box-shadow: 0 0 0 rgba(0, 0, 0, 0); }
+.btn--green { --btn-bg: var(--green); --btn-hover: var(--green-deep); }
+.btn--paper { --btn-bg: var(--paper); --btn-fg: var(--ink); --btn-hover: var(--paper-2); }
+.btn--small { min-height: 40px; padding: 0.45em 1em; font-size: 0.9375rem; }
+
+/* ---------- 本文（Markdown・旧サイトから移した本文） ---------- */
+.prose { max-width: var(--measure); }
+.prose h2 { margin-top: 2em; padding-left: 1.6em; position: relative; }
+.prose h2::before {
+  content: ''; position: absolute; left: 0; top: 0.35em; width: 1.15em; height: 1.15em;
+  background: url('/doodles/book-mark.svg') no-repeat center / contain;
+}
+.prose h3 { margin-top: 1.6em; padding-bottom: 0.2em; border-bottom: 2px dashed rgba(30, 27, 25, 0.35); display: inline-block; }
+.prose ul, .prose ol { padding-left: 1.4em; margin: 0 0 1em; }
+.prose li { margin-bottom: 0.35em; }
+.prose li::marker { color: var(--red); }
+.prose img {
+  max-width: min(100%, 420px); height: auto; margin: 0.4em 0.6em 0.6em 0; border-radius: 4px;
+  box-shadow: var(--shadow-paper); background: var(--white); padding: 5px;
+}
+.prose table { border-collapse: collapse; width: 100%; margin: 1em 0 1.5em; background: rgba(255, 255, 255, 0.6); font-size: 0.97em; }
+.prose th, .prose td { border: 2px solid var(--line); padding: 0.6em 0.8em; vertical-align: top; text-align: left; line-height: 1.75; }
+.prose th { background: var(--paper-2); white-space: nowrap; }
+.prose hr, hr.doodle {
+  border: 0; height: 18px; margin: 2em 0;
+  background: url('/doodles/divider-books.svg') no-repeat center / auto 100%;
+}
+.prose blockquote { margin: 1em 0; padding: 0.8em 1.2em; border-left: 5px solid var(--mustard); background: var(--paper-2); }
+.prose a[href^='http']::after { content: ' \2197\FE0E'; font-size: 0.8em; }
+@media (max-width: 640px) {
+  .prose table, .prose tbody, .prose tr, .prose th, .prose td { display: block; width: 100%; }
+  .prose tr { margin-bottom: 0.5em; }
+  .prose th { white-space: normal; border-bottom: 0; }
+  .prose td { border-top: 0; }
+}
+
+/* ---------- 汎用の飾り ---------- */
+.stamp {
+  display: inline-grid; place-items: center; min-width: 4.6em; min-height: 4.6em; padding: 0.4em;
+  border: var(--stroke) solid var(--line); border-radius: 50%; background: var(--mustard); color: var(--ink);
+  font: 600 0.95rem/1.25 var(--font-hand); text-align: center; transform: rotate(-4deg);
+}
+.tag {
+  display: inline-block; padding: 0.1em 0.7em; border: 2px solid var(--line); border-radius: 999px;
+  font-size: var(--fs-small); background: var(--white); line-height: 1.6;
+}
+.tag--1f { background: var(--peach); }
+.tag--2f { background: var(--mint); }
+.breadcrumb { font-size: var(--fs-small); color: var(--ink-sub); padding-top: var(--space-2); }
+.breadcrumb ol { list-style: none; display: flex; flex-wrap: wrap; gap: 0.3em; padding: 0; margin: 0; }
+.breadcrumb li + li::before { content: '›'; margin-right: 0.3em; }
+.breadcrumb a { color: var(--ink-sub); }
+
+/* ---------- 動きを減らす設定 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* ---------- キャラクター（全身）を地面に立たせる：足元の小さな影 ---------- */
+.gg-stand { position: relative; display: inline-block; }
+.gg-stand::after {
+  content: ''; position: absolute; left: 18%; right: 8%; bottom: -3px; height: 7px; z-index: -1;
+  background: radial-gradient(closest-side, rgba(30, 27, 25, 0.22), transparent); border-radius: 50%;
+}
+
+/* ---------- 本文の幅いっぱい版と、写真の横並び ---------- */
+.prose--full { max-width: none; }
+/* 写真だけが続く段落（旧サイトで縦に並んでいた写真）を2カラムの横並びに */
+.photos-row p:has(> img + img) {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1rem; align-items: start; margin: 1.2rem 0 1.4rem;
+}
+.photos-row p:has(> img + img) img { width: 100%; max-width: none; margin: 0; aspect-ratio: 4 / 3; object-fit: cover; }
+/* 導入文のカード（支援ページなど）：横幅いっぱい、写真は横並び */
+.intro-card { margin: var(--space-2) 0 var(--space-3); padding: 1.2rem 1.4rem 0.6rem; background: var(--white); border: 2px solid var(--line); border-radius: var(--radius-soft); box-shadow: var(--shadow-paper); }
+.intro-card p:has(> img + img) { margin-top: 0.2rem; }

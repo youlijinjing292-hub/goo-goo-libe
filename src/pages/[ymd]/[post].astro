@@ -1,0 +1,17 @@
+---
+/** 旧サイトから移したお知らせ（URLは旧サイトと同じ /YYYYMMDD/postID/） */
+import ArticleView from '../../components/ArticleView.astro';
+import { getNews } from '../../lib/articles';
+
+export async function getStaticPaths() {
+  const news = await getNews();
+  return news
+    .filter((n) => /^\/\d{8}\/post\d+\/$/.test(n.data.legacyPath ?? ''))
+    .map((n) => {
+      const [, ymd, post] = n.data.legacyPath!.split('/');
+      return { params: { ymd, post }, props: { entry: n } };
+    });
+}
+const { entry } = Astro.props;
+---
+<ArticleView entry={entry} />

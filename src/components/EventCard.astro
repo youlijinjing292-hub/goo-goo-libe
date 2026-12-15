@@ -1,0 +1,36 @@
+---
+/** イベントの「図書館の貸出カード」（日付印・会場・時間） */
+import { eventPath, timeRange, venueOf, type CalEvent } from '../lib/events';
+import { jstParts } from '../lib/site';
+interface Props { event: CalEvent; headingLevel?: 'h2' | 'h3' }
+const { event: e, headingLevel = 'h3' } = Astro.props;
+const p = jstParts(e.start);
+const v = venueOf(e);
+const H = headingLevel;
+---
+<article class:list={['ecard', { 'ecard--cancelled': e.cancelled }]}>
+  <p class="ecard__stamp" aria-hidden="true"><span class="num">{p.m}/{p.d}</span><span>{p.wd}</span></p>
+  <div class="ecard__body">
+    <H class="ecard__title"><a href={eventPath(e)}>{e.cancelled && <span class="ecard__cancel">中止</span>}{e.title}</a></H>
+    <dl class="ecard__rows">
+      <div><dt>日時</dt><dd class="num"><time datetime={e.start}>{p.y}年{p.md}（{p.wd}）</time> {timeRange(e)}</dd></div>
+      {(v || e.venueRaw) && <div><dt>会場</dt><dd>{e.venueRaw || v?.name}</dd></div>}
+      {Object.entries(e.fields).map(([k, val]) => <div><dt>{k}</dt><dd>{val}</dd></div>)}
+    </dl>
+  </div>
+</article>
+
+<style>
+  .ecard { display: grid; grid-template-columns: auto 1fr; gap: 0.9rem; padding: 0.9rem 1rem; background: var(--white); border: 2px solid var(--line); border-radius: 4px; box-shadow: var(--shadow-paper);
+    background-image: repeating-linear-gradient(transparent 0 1.75rem, rgba(47, 107, 94, 0.16) 1.75rem calc(1.75rem + 1px)); background-position: 0 2.3rem; }
+  .ecard__stamp { display: grid; place-items: center; align-content: center; width: 4.4rem; height: 4.4rem; margin: 0; border: 2.5px solid var(--red-deep); border-radius: 50%; color: var(--red-deep); font: 700 1.05rem/1.1 var(--font-body); transform: rotate(-6deg); }
+  .ecard__stamp span:last-child { font-size: 0.75rem; }
+  .ecard__title { font-size: 1.05rem; margin: 0 0 0.3rem; line-height: 1.5; }
+  .ecard__title a { color: var(--ink); }
+  .ecard__rows { margin: 0; display: grid; gap: 0.1rem; font-size: 0.9rem; }
+  .ecard__rows div { display: grid; grid-template-columns: 3.2em 1fr; gap: 0.4rem; }
+  .ecard__rows dt { color: var(--ink-sub); }
+  .ecard__rows dd { margin: 0; }
+  .ecard__cancel { display: inline-block; margin-right: 0.4em; padding: 0 0.5em; border: 2px solid var(--red-deep); color: var(--red-deep); border-radius: 4px; font-size: 0.85rem; }
+  .ecard--cancelled .ecard__title a { text-decoration: line-through; }
+</style>

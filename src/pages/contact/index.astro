@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import { site, isConfigured, absUrl, telHref } from '../../lib/site';
+const key = site.contactForm.accessKey;
+const ready = isConfigured(key);
+const types = [
+  { v: 'general', label: '一般のお問い合わせ' },
+  { v: 'bunko', label: 'ぐーぐー子ども文庫の予約・キャンセル' },
+  { v: 'books', label: 'ぐーぐーぶっくす（本の相談・注文）' },
+  { v: 'ohanashi', label: '出張おはなし会のご依頼' },
+  { v: 'event', label: 'イベントについて' },
+  { v: 'donation', label: '本の寄贈について' },
+  { v: 'volunteer', label: 'ボランティアについて' },
+  { v: 'government', label: '行政・施設・団体の方から' },
+  { v: 'media', label: '取材のご依頼' },
+];
+---
+<BaseLayout
+  title="お問い合わせ"
+  description="NPO法人「ぐーぐーらいぶ」へのお問い合わせフォームです。子ども文庫のご予約、出張おはなし会のご依頼、本の寄贈やボランティアのご相談もこちらから。"
+  crumbs={[{ name: 'お問い合わせ', path: '/contact/' }]}
+  pageType="ContactPage"
+>
+  <PageHeader title="お問い合わせ" doodle="wave" lead="NPO法人「ぐーぐーらいぶ」へのお問い合せは下記のフォームをご利用下さい。※ご記入の上「送信ボタン」を押して下さい。内容を確認の上、担当者よりご連絡致します。" />
+  <div class="wrap">
+    <p class="small">お電話：<a href={telHref(site.tel)} class="num">{site.tel}</a>／FAX：<span class="num">{site.fax}</span>　子ども文庫のご予約は、LINE公式アカウントなどSNSでのご連絡でも大丈夫です。</p>
+    {!ready && (
+      <p class="notice" role="status">（準備中）フォームの送信先の設定が完了するまでは、お電話または <a href={`mailto:${site.email}`}>{site.email}</a> までご連絡ください。<br /><small>管理者の方へ：src/data/site.json の contactForm.accessKey に {'{{要設定：Web3Forms のアクセスキー}}'} を設定してください。</small></p>
+    )}
+    <form class="form" method="POST" action={site.contactForm.endpoint} data-ready={ready ? 'yes' : 'no'}>
+      <input type="hidden" name="access_key" value={ready ? key : ''} />
+      <input type="hidden" name="subject" value="【ぐーぐーらいぶHP】お問い合わせ" />
+      <input type="hidden" name="from_name" value="ぐーぐーらいぶ ホームページ" />
+      <input type="hidden" name="redirect" value={absUrl('/contact/thanks/')} />
+      <input type="checkbox" name="botcheck" class="visually-hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+      <div class="field">
+        <label for="f-type">お問い合わせの種類</label>
+        <select id="f-type" name="種類">{types.map((t) => <option value={t.label} data-type={t.v}>{t.label}</option>)}</select>
+      </div>
+      <div class="field">
+        <label for="f-name">お名前<span class="req">必須</span></label>
+        <input id="f-name" name="name" type="text" required autocomplete="name" />
+      </div>
+      <div class="field">
+        <label for="f-email">メールアドレス<span class="req">必須</span></label>
+        <input id="f-email" name="email" type="email" required autocomplete="email" inputmode="email" />
+      </div>
+      <div class="field">
+        <label for="f-tel">電話番号</label>
+        <input id="f-tel" name="電話番号" type="tel" autocomplete="tel" inputmode="tel" />
+      </div>
+      <div class="field">
+        <label for="f-title">件名<span class="req">必須</span></label>
+        <input id="f-title" name="件名" type="text" required />
+      </div>
+      <div class="field">
+        <label for="f-body">お問い合わせ内容<span class="req">必須</span></label>
+        <textarea id="f-body" name="message" rows="8" required></textarea>
+      </div>
+      <div class="field field--check">
+        <input id="f-agree" name="個人情報の取扱いへの同意" type="checkbox" value="同意する" required />
+        <label for="f-agree">「<a href="/privacy/">個人情報保護方針</a>」ページに記載されています個人情報の取扱いについて同意する場合は、左のチェックボタンを押してください。</label>
+      </div>
+      <button type="submit" class="btn" disabled={!ready}>送信する</button>
+    </form>
+  </div>
+</BaseLayout>
+
+<script>
+  // ?type=bunko などで来たときは、お問い合わせの種類を選んでおく
+  const t = new URLSearchParams(location.search).get('type');
+  const sel = document.getElementById('f-type') as HTMLSelectElement | null;
+  if (t && sel) {
+    const opt = [...sel.options].find((o) => o.dataset.type === t);
+    if (opt) sel.value = opt.value;
+  }
+</script>
+
+<style>
+  .notice { padding: 0.8rem 1rem; border: 2px dashed var(--red-deep); border-radius: var(--radius-soft); background: var(--white); }
+  .form { max-width: 40rem; margin-top: var(--space-3); display: grid; gap: 1.1rem; }
+  .field { display: grid; gap: 0.3rem; }
+  .field label { font-weight: 700; }
+  .req { margin-left: 0.5em; padding: 0 0.5em; border-radius: 4px; background: var(--red); color: var(--white); font-size: 0.75rem; vertical-align: 0.15em; }
+  input[type='text'], input[type='email'], input[type='tel'], select, textarea {
+    font: inherit; width: 100%; min-height: 48px; padding: 0.6rem 0.8rem; border: 2px solid var(--line); border-radius: 10px; background: var(--white); color: var(--ink);
+  }
+  textarea { resize: vertical; }
+  .field--check { grid-template-columns: auto 1fr; align-items: start; gap: 0.6rem; }
+  .field--check input { width: 1.4rem; height: 1.4rem; margin-top: 0.3rem; accent-color: var(--green); }
+  .field--check label { font-weight: 400; }
+  .btn[disabled] { opacity: 0.5; cursor: not-allowed; }
+</style>

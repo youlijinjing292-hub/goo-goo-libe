@@ -1,0 +1,156 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import SummaryBlock from '../components/SummaryBlock.astro';
+import LegacyBody from '../components/LegacyBody.astro';
+import RelatedReports from '../components/RelatedReports.astro';
+import WeekStrip from '../components/WeekStrip.astro';
+import ActionButton from '../components/ActionButton.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../lib/site';
+
+/** 旧サイト本文の「＜開庫日時＞〜＜キャンセル＞」の5つの節（src/content/legacy/child-library/05*.md） */
+const guideParts = [
+  { id: 'child-library/05a-guide-days', key: 'guide-days', label: '開庫日時', icon: 'calendar' },
+  { id: 'child-library/05b-guide-fee', key: 'guide-fee', label: '利用料', icon: 'yen' },
+  { id: 'child-library/05c-guide-time', key: 'guide-time', label: '利用時間', icon: 'clock' },
+  { id: 'child-library/05d-guide-how', key: 'guide-how', label: 'ご利用方法・予約', icon: 'letter' },
+  { id: 'child-library/05e-guide-cancel', key: 'guide-cancel', label: 'キャンセル', icon: 'phone' },
+] as const;
+/** 助成の実績（旧サイト本文のまま、新しい順） */
+---
+<BaseLayout
+  title="ぐーぐー子ども文庫｜吉祥寺の親子の小さな図書館・居場所"
+  description="NPO法人ぐーぐーらいぶが運営する、子ども優先の親子のための小さな図書館。基本毎週水・日の13:00〜19:00開庫、大人500円・子ども無料。ご予約優先、本の貸出もできます。"
+  crumbs={[{ name: 'ぐーぐー子ども文庫', path: '/bunko/' }]}
+  about={['bunko']}
+  zone="2f"
+>
+  <PageHeader title="ぐーぐー子ども文庫" doodle="scribble" tone="2f" floorLabel="ぐーぐーさん家 2階">
+    <SummaryBlock label="ぐーぐー子ども文庫とは" wide withCharacter hideLabel>
+      <p>NPO法人ぐーぐーらいぶが運営している、子ども優先の親子のための小さな図書館です。{site.bunko.openDays} {site.bunko.openHours}に開庫しています（{site.bunko.feeAdult}、{site.bunko.feeChild}）。</p>
+    </SummaryBlock>
+  </PageHeader>
+
+  <div class="wrap">
+    <section aria-labelledby="week" class="guide">
+      <h2 id="week">これからの開庫日</h2>
+      <WeekStrip days={7} />
+      <p><a href="/calendar/">カレンダーで来月まで見る</a></p>
+    </section>
+
+  </div>
+
+  <!-- ここから旧サイトの本文（文言はそのまま）。節ごとにカード・表・色で読みやすく並べ直している -->
+  <section class="band band--paper" aria-labelledby="rules">
+    <div class="wrap">
+      <h2 id="rules" class="band__title"><Icon name="calendar" size={34} /> ご利用案内</h2>
+      <div class="rule-grid">
+        {guideParts.map((p, i) => (
+          <article class:list={['rule-card', `rule-card--${i % 3}`]} id={p.key}>
+            <p class="rule-card__label"><Icon name={p.icon} size={30} /><span>{p.label}</span></p>
+            <LegacyBody id={p.id} class="prose--full card-prose" />
+          </article>
+        ))}
+      </div>
+      <article class="notes-card" id="notes">
+        <h3 class="notes-card__title"><Icon name="hand" size={30} /> ご利用の前に</h3>
+        <LegacyBody id="child-library/06-notes" class="prose--full card-prose notes-prose" />
+      </article>
+      <article class="point-card" id="point">
+        <p class="point-card__stamp" aria-hidden="true">ポイント</p>
+        <LegacyBody id="child-library/01-point" class="prose--full card-prose" />
+      </article>
+      <p class="band__cta"><ActionButton href="/contact/?type=bunko" icon="calendar" tone="green">子ども文庫を予約する</ActionButton></p>
+    </div>
+  </section>
+
+  <section class="band band--mint" aria-labelledby="what">
+    <div class="wrap">
+      <h2 id="what" class="band__title"><Icon name="picturebook" size={34} /> ぐーぐー子ども文庫とは</h2>
+      <div class="about-grid">
+        <article class="soft-card" id="open-house"><LegacyBody id="child-library/02-open-house" class="prose--full card-prose photo-fit" /></article>
+        <article class="soft-card soft-card--wide" id="about"><LegacyBody id="child-library/03-about" class="prose--full card-prose photo-fit" /></article>
+        <article class="soft-card soft-card--wide" id="how-to-use"><LegacyBody id="child-library/04-how-to-use" class="prose--full card-prose photo-fit" /></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--paper" aria-labelledby="history">
+    <div class="wrap">
+      <h2 id="history" class="band__title"><Icon name="book" size={34} /> これまでのぐーぐー子ども文庫</h2>
+      <div class="history-grid">
+        <article class="soft-card" id="nishikubo"><LegacyBody id="child-library/08-nishikubo" class="prose--full card-prose photo-grid" /></article>
+        <article class="soft-card soft-card--akachan" id="akachan">
+          <LegacyBody id="child-library/12-akachan" class="prose--full card-prose photo-fit" />
+          <LegacyBody id="child-library/13-akachan-detail" class="prose--full card-prose" />
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <RelatedReports activity="bunko" title="ぐーぐー子ども文庫" />
+  </div>
+</BaseLayout>
+
+<style>
+  .guide { margin-top: var(--space-4); }
+  .guide :global(.btn) { margin-top: 0.8rem; }
+
+  /* ── 本文エリア：画面幅いっぱいの色の帯＋カード ── */
+  .band { margin-top: var(--space-5); padding: var(--space-4) 0; border-top: var(--stroke) solid var(--line); }
+  .band--paper { background: var(--paper-2); }
+  .band--mint { background: var(--mint); }
+  .band--peach { background: var(--peach); }
+  .band__title { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1.2rem; }
+  .band__cta { margin-top: var(--space-3); padding-top: 0.6rem; }
+  .band + .band { margin-top: 0; }
+
+  /* 旧本文の中の太字の見出し（＜利用料＞など）・余白をカード向けに整える */
+  .band :global(.card-prose p) { margin: 0 0 0.7em; }
+  .band :global(.card-prose p:last-child) { margin-bottom: 0; }
+  .band :global(.card-prose strong) { color: var(--ink); }
+  .band :global(.card-prose img) { max-width: 100%; }
+
+  /* ご利用案内：5枚のカードを横に並べる */
+  /* 5枚：PCは上に3枚（日時・料金・時間）、下に2枚（方法・キャンセル）。スマホは1列 */
+  .rule-grid { display: grid; gap: 1.6rem 1rem; grid-template-columns: 1fr; }
+  @media (min-width: 760px) { .rule-grid { grid-template-columns: repeat(2, 1fr); } .rule-card:last-child { grid-column: span 2; } }
+  @media (min-width: 1040px) { .rule-grid { grid-template-columns: repeat(6, 1fr); } .rule-card { grid-column: span 2; } .rule-card:nth-child(n + 4) { grid-column: span 3; } }
+  .rule-card { position: relative; padding: 2.6rem 1.1rem 1.1rem; background: var(--white); border: 2px solid var(--line); border-radius: var(--radius-soft); box-shadow: var(--shadow-paper); }
+  .rule-card--0 { box-shadow: inset 0 8px 0 var(--green), var(--shadow-paper); }
+  .rule-card--1 { box-shadow: inset 0 8px 0 var(--mustard), var(--shadow-paper); }
+  .rule-card--2 { box-shadow: inset 0 8px 0 var(--red), var(--shadow-paper); }
+  .rule-card__label { position: absolute; top: -0.9rem; left: 0.9rem; display: inline-flex; align-items: center; gap: 0.3rem; margin: 0; padding: 0.15rem 0.8rem 0.15rem 0.4rem; background: var(--paper); border: 2px solid var(--line); border-radius: 999px; font-weight: 700; }
+  /* 旧本文の「＜開庫日時＞」などの見出し行は、カードの見出し（上のラベル）と重なるので小さく控えめに */
+  .rule-card :global(.card-prose > p:first-child > strong:first-child) { display: inline-block; font-size: 0.82rem; color: var(--ink-sub); font-weight: 700; }
+
+  .notes-card { margin-top: 1.4rem; padding: 1.2rem 1.4rem; background: var(--white); border: 2px solid var(--line); border-radius: var(--radius-soft); box-shadow: inset 8px 0 0 var(--red), var(--shadow-paper); }
+  .notes-card__title { display: flex; align-items: center; gap: 0.4rem; font-size: 1.1rem; margin: 0 0 0.6rem; }
+  /* 「・」で始まる行が並ぶ注意事項：行間をゆったりと、2段組（PC） */
+  .band :global(.notes-prose p) { line-height: 2.05; }
+  @media (min-width: 900px) { .band :global(.notes-prose) { column-count: 2; column-gap: 2.4rem; column-rule: 2px dashed rgba(30, 27, 25, 0.18); } }
+
+  .point-card { position: relative; margin-top: 1.4rem; padding: 1.4rem 1.4rem 1.2rem 1.6rem; background: #fbefcf; border: 2px solid var(--line); border-radius: var(--radius-wobble); }
+  .point-card__stamp { font-family: var(--font-body); font-weight: 700; font-size: 0.95rem; letter-spacing: 0.08em; position: absolute; top: -1rem; right: 1.2rem; margin: 0; padding: 0.2rem 0.9rem; background: var(--mustard); border: 2px solid var(--line); border-radius: 999px; transform: rotate(-4deg); }
+
+  /* ぐーぐー子ども文庫とは：写真と文のカード */
+  .about-grid { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
+  .soft-card { padding: 1.2rem 1.4rem; background: var(--white); border: 2px solid var(--line); border-radius: var(--radius-soft); box-shadow: var(--shadow-paper); min-width: 0; }
+  @media (min-width: 900px) { .soft-card--wide { grid-column: span 1; } }
+  .band :global(.photo-fit img) { display: block; width: 100%; max-width: 28rem; height: auto; margin: 0.4rem 0 0.8rem; }
+  .band :global(.photo-side img) { float: right; width: min(42%, 20rem); margin: 0 0 1rem 1.2rem; }
+  .band :global(.photo-side::after) { content: ''; display: block; clear: both; }
+  @media (max-width: 640px) { .band :global(.photo-side img) { float: none; width: 100%; margin: 0.4rem 0 0.8rem; } }
+
+  /* これまでの子ども文庫：写真をタイル状に */
+  .history-grid { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); align-items: start; }
+  .band :global(.photo-grid ul:has(img)) { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.6rem; }
+  .band :global(.photo-grid ul:has(img) img) { width: 100%; max-width: none; margin: 0; aspect-ratio: 4 / 3; object-fit: cover; }
+  .band :global(.photo-grid p:has(> img + img)) { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.6rem; }
+  .band :global(.photo-grid p img) { max-width: 100%; }
+  .soft-card--akachan { background: #fffaf3; }
+
+  /* 助成の実績：小さなカードを並べる */
+</style>

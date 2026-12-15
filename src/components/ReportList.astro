@@ -1,0 +1,25 @@
+---
+import { articlePath, type ReportEntry } from '../lib/articles';
+import { formatDateDots } from '../lib/site';
+import { ACTIVITY_LABELS, groupOf } from '../lib/reportsIndex';
+interface Props { list: ReportEntry[] }
+const { list } = Astro.props;
+---
+<ul class="rlist">
+  {list.map((r) => (
+    <li data-group={groupOf(r.data.activity)}>
+      {r.data.cover ? <img src={r.data.cover} alt="" width="72" height="54" loading="lazy" decoding="async" /> : <span class="noimg" aria-hidden="true"></span>}
+      <span class="rlist__meta small"><time class="num" datetime={r.data.date.toISOString().slice(0, 10)}>{formatDateDots(r.data.date)}</time> <a class="cat" href={`/reports/activity/${r.data.activity}/`}>{ACTIVITY_LABELS[r.data.activity]}</a></span>
+      <a class="rlist__title" href={articlePath(r)}>{r.data.title}</a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .rlist { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.2rem; max-width: 56rem; }
+  .rlist li { display: grid; grid-template-columns: 72px 1fr; grid-template-rows: auto auto; column-gap: 0.8rem; padding: 0.5rem 0; border-bottom: 2px dashed rgba(30,27,25,.2); }
+  .rlist img, .noimg { grid-row: span 2; width: 72px; height: 54px; object-fit: cover; border: 2px solid var(--line); border-radius: 3px; background: var(--paper-2); }
+  .rlist__meta { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+  .cat { color: var(--green-deep); }
+  .rlist__title { font-weight: 700; line-height: 1.5; }
+</style>

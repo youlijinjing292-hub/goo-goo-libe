@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHeader from '../../../components/PageHeader.astro';
+import { archive, archiveYears } from '../../../lib/events';
+import { jstParts } from '../../../lib/site';
+
+export function getStaticPaths() {
+  return archiveYears().map((y) => ({ params: { year: String(y) } }));
+}
+const { year } = Astro.params;
+const list = archive.filter((e) => e.start.startsWith(year!));
+const byMonth = new Map<number, typeof list>();
+for (const e of list) { const m = Number(e.start.slice(5, 7)); byMonth.set(m, [...(byMonth.get(m) ?? []), e]); }
+const label = { books: '1F', bunko: '2F', event: '★' } as const;
+---
+<BaseLayout
+  title={`${year}年のイベントの記録`}
+  description={`NPO法人ぐーぐーらいぶの${year}年のおはなし会・子ども文庫・ワークショップなど${list.length}件のイベントの記録です。`}
+  crumbs={[{ name: 'イベント情報', path: '/events/' }, { name: '過去のイベントの記録', path: '/archive/events/' }, { name: `${year}年`, path: `/archive/events/${year}/` }]}
+>
+  <PageHeader title={`${year}年のイベントの記録`} doodle="zigzag" lead={`${list.length}件`} />
+  <div class="wrap">
+    <nav class="ylinks" aria-label="ほかの年">{archiveYears().map((y) => <a href={`/archive/events/${y}/`} aria-current={String(y) === year ? 'page' : undefined}>{y}</a>)}</nav>
+    {[...byMonth].map(([m, evs]) => (
+      <section>
+        <h2 class="h3">{m}月</h2>
+        <ul class="list">
+          {evs.map((e) => { const p = jstParts(e.start + '+09:00'); return (
+            <li><span class="num d">{p.m}/{p.d}（{p.wd}）{e.allDay ? '' : p.hm}</span><span class:list={['k', `k--${e.calendar}`]}>{label[e.calendar]}</span><span>{e.title}</span></li>
+          ); })}
+        </ul>
+      </section>
+    ))}
+  </div>
+</BaseLayout>
+
+<style>
+  .ylinks { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
+  .ylinks a { padding: 0.1rem 0.6rem; border: 2px solid var(--line); border-radius: 999px; background: var(--white); text-decoration: none; color: var(--ink); }
+  .ylinks a[aria-current='page'] { background: var(--mustard); }
+  .h3 { font-size: var(--fs-h3); margin-top: 1.5em; }
+  .list { list-style: none; padding: 0; margin: 0; }
+  .list li { display: grid; grid-template-columns: 8.5em 2.2em 1fr; gap: 0.4rem; padding: 0.3rem 0; border-bottom: 1px dashed rgba(30,27,25,.25); font-size: 0.95rem; }
+  .k { text-align: center; border-radius: 4px; color: var(--white); font-size: 0.75rem; align-self: center; }
+  .k--books { background: var(--red); } .k--bunko { background: var(--green); } .k--event { background: var(--mustard); color: var(--ink); }
+  @media (max-width: 560px) { .list li { grid-template-columns: 1fr; } .k { justify-self: start; padding: 0 0.4em; } }
+</style>

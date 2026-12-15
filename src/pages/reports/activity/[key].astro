@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHeader from '../../../components/PageHeader.astro';
+import ReportList from '../../../components/ReportList.astro';
+import { getReports } from '../../../lib/articles';
+import { ACTIVITY_LABELS } from '../../../lib/reportsIndex';
+export async function getStaticPaths() {
+  const all = await getReports();
+  return Object.keys(ACTIVITY_LABELS)
+    .map((key) => ({ params: { key }, props: { list: all.filter((r) => r.data.activity === key) } }))
+    .filter((p) => p.props.list.length > 0);
+}
+const { key } = Astro.params;
+const { list } = Astro.props;
+const label = ACTIVITY_LABELS[key!];
+---
+<BaseLayout
+  title={`活動レポート：${label}`}
+  description={`NPO法人ぐーぐーらいぶの「${label}」の活動レポート（${list.length}件）です。`}
+  crumbs={[{ name: '活動レポート', path: '/reports/' }, { name: label, path: `/reports/activity/${key}/` }]}
+>
+  <PageHeader title={`活動レポート：${label}`} doodle="wave" lead={`${list.length}件`} />
+  <div class="wrap"><ReportList list={list} /></div>
+</BaseLayout>

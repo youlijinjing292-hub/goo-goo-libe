@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import ActionButton from '../../components/ActionButton.astro';
+import { events, eventPath, timeRange, venueOf, type CalEvent } from '../../lib/events';
+import { jstParts } from '../../lib/site';
+import { eventNode } from '../../lib/jsonld';
+import { marked } from '../../lib/markdown';
+
+export function getStaticPaths() {
+  return events.filter((e) => e.calendar === 'event').map((e) => ({ params: { slug: e.slug }, props: { e } }));
+}
+const { e } = Astro.props as { e: CalEvent };
+const p = jstParts(e.start);
+const v = venueOf(e);
+const path = eventPath(e);
+const html = marked(e.bodyMarkdown);
+const desc = `${p.y}年${p.md}（${p.wd}）${timeRange(e)}、${e.venueRaw || v?.name || 'ぐーぐーさん家'}。${e.summary}`.slice(0, 120);
+---
+<BaseLayout
+  title={`${e.cancelled ? '【中止】' : ''}${e.title}（${p.md}）`}
+  description={desc}
+  crumbs={[{ name: 'イベント情報', path: '/events/' }, { name: e.title, path }]}
+  jsonld={[eventNode(e, path)]}
+>
+  <PageHeader title={`${e.cancelled ? '【中止】' : ''}${e.title}`} doodle="wave" />
+  <div class="wrap">
+    <dl class="info">
+      <div><dt>日時</dt><dd class="num"><time datetime={e.start}>{p.y}年{p.md}（{p.wd}）</time> {timeRange(e)}</dd></div>
+      <div><dt>会場</dt><dd>{e.venueRaw || v?.name}{v?.address && <><br /><small>{v.address}</small></>}{v?.note && <><br /><small>{v.note}</small></>}</dd></div>
+      {Object.entries(e.fields).map(([k, val]) => <div><dt>{k}</dt><dd>{val}</dd></div>)}
+    </dl>
+    {e.bodyMarkdown && <div class="prose" set:html={html} />}
+    <p class="cta"><ActionButton href="/contact/?type=event" icon="letter">このイベントについて問い合わせる</ActionButton> <a href="/events/" class="btn btn--paper">イベント一覧へ</a></p>
+  </div>
+</BaseLayout>
+
+<style>
+  .info { margin: var(--space-2) 0 var(--space-3); display: grid; gap: 0.5rem; max-width: 40rem; padding: 1rem 1.2rem; background: var(--white); border: 2px solid var(--line); border-radius: var(--radius-soft); box-shadow: var(--shadow-paper); }
+  .info div { display: grid; grid-template-columns: 4em 1fr; gap: 0.6rem; }
+  .info dt { font-weight: 700; color: var(--red-deep); }
+  .info dd { margin: 0; }
+  .cta { margin-top: var(--space-3); display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.8rem 1rem; }
+</style>

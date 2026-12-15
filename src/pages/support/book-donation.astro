@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import LegacyBody from '../../components/LegacyBody.astro';
+import ActionButton from '../../components/ActionButton.astro';
+---
+<BaseLayout
+  title="本の寄贈・ブックポスト｜1冊から受け付けています"
+  description="絵本・児童書を中心に、1点から本の寄贈を受け付けています。郵送・持参・ブックポストへの投函の3つの方法があります。"
+  crumbs={[{ name: '支援の方法', path: '/support/' }, { name: '本の寄贈', path: '/support/book-donation/' }]}
+  about={['org', 'books']}
+>
+  <PageHeader title="本の寄贈によるご支援" doodle="loop" />
+  <div class="wrap">
+    <LegacyBody id="parts/donation-books" />
+    <p class="cta"><ActionButton href="/contact/?type=donation" icon="book">寄贈について問い合わせる</ActionButton></p>
+    <p>ご寄贈いただいた本は、2階の<a href="/bunko/">ぐーぐー子ども文庫</a>の資料として活用するほか、1階の<a href="/books/">ぐーぐーぶっくす</a>などで売却し、運営費に充てさせて頂きます。</p>
+  </div>
+</BaseLayout>
+<style>.cta { margin: var(--space-3) 0; padding-top: 0.6rem; }</style>

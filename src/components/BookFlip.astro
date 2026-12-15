@@ -1,0 +1,258 @@
+---
+/**
+ * ぐーぐーぶっくすの事業を「本のページをめくって」見るUI。
+ * - 前へ／次へボタン、しおり型のタブ（ページ切替）、キーボードの←→、スマホのスワイプに対応
+ * - ページは左の綴じ目を軸に rotateY でめくれる（transform のみ）。動きを減らす設定ではめくり動作なしで切り替わる
+ * - 自動めくり：6.5秒ごとに次のページへ（最後のページの次は最初に戻る）。本にマウスを乗せている間・本の中を操作している間・
+ *   本が画面の外にある間・タブが裏にある間は止まり、手動で操作したら最初から数え直す（操作ボタンは「まえへ」「つぎへ」だけ）。
+ *   動きを減らす設定（OS）の閲覧者には自動めくりをしない（手動の「まえへ」「つぎへ」でめくる）
+ * - JSが動かない環境では、すべてのページが縦に並んで読める（情報が隠れない）
+ * 内容はすべて旧サイトに書かれていた事実（出典リンク付き）。
+ */
+
+const pages = [
+  {
+    tab: '本の販売',
+    title: '古書を含む本の販売',
+    body: [
+      'ぐーぐーさん家の1階で、古書を含む本を販売しています（組織概要「ぐーぐーぶっくす（古書含む本の販売）」）。',
+      'ご寄贈いただいた本は、文庫資料として所蔵し活用させて頂くほか、売却し、運営費に充てさせて頂きます。',
+    ],
+    link: { href: '/support/book-donation/', label: '本の寄贈について' },
+    color: 'red',
+  },
+  {
+    tab: '司書に相談',
+    title: '司書に相談',
+    body: [
+      'ぐーぐーらいぶは、主に図書館司書で構成するNPO法人です。絵本のご相談も、図書館司書スタッフがお受けします。',
+      'クリスマス絵本の受注販売では、サービスで一冊ずつ手作業でラミネートをかけてお渡ししてきました。',
+    ],
+    link: { href: '/contact/?type=books', label: '本の相談をする' },
+    color: 'green',
+  },
+  {
+    tab: '選書・取り寄せ',
+    title: '選書・お取り寄せ',
+    body: [
+      'ぐーぐーらいぶでは、本の受注販売（ぐーぐーぶっくす）をおこなっています。ご注文いただいた絵本が揃いましたらご連絡をいたします。',
+      '子ども文庫まで取りに来ていただくか、おはなし会など、ぐーぐーの定期イベントでのお渡しも可能です（配送をご希望の方は別途配送費をご負担いただく形でご対応可能）。',
+    ],
+    link: { href: '/20191116/post35804/', label: 'クリスマス絵本のお知らせ（2019年）' },
+    color: 'mustard',
+  },
+  {
+    tab: '出張販売',
+    title: '出張販売（マルシェ出店）',
+    body: [
+      '三鷹駅前タワーズマルシェなどに「ぐーぐーぶっくす」として出店し、テントで絵本の古本などを販売しています。',
+      'マルシェでは、ぐーぐーのミニおはなし会（大型絵本の読み聞かせ）も行っています。',
+    ],
+    link: { href: '/events/', label: 'これからのイベントを見る' },
+    color: 'peach',
+  },
+  {
+    tab: '本棚',
+    title: 'ぐーぐーオリジナル本棚',
+    body: [
+      '基本は幅・奥行共に30㎝、高さ100㎝とコンパクト（45㎝幅もあります）。キャスター付きで移動も楽々、すべてのキャスターにストッパーもついています。',
+      '受注生産です。実物はぐーぐーにあるので、気になる方は是非見に来てください。',
+    ],
+    link: { href: '/20210401/post36015/', label: 'オリジナル本棚のお知らせ' },
+    color: 'mint',
+  },
+  {
+    tab: 'ポイント',
+    title: '2階の子ども文庫とつながるポイント',
+    body: [
+      'ぐーぐーで本をご購入いただければ1冊1ポイント。ぐーぐーポイント5つで、2階のぐーぐー子ども文庫の大人1人1回のご利用が無料になります。',
+    ],
+    link: { href: '/20251110/post40599/', label: 'ポイント制度のお知らせ' },
+    color: 'red',
+  },
+] as const;
+---
+<div class="bookflip" data-bookflip>
+  <div class="bookflip__tabs" role="tablist" aria-label="ぐーぐーぶっくすでできること">
+    {pages.map((p, i) => (
+      <button type="button" role="tab" class:list={['bookflip__tab', `tone-${p.color}`]} id={`bf-tab-${i}`} aria-controls={`bf-page-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-goto={i}>{p.tab}</button>
+    ))}
+  </div>
+
+  <div class="bookflip__book">
+    <div class="bookflip__pages">
+      {pages.map((p, i) => (
+        <section class:list={['bookflip__page', `tone-${p.color}`, { 'is-current': i === 0 }]} id={`bf-page-${i}`} role="tabpanel" aria-labelledby={`bf-tab-${i}`} data-index={i}>
+          <p class="bookflip__no hand num">{i + 1} / {pages.length}</p>
+          <h3 class="bookflip__title">{p.title}</h3>
+          {p.body.map((t) => <p>{t}</p>)}
+          <p class="bookflip__link"><a href={p.link.href}>{p.link.label}</a></p>
+        </section>
+      ))}
+    </div>
+  </div>
+
+  <div class="bookflip__nav">
+    <button type="button" class="bookflip__btn" data-prev aria-label="前のページへ">← まえへ</button>
+    <div class="bookflip__mid">
+      <span class="bookflip__count hand num" aria-live="polite"><span data-current>1</span> / {pages.length}</span>
+      <span class="bookflip__timer" aria-hidden="true"><span data-timer></span></span>
+    </div>
+    <button type="button" class="bookflip__btn" data-next aria-label="次のページへ">つぎへ →</button>
+  </div>
+</div>
+
+<style>
+  .bookflip { --tone: var(--red); display: grid; gap: 0.8rem; max-width: 30rem; margin-inline: auto; width: 100%; }
+  .tone-red { --tone: var(--red); --tone-soft: var(--peach); }
+  .tone-green { --tone: var(--green); --tone-soft: var(--mint); }
+  .tone-mustard { --tone: var(--mustard); --tone-soft: #fbefcf; }
+  .tone-peach { --tone: var(--red-deep); --tone-soft: var(--peach); }
+  .tone-mint { --tone: var(--green-deep); --tone-soft: var(--mint); }
+
+  /* しおり型タブ */
+  .bookflip__tabs { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  .bookflip__tab { font: 700 0.82rem/1.3 var(--font-body); padding: 0.35rem 0.7rem 0.45rem; min-height: 36px; border: 2px solid var(--line); border-bottom-width: 4px; border-radius: 8px 8px 3px 3px; background: var(--white); color: var(--ink); cursor: pointer; }
+  .bookflip__tab[aria-selected='true'] { background: var(--tone-soft); border-bottom-color: var(--tone); transform: translateY(-2px); }
+
+  /* 本（表紙の厚み＋綴じ目） */
+  .bookflip__book { position: relative; padding: 14px 14px 14px 26px; background: var(--red); border: 3px solid var(--line); border-radius: 6px 14px 14px 6px; box-shadow: 6px 8px 0 rgba(30, 27, 25, 0.16); perspective: 1600px; }
+  .bookflip__book::before { content: ''; position: absolute; left: 8px; top: 10px; bottom: 10px; width: 6px; border-radius: 3px; background: rgba(0, 0, 0, 0.18); }
+
+  /* ページ：同じマスに重ねる（いちばん高いページに本の高さが合う） */
+  .bookflip__pages { display: grid; transform-style: preserve-3d; }
+  .bookflip__page {
+    grid-area: 1 / 1; min-height: 17rem; padding: 1.1rem 1.2rem 1.2rem 1.4rem; background: #fffdf7;
+    border: 2px solid var(--line); border-radius: 2px 8px 8px 2px;
+    background-image: linear-gradient(90deg, rgba(30, 27, 25, 0.12), transparent 16px), repeating-linear-gradient(transparent 0 1.85rem, color-mix(in srgb, var(--tone) 16%, transparent) 1.85rem calc(1.85rem + 1px));
+    transform-origin: left center; backface-visibility: hidden;
+    transition: transform 650ms var(--ease-out);
+  }
+  .bookflip__page p { margin: 0 0 0.6em; font-size: 0.97rem; line-height: 1.85; }
+  .bookflip__no { margin: 0 0 0.2rem !important; color: var(--ink-sub); font-size: 0.85rem !important; }
+  .bookflip__title { margin: 0 0 0.6rem; font-size: 1.2rem; padding-bottom: 0.3rem; border-bottom: 3px solid var(--tone); display: inline-block; }
+  .bookflip__link { margin-top: 0.8rem !important; font-weight: 700; }
+
+  /* JSあり：今のページだけ見せる。めくり終わったページは左へ倒れて見えなくなる */
+  :global(html:not(.no-js)) .bookflip__page { opacity: 0; pointer-events: none; }
+  :global(html:not(.no-js)) .bookflip__page.is-current { opacity: 1; pointer-events: auto; z-index: 2; }
+  :global(html:not(.no-js)) .bookflip__page.is-under { opacity: 1; z-index: 1; }
+  :global(html:not(.no-js)) .bookflip__page.is-turned { opacity: 1; transform: rotateY(-178deg); z-index: 3; }
+  :global(html:not(.no-js)) .bookflip__page.is-unturn { opacity: 1; transform: rotateY(-178deg); z-index: 3; transition: none; }
+
+  /* JSなし：全ページを縦に並べる */
+  :global(html.no-js) .bookflip__pages { display: grid; gap: 0.8rem; }
+  :global(html.no-js) .bookflip__page { grid-area: auto; }
+  :global(html.no-js) .bookflip__nav, :global(html.no-js) .bookflip__tabs { display: none; }
+
+  .bookflip__nav { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; }
+  .bookflip__btn { font: 700 0.95rem/1 var(--font-body); min-height: 44px; padding: 0 1.1rem; border: 2px solid var(--line); border-radius: 999px; background: var(--white); cursor: pointer; box-shadow: 2px 3px 0 rgba(30,27,25,.15); }
+  .bookflip__btn:disabled { opacity: 0.45; cursor: default; }
+  .bookflip__btn:not(:disabled):active { transform: translate(1px, 2px); box-shadow: none; }
+  .bookflip__mid { display: grid; justify-items: center; gap: 0.3rem; flex: 1; }
+  /* 自動めくりまでの残り時間（細い線が伸びきったら次のページ） */
+  .bookflip__timer { display: block; width: min(8rem, 100%); height: 5px; border-radius: 3px; background: rgba(30, 27, 25, 0.12); overflow: hidden; }
+  .bookflip__timer span { display: block; height: 100%; background: var(--mustard); transform: scaleX(0); transform-origin: left center; }
+  .bookflip__timer span.is-running { animation: bf-fill var(--bf-interval, 6500ms) linear forwards; }
+  @keyframes bf-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+
+  @media (prefers-reduced-motion: reduce) {
+    .bookflip__timer span.is-running { animation: none; transform: scaleX(1); }
+    .bookflip__page, .bookflip__page.is-current { transition: none !important; }
+    :global(html:not(.no-js)) .bookflip__page.is-turned { opacity: 0; }
+  }
+</style>
+
+<script>
+  // ページめくり：次へ＝今のページが左へめくれて次のページが現れる／前へ＝前のページが左から戻ってくる
+  document.querySelectorAll<HTMLElement>('[data-bookflip]').forEach((root) => {
+    const pages = [...root.querySelectorAll<HTMLElement>('.bookflip__page')];
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const prev = root.querySelector<HTMLButtonElement>('[data-prev]')!;
+    const next = root.querySelector<HTMLButtonElement>('[data-next]')!;
+    const counter = root.querySelector<HTMLElement>('[data-current]')!;
+    const bar = root.querySelector<HTMLElement>('[data-timer]')!;
+    const INTERVAL = 6500; // 6〜7秒：1ページの文章を無理なく読める間隔
+    root.style.setProperty('--bf-interval', `${INTERVAL}ms`);
+    let cur = 0;
+    let busy = false;
+    const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const paint = () => {
+      pages.forEach((p, i) => p.classList.toggle('is-current', i === cur));
+      tabs.forEach((t, i) => { t.setAttribute('aria-selected', String(i === cur)); t.tabIndex = i === cur ? 0 : -1; });
+      prev.disabled = cur === 0;
+      next.disabled = cur === pages.length - 1;
+      counter.textContent = String(cur + 1);
+    };
+
+    const go = (to: number) => {
+      if (busy || to === cur || to < 0 || to >= pages.length) return;
+      const from = cur;
+      if (still()) { cur = to; paint(); return; }
+      busy = true;
+      if (to > from) {
+        // 今のページを左へめくる → めくり終わったら消す
+        const leaf = pages[from];
+        cur = to; paint();
+        leaf.classList.add('is-turned');
+        setTimeout(() => { leaf.style.transition = 'none'; leaf.classList.remove('is-turned'); void leaf.offsetWidth; leaf.style.transition = ''; busy = false; }, 660);
+      } else {
+        // 行き先のページを「めくった状態」から戻す
+        const leaf = pages[to];
+        const under = pages[from];
+        leaf.classList.add('is-unturn');
+        under.classList.add('is-under');
+        void leaf.offsetWidth;
+        cur = to; paint();
+        leaf.classList.remove('is-unturn');
+        setTimeout(() => { under.classList.remove('is-under'); busy = false; }, 660);
+      }
+    };
+
+    // ── 自動めくり ──
+    const autoOn = !still(); // 動きを減らす設定では自動めくりをしない
+    let hovering = false, focused = false, visible = false, timer = 0;
+    const canRun = () => autoOn && !hovering && !focused && visible && !document.hidden;
+    const stopTimer = () => { clearTimeout(timer); bar.classList.remove('is-running'); };
+    const startTimer = () => {
+      stopTimer();
+      if (!canRun()) return;
+      void bar.offsetWidth; // 線の伸びを最初からやり直す
+      bar.classList.add('is-running');
+      timer = window.setTimeout(() => { go(cur === pages.length - 1 ? 0 : cur + 1); startTimer(); }, INTERVAL);
+    };
+    // 手動で操作したら、タイマーを最初から数え直す
+    const manual = (to: number) => { go(to); startTimer(); };
+    // マウスを乗せている間だけ止める（スマホのタップは「乗せている」扱いにしない）
+    root.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { hovering = true; stopTimer(); } });
+    root.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { hovering = false; startTimer(); } });
+    // キーボードで本の中を操作している間は止める（タップやクリックでのフォーカスは対象外）
+    root.addEventListener('focusin', (e) => { if ((e.target as Element).matches(':focus-visible')) { focused = true; stopTimer(); } });
+    root.addEventListener('focusout', (e) => { if (!root.contains(e.relatedTarget as Node)) { focused = false; startTimer(); } });
+    document.addEventListener('visibilitychange', () => (document.hidden ? stopTimer() : startTimer()));
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((es) => { visible = es[0].isIntersecting; visible ? startTimer() : stopTimer(); }, { threshold: 0.5 }).observe(root);
+    } else { visible = true; }
+
+    prev.addEventListener('click', () => manual(cur - 1));
+    next.addEventListener('click', () => manual(cur + 1));
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => manual(i));
+      t.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') { e.preventDefault(); manual(Math.min(cur + 1, pages.length - 1)); tabs[cur].focus(); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); manual(Math.max(cur - 1, 0)); tabs[cur].focus(); }
+      });
+    });
+    // スマホ：左右にスワイプでめくる
+    let sx = 0, sy = 0;
+    const book = root.querySelector<HTMLElement>('.bookflip__book')!;
+    book.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+    book.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) manual(dx < 0 ? cur + 1 : cur - 1);
+    }, { passive: true });
+    paint();
+  });
+</script>

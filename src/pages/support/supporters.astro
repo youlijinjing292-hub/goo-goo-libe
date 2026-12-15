@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import LegacyBody from '../../components/LegacyBody.astro';
+import { site } from '../../lib/site';
+---
+<BaseLayout
+  title="サポーターのみなさま"
+  description="ぐーぐーらいぶの活動を継続させるために、ご支援下さっている企業・団体・個人のみなさまをご紹介いたします。"
+  crumbs={[{ name: '支援の方法', path: '/support/' }, { name: 'サポーター', path: '/support/supporters/' }]}
+>
+  <PageHeader title="サポーター" doodle="wave" />
+  <div class="wrap">
+    <LegacyBody id="supporter" />
+    <section class="prose" aria-labelledby="sponsors">
+      <h2 id="sponsors">ご協賛企業さま</h2>
+      {site.sponsors.map((s) => <p><img src={s.logo} alt={s.name} width="200" height="77" loading="lazy" /></p>)}
+    </section>
+  </div>
+</BaseLayout>

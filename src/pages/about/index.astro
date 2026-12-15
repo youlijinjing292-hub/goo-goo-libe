@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import SummaryBlock from '../../components/SummaryBlock.astro';
+import LegacyBody from '../../components/LegacyBody.astro';
+import { site } from '../../lib/site';
+const sub = [
+  { href: '/about/organization/', label: '組織概要・定款・事業報告' },
+  { href: '/about/history/', label: '沿革' },
+  { href: '/about/media/', label: 'メディア掲載・助成の実績' },
+  { href: '/access/', label: 'アクセス' },
+];
+---
+<BaseLayout
+  title="ぐーぐーらいぶについて｜図書館司書のNPO法人（2003年設立）"
+  description="『情報格差の是正』を目指し、2003年に図書館司書が中心となって設立したNPO法人です。ミッションと、図書館司書の地位向上という理念をご紹介します。"
+  crumbs={[{ name: 'ぐーぐーらいぶについて', path: '/about/' }]}
+  pageType="AboutPage"
+>
+  <PageHeader title="ミッション" doodle="wave" lead={site.catchcopy}>
+    <SummaryBlock label="ぐーぐーらいぶとは" wide><p>{site.summary}</p></SummaryBlock>
+  </PageHeader>
+  <div class="wrap">
+    <nav class="subnav" aria-label="私たちについて">{sub.map((s) => <a href={s.href}>{s.label}</a>)}</nav>
+    <div class="about-layout">
+      <div class="about-main">
+        <LegacyBody id="mission" class="prose--full photos-row" />
+        <section class="prose prose--full name-box" aria-labelledby="name">
+          <h2 id="name">「ぐーぐーらいぶ」名前の由来</h2>
+          <p>「good-good-Librarian」（よい図書館員）を省略した名前です。「ぐーぐー（Good Good）」には、やさしくて親切なという意味が込められていて、「らいぶ」にはLibrarian（図書館員、司書）のほかに、Life（生活、人生）という意味もあります。（<a href="/faq/">よくある質問</a>より）</p>
+        </section>
+      </div>
+      <aside class="about-side" aria-label="ぐーぐー子ども文庫">
+        <figure class="house-figure">
+          <a href="/bunko/">
+            <img src={site.grantNotice.banner} alt="ぐーぐー子ども文庫　令和7年度　独立行政法人社会福祉医療機構　社会福祉振興助成事業" width="500" height="500" loading="lazy" decoding="async" />
+          </a>
+          <figcaption>
+            <a href="/bunko/">ぐーぐー子ども文庫</a>（ぐーぐーさん家 2階）<br />
+            <span class="small">{site.grantNotice.text}</span>
+          </figcaption>
+        </figure>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .subnav { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: var(--space-2) 0 var(--space-3); }
+  .subnav a { padding: 0.3rem 0.9rem; border: 2px solid var(--line); border-radius: 999px; background: var(--white); color: var(--ink); text-decoration: none; font-weight: 700; font-size: 0.92rem; }
+  .subnav a:hover { background: var(--mint); color: var(--ink); }
+  /* 本文（左）と、ぐーぐー子ども文庫のイラスト（右）で横幅いっぱいを使う */
+  .about-layout { display: grid; gap: var(--space-4); align-items: start; }
+  @media (min-width: 900px) { .about-layout { grid-template-columns: minmax(0, 1.8fr) minmax(16rem, 1fr); } .about-side { position: sticky; top: 7.5rem; } }
+  .about-main :global(.prose h2:first-child) { margin-top: 0; }
+  .name-box { margin-top: var(--space-4); padding: 1.2rem 1.4rem; background: var(--white); border: 2px solid var(--line); border-radius: var(--radius-soft); box-shadow: var(--shadow-paper); }
+  .name-box h2 { margin-top: 0; }
+  .house-figure { margin: 0; padding: 1rem; background: var(--white); border: 2px solid var(--line); border-radius: var(--radius-soft); box-shadow: var(--shadow-paper); text-align: center; }
+  .house-figure img { width: 100%; max-width: 22rem; height: auto; }
+  .house-figure figcaption { margin-top: 0.6rem; font-weight: 700; line-height: 1.6; }
+  .house-figure figcaption .small { font-weight: 400; }
+</style>

@@ -1,0 +1,13 @@
+---
+/** 活動レポート個別。旧サイトから移したものは /reports/postID/（旧URLのまま）、新しいものは /reports/{id}/ */
+import ArticleView from '../../components/ArticleView.astro';
+import { getReports } from '../../lib/articles';
+export async function getStaticPaths() {
+  return (await getReports()).map((r) => {
+    const slug = r.data.legacyPath ? r.data.legacyPath.split('/').filter(Boolean).pop()! : r.id;
+    return { params: { slug }, props: { entry: r } };
+  });
+}
+const { entry } = Astro.props;
+---
+<ArticleView entry={entry} />

@@ -1,0 +1,9 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import LegacyBody from '../components/LegacyBody.astro';
+---
+<BaseLayout title="リンクについて" description="ぐーぐーらいぶのホームページへリンクされる際のテキストリンク・バナーのHTMLタグです。" crumbs={[{ name: 'リンクについて', path: '/link/' }]}>
+  <PageHeader title="リンクについて" doodle="wave" />
+  <div class="wrap"><LegacyBody id="link" /></div>
+</BaseLayout>

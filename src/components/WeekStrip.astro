@@ -1,0 +1,47 @@
+---
+/** 「ひらいてる日」7日間ストリップ（1F赤・2F緑の印）。JSなしで読めるHTMLのリスト */
+import { daysAhead, timeRange } from '../lib/events';
+interface Props { days?: number; only?: 'books' | 'bunko' }
+/** only：'books' なら1階（ぐーぐーぶっくす）だけ、'bunko' なら2階だけを表示（イベントは出さない） */
+const { days = 7, only } = Astro.props;
+const list = daysAhead(days);
+---
+<ol class="week" aria-label={`今日から${days}日間のひらいてる日`}>
+  {list.map((d, i) => (
+    <li class:list={['week__day', { 'week__day--sun': d.wd === '日', 'week__day--sat': d.wd === '土', 'week__day--today': i === 0 }]}>
+      <p class="week__date"><span class="num">{d.md}</span><span class="week__wd">（{d.wd}）</span>{i === 0 && <span class="week__today hand">きょう</span>}</p>
+      <ul class="week__slots">
+        {only !== 'bunko' && <li class:list={['slot', 'slot--1f', { 'slot--off': !d.books.length }]}>
+          <b>1F</b>{d.books.length ? <span class="num">{d.books.map((e) => timeRange(e)).join('、')}</span> : <span>おやすみ</span>}
+          <span class="visually-hidden">ぐーぐーぶっくす</span>
+        </li>}
+        {only !== 'books' && <li class:list={['slot', 'slot--2f', { 'slot--off': !d.bunko.length }]}>
+          <b>2F</b>{d.bunko.length ? <span class="num">{d.bunko.map((e) => timeRange(e)).join('、')}</span> : <span>おやすみ</span>}
+          <span class="visually-hidden">ぐーぐー子ども文庫</span>
+        </li>}
+        {!only && d.event.length > 0 && (
+          <li class="slot slot--ev"><b>★</b><span>{d.event.map((e) => e.title).join('／')}</span></li>
+        )}
+      </ul>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .week { position: relative; /* 中の読み上げ用ラベルが箱の外にはみ出してページ幅を広げないように */ list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(9.5rem, 1fr); gap: 0.6rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 0.4rem; }
+  .week__day { scroll-snap-align: start; background: var(--white); border: 2px solid var(--line); border-radius: var(--radius-soft); padding: 0.6rem 0.7rem; }
+  .week__day--today { box-shadow: 4px 5px 0 var(--mustard); }
+  .week__date { margin: 0 0 0.3rem; font-weight: 700; display: flex; align-items: baseline; gap: 0.1rem; flex-wrap: wrap; }
+  .week__day--sun .week__wd { color: var(--red-deep); }
+  .week__day--sat .week__wd { color: var(--green-deep); }
+  .week__today { margin-left: auto; padding: 0 0.5em; background: var(--mustard); border: 2px solid var(--line); border-radius: 999px; font-size: 0.78rem; transform: rotate(-4deg); }
+  .week__slots { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.2rem; font-size: 0.84rem; line-height: 1.5; }
+  .slot { display: flex; gap: 0.35rem; align-items: baseline; }
+  .slot b { flex: none; min-width: 2.1em; text-align: center; border-radius: 4px; color: var(--white); font-size: 0.72rem; padding: 0 0.2em; }
+  .slot--1f b { background: var(--red); }
+  .slot--2f b { background: var(--green); }
+  .slot--ev b { background: var(--mustard); color: var(--ink); }
+  .slot--off { color: var(--ink-sub); }
+  .slot--off b { opacity: 0.55; }
+  @media (min-width: 1100px) { .week { overflow: visible; grid-auto-flow: row; grid-template-columns: repeat(7, 1fr); } }
+</style>

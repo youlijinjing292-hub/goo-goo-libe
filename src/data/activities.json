@@ -1,0 +1,36 @@
+{
+  "_comment": "活動内容の一覧（/activities/）。区分と説明文、各カードの見出し・期間は旧サイト「私たちの活動」の原文どおり。",
+  "groups": [
+    {
+      "key": "own",
+      "title": "ぐーぐーらいぶ独自事業",
+      "lead": "図書館司書による子育て支援や図書館活動を独自に行なっています。",
+      "items": ["ohanashi-panda", "googoo-bunko"]
+    },
+    {
+      "key": "partner",
+      "title": "行政・企業・地域との連携事業",
+      "lead": "NPO法人としての高い公共性と公平性、透明性を活用して、様々な行政や企業、地域の公共事業をサポートしています。",
+      "items": ["machinaka-afterschool", "bunko", "hiroba", "nurturing", "picture-book-and-talk", "musashino", "library-contract"]
+    },
+    {
+      "key": "seminar",
+      "title": "講演会・セミナー事業",
+      "lead": "誰もが環境や境遇に左右されずに心豊かな社会生活を送るためのサポートをするべく、独自の講演会やセミナー、ワークショップなどによる情報支援と情報提供の場所づくりを行っています。",
+      "items": ["seminar", "read-aloud-course"]
+    }
+  ],
+  "items": {
+    "ohanashi-panda": { "legacy": "panda", "cardTitle": "おはなしぱんだ", "image": "/media/wp/activity_panda.webp", "activity": "ohanashi-panda", "path": "/activities/ohanashi-panda/" },
+    "googoo-bunko": { "legacy": "books", "cardTitle": "ぐーぐー文庫", "image": "/media/wp/activity_books.webp", "activity": "googoo-bunko", "path": "/activities/googoo-bunko/" },
+    "machinaka-afterschool": { "legacy": "child-afterlibrary", "cardTitle": "【読売光と愛の事業団 子ども育成支援事業】マチナカ文庫/ぐーぐー放課後文庫", "image": "/media/wp/2019/02/IMG_7424a.webp", "activity": "afterschool", "path": "/activities/machinaka-afterschool/" },
+    "bunko": { "legacy": "child-library", "cardTitle": "【令和5年度 WAM助成金事業】ぐーぐー子ども文庫/あかちゃん文庫", "image": "/media/wp/2017/03/child-library.webp", "activity": "bunko", "path": "/bunko/" },
+    "hiroba": { "legacy": "park", "cardTitle": "【中野区乳幼児親子支援活動助成事業】ぐーぐーひろば", "image": "/media/wp/2015/04/pic_gyosei11.webp", "activity": "hiroba", "path": "/activities/hiroba/" },
+    "nurturing": { "legacy": "nurturing", "cardTitle": "【中野区医師会主催】子育て応援団", "image": "/media/wp/2014/09/343f36f39cff7f88e08ac4b78be0db6e.webp", "activity": "nurturing", "path": "/activities/nurturing/" },
+    "picture-book-and-talk": { "legacy": "picture-book-and-talk", "cardTitle": "えほんとおはなし", "period": "2015(平成27)年4月～2016(平成28)年4月", "image": "/media/wp/activity_bookandtalk.webp", "activity": "picture-book-and-talk", "path": "/activities/picture-book-and-talk/" },
+    "musashino": { "legacy": "musashino", "cardTitle": "武蔵野市まちぐるみ子育て応援事業", "period": "2013(平成25)年10月～2015(平成27)年度末", "image": "/media/wp/activity_musashino.webp", "activity": "musashino", "path": "/activities/musashino/" },
+    "library-contract": { "legacy": "library", "cardTitle": "図書館業務受託", "period": "2004(平成16)年4月～2013(平成25)年3月末", "image": "/media/wp/activity_library.webp", "activity": "other", "path": "/activities/library-contract/" },
+    "seminar": { "legacy": "seminar", "cardTitle": "講演会・セミナー・ワークショップ", "image": "/media/wp/activity_seminar.webp", "activity": "seminar", "path": "/activities/seminar/" },
+    "read-aloud-course": { "legacy": "hensyu", "cardTitle": "大人のための絵本読み聞かせ講座（現在準備中）", "image": "", "activity": "other", "path": "/activities/read-aloud-course/" }
+  }
+}

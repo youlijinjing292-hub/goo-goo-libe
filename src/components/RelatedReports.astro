@@ -1,0 +1,23 @@
+---
+/** その活動の活動レポート（新しい順）。旧サイトの「最近の活動レポート」に相当 */
+import ArticleCard from './ArticleCard.astro';
+import { getReports } from '../lib/articles';
+interface Props { activity: string; title: string; limit?: number }
+const { activity, title, limit = 6 } = Astro.props;
+const all = (await getReports()).filter((r) => r.data.activity === activity);
+const list = all.slice(0, limit);
+---
+{list.length > 0 && (
+  <section class="related" aria-labelledby={`related-${activity}`}>
+    <h2 id={`related-${activity}`}>「{title}」の活動レポート</h2>
+    <div class="related__grid">
+      {list.map((r, i) => <ArticleCard entry={r} showExcerpt={false} tilt={[-0.8, 0.6, -0.4, 0.9, -0.6, 0.4][i % 6]} />)}
+    </div>
+    {all.length > limit && <p><a href={`/reports/activity/${activity}/`}>この活動のレポートをもっと見る（全{all.length}件）</a></p>}
+  </section>
+)}
+
+<style>
+  .related { margin-top: var(--space-5); }
+  .related__grid { display: grid; gap: 1.4rem 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); margin-top: 1rem; }
+</style>

@@ -1,0 +1,10 @@
+---
+title: "組織概要"
+legacyPath: "/organization"
+newPath: "/about/organization/"
+modified: "2026-05-27"
+---
+
+私たちは武蔵野市を中心に、だれでもが豊かで充実した生活を営むための情報支援・援助を目的に活動しています。
+
+<table id="oraganization"><tbody><tr><th class="kind" rowspan="2">団体</th><th class="title">団体名</th><td>特定非営利活動法人 ぐーぐーらいぶ</td></tr><tr><th class="title">代表理事</th><td>北川　史歩子</td></tr><tr><th class="kind" rowspan="5">事務局</th><th class="title">所在地</th><td>〒180-0004 東京都武蔵野市吉祥寺本町2-19-10<br>（※近隣が同じ番地であるため、Googlemapなどでは19－11の位置です）</td></tr><tr><th class="title">電話</th><td>0422-27-2918</td></tr><tr><th class="title">FAX</th><td>0422-27-2919</td></tr><tr><th class="title">Email</th><td><a href="mailto:googoolibeadm@gmail.com">googoolibeadm@gmail.com</a></td></tr><tr><th class="title">URL</th><td><a href="/">http://www.goo-goo-libe.jp</a></td></tr><tr><th class="kind" rowspan="7">基本情報</th><th class="title">活動分野</th><td>子ども・教育、文化・芸術・スポーツ、IT(情報化）</td></tr><tr><th class="title">対象</th><td>全般</td></tr><tr><th class="title">活動日</th><td>不定期</td></tr><tr><th class="title">会員数</th><td>54名（2026.3月現在）</td></tr><tr><th class="title">活動目的</th><td>私たちは司書力を活かし、だれでもが豊かで充実した生活を営むための情報支援・援助を目的に活動しています。</td></tr><tr><th class="title">活動内容</th><td>ぐーぐー子ども文庫（乳幼児親子含む子どもの為の読書環境のサポートと居場所づくり・独自の子ども図書館）<br>ぐーぐー文庫（独自の図書館活動・人力移動図書館）<br>おはなしぱんだ（出張おはなし会（絵本の読み聞かせ・紙芝居・手あそび・わらべうたなど）<br>ぐーぐーぶっくす（古書含む本の販売）<br>図書館業務全般<br>・カウンター業務<br>・資料検索・レファレンス<br>・書架案内<br>・書架の移動・レイアウト<br>・資料データ入力（地域資料含）<br>・資料装備・製本・修理<br>・障害者サービス<br>・予約・リクエスト処理（相互貸借）<br>・電話応対<br>・壁展示・特集展示<br>・おはなし会<br>・会報の発行・ブックリスト作成<br>・他機関との協議・連携<br>・ボランティアの育成<br>・調査・研究<br>・工キスパート育成<br>・講座・講演会その他<br>講演会・講座・ワークショップの企画運営<br>子育て支援事業<br>地域活性化事業　など</td></tr><tr><th class="title">定款</th><td><a href="/files/teikan.pdf" target="_blank" rel="noopener noreferrer"><img decoding="async" src="/media/wp/ic_teikan.webp" data-local="/media/wp/ic_teikan.webp" width="26" height="30" loading="lazy">特定非営利活動法人ぐーぐーらいぶ定款</a></td></tr><tr><th class="kind">その他</th><th class="title">バナー</th><td>当サイトへのリンクへは下記バナーをご使用下さい。<br><img decoding="async" src="/media/wp/bn_googoo_s.webp" data-local="/media/wp/bn_googoo_s.webp" width="88" height="31" loading="lazy"></td></tr></tbody></table>

@@ -1,0 +1,27 @@
+---
+/** 下層ページの見出し。H1＋手描き下線（見出しの横にキャラクターは置かない） */
+interface Props {
+  title: string;
+  lead?: string;
+  doodle?: 'wave' | 'scribble' | 'loop' | 'zigzag';
+  tone?: '1f' | '2f';
+  floorLabel?: string;
+}
+const { title, lead, doodle = 'wave', tone, floorLabel } = Astro.props;
+---
+<header class:list={['page-header', tone && `page-header--${tone}`]}>
+  <div class="wrap">
+    {floorLabel && <p class:list={['tag', tone && `tag--${tone}`]}>{floorLabel}</p>}
+    <h1><span class="doodle-title" data-doodle={doodle}>{title}</span></h1>
+    {lead && <p class="page-header__lead">{lead}</p>}
+    <slot />
+  </div>
+</header>
+
+<style>
+  .page-header { padding: var(--space-3) 0 var(--space-3); }
+  .page-header--1f { background: linear-gradient(transparent 62%, var(--peach) 62%); }
+  .page-header--2f { background: linear-gradient(transparent 62%, var(--mint) 62%); }
+  .page-header h1 { margin: 0.2em 0 0.4em; max-width: 100%; }
+  .page-header__lead { max-width: 46em; color: var(--ink-sub); margin: 0; }
+</style>

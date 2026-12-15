@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHeader from '../../../components/PageHeader.astro';
+import { archive, archiveYears } from '../../../lib/events';
+const years = archiveYears();
+const count = (y: number) => archive.filter((e) => e.start.startsWith(String(y))).length;
+---
+<BaseLayout
+  title="過去のイベントの記録"
+  description={`ぐーぐーらいぶが2015年から開催してきたおはなし会・子ども文庫・ワークショップなど、${archive.length}件のイベントの記録です。`}
+  crumbs={[{ name: 'イベント情報', path: '/events/' }, { name: '過去のイベントの記録', path: '/archive/events/' }]}
+>
+  <PageHeader title="過去のイベントの記録" doodle="scribble" lead={`旧サイトのイベントカレンダーに登録されていた ${archive.length.toLocaleString()}件の記録です（年ごと）。`} />
+  <div class="wrap">
+    <ul class="years">
+      {years.map((y) => <li><a href={`/archive/events/${y}/`}><b class="num">{y}年</b><span class="small num">{count(y)}件</span></a></li>)}
+    </ul>
+  </div>
+</BaseLayout>
+
+<style>
+  .years { list-style: none; padding: 0; display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); }
+  .years a { display: grid; justify-items: center; padding: 1rem; background: var(--white); border: 2px solid var(--line); border-radius: var(--radius-wobble); color: var(--ink); text-decoration: none; box-shadow: var(--shadow-paper); }
+  .years a:hover { background: var(--paper-2); color: var(--ink); }
+  .years b { font-size: 1.3rem; }
+</style>

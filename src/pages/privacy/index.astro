@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import LegacyBody from '../../components/LegacyBody.astro';
+---
+<BaseLayout title="個人情報保護方針" description="NPO法人「ぐーぐーらいぶ」事務局の個人情報保護方針です。" crumbs={[{ name: '個人情報保護方針', path: '/privacy/' }]}>
+  <PageHeader title="個人情報保護方針" doodle="scribble" />
+  <div class="wrap">
+    <LegacyBody id="privacy" />
+    <p><a href="/privacy/disclosure/">個人情報開示の手続き</a></p>
+  </div>
+</BaseLayout>

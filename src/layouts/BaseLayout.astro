@@ -1,0 +1,99 @@
+---
+import '../styles/base.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import MobileTabBar from '../components/MobileTabBar.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import { site, absUrl, activeAnnouncement, isConfigured } from '../lib/site';
+import { buildGraph, breadcrumbNode, webPageNode, type Crumb } from '../lib/jsonld';
+
+interface Props {
+  /** ページ名（title の先頭に入る）。トップは full を使う */
+  title: string;
+  /** title をそのまま使う（トップなど） */
+  fullTitle?: string;
+  description: string;
+  /** パンくず（ホームは自動で入る）。トップでは空 */
+  crumbs?: Crumb[];
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+  about?: ('org' | 'books' | 'bunko')[];
+  pageType?: string;
+  jsonld?: Record<string, unknown>[];
+  noindex?: boolean;
+  /** 1階（赤）・2階（緑）の色のページか */
+  zone?: '1f' | '2f';
+}
+const { title, fullTitle, description, crumbs = [], ogImage = '/og/default.png', ogType = 'website', about, pageType, jsonld = [], noindex = false, zone } = Astro.props;
+
+const path = Astro.url.pathname;
+const docTitle = fullTitle ?? `${title}｜${site.orgShortName}`;
+const canonical = absUrl(path);
+const isHome = path === '/';
+const graph = buildGraph([
+  webPageNode({ path, title: docTitle, description, about, type: pageType, hasBreadcrumb: !isHome }),
+  ...(isHome ? [] : [breadcrumbNode(path, crumbs)]),
+  ...jsonld,
+]);
+const ann = activeAnnouncement();
+const ga4 = site.analytics.ga4;
+---
+<!doctype html>
+<html lang="ja" class="no-js" data-zone={zone}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{docTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#fbf6ec" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/og/logo.png" />
+    <link rel="alternate" type="application/rss+xml" title={`${site.orgShortName} お知らせ`} href="/news/rss.xml" />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={site.orgShortName} />
+    <meta property="og:title" content={docTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={absUrl(ogImage)} />
+    <meta property="og:locale" content="ja_JP" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@NPOgoogoo" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Klee+One:wght@600&family=Zen+Maru+Gothic:wght@400;700&display=swap" />
+    <script is:inline>document.documentElement.classList.remove('no-js')</script>
+    <script type="application/ld+json" set:html={graph} />
+    {isConfigured(ga4) && (
+      <>
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${ga4}`}></script>
+        <script is:inline define:vars={{ ga4 }}>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config',ga4);</script>
+      </>
+    )}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    {ann && (
+      <p class="announce"><span class="hand">おしらせ</span> {ann.url ? <a href={ann.url}>{ann.text}</a> : ann.text}</p>
+    )}
+    <Header />
+    <main id="main" tabindex="-1">
+      {!isHome && <div class="wrap"><Breadcrumb crumbs={crumbs} /></div>}
+      <slot />
+    </main>
+    <Footer />
+    <MobileTabBar />
+    <script>import '../scripts/motion.ts';</script>
+  </body>
+</html>
+
+<style>
+  .announce { margin: 0; padding: 0.4rem var(--gutter); background: var(--mustard); text-align: center; font-size: var(--fs-small); border-bottom: 2px solid var(--line); }
+  .announce .hand { margin-right: 0.5em; }
+  main { display: block; min-height: 50vh; }
+  main:focus { outline: none; }
+</style>

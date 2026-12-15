@@ -1,0 +1,253 @@
+# Pages CMS の編集画面の定義（https://pagescms.org/docs/reference/）
+# 担当者はブラウザ（スマホ可）で https://app.pagescms.org/ にメールでログインして編集します。GitHubのアカウントは不要です。
+# 開庫日・営業日・イベントは Googleカレンダーで更新します（ここでは扱いません）。
+
+media:
+  - name: images
+    label: 写真
+    input: public/uploads
+    output: /uploads
+  - name: files
+    label: PDF（事業報告書など）
+    input: public/files
+    output: /files
+    extensions: [pdf]
+
+content:
+  # ───────── よく使うもの ─────────
+  - name: news
+    label: お知らせ
+    icon: Notification01
+    type: collection
+    path: src/content/news
+    filename: "{year}-{month}-{day}-{primary}.md"
+    create:
+      label: お知らせを書く
+    view:
+      fields: [title, date]
+      primary: title
+      default: { sort: date, order: desc }
+    fields:
+      - name: title
+        label: タイトル
+        type: string
+        required: true
+      - name: date
+        label: 日付
+        type: date
+        required: true
+      - name: cover
+        label: 写真（一覧に出る1枚。なくてもOK）
+        type: image
+        options: { media: images }
+      - name: summary
+        label: ひとこと説明（空なら本文の最初から自動で作ります）
+        type: text
+      - name: draft
+        label: 下書き（チェックするとサイトに出ません）
+        type: boolean
+        default: false
+      - name: body
+        label: 本文
+        type: rich-text
+
+  - name: reports
+    label: 活動レポート
+    icon: Camera01
+    type: collection
+    path: src/content/reports
+    large: true
+    filename: "{year}-{month}-{day}-{primary}.md"
+    create:
+      label: 活動レポートを書く
+    view:
+      fields: [title, date, activity]
+      primary: title
+      default: { sort: date, order: desc }
+    fields:
+      - name: title
+        label: タイトル（例：ぐーぐー子ども文庫＠ぐーぐーさん家）
+        type: string
+        required: true
+      - name: date
+        label: 日付
+        type: date
+        required: true
+      - name: activity
+        label: どの活動のレポート？
+        type: select
+        required: true
+        default: bunko
+        options:
+          values:
+            - { value: books, label: ぐーぐーぶっくす（1階・本屋） }
+            - { value: bunko, label: ぐーぐー子ども文庫（2階） }
+            - { value: ohanashi-panda, label: おはなしぱんだ（おはなし会） }
+            - { value: googoo-bunko, label: ぐーぐー文庫（移動図書館） }
+            - { value: hiroba, label: ぐーぐーひろば（中野区） }
+            - { value: seminar, label: 講演会・セミナー・ワークショップ }
+            - { value: nurturing, label: 子育て応援団 }
+            - { value: afterschool, label: マチナカ子ども文庫／放課後文庫 }
+            - { value: picture-book-and-talk, label: えほんとおはなし }
+            - { value: musashino, label: 武蔵野市まちぐるみ子育て応援事業 }
+            - { value: other, label: そのほか }
+      - name: cover
+        label: 写真（一覧に出る1枚）
+        type: image
+        options: { media: images }
+      - name: draft
+        label: 下書き（チェックするとサイトに出ません）
+        type: boolean
+        default: false
+      - name: body
+        label: 本文
+        type: rich-text
+
+  # ───────── ときどき直すもの（設定） ─────────
+  - name: settings
+    label: 設定
+    type: group
+    icon: Settings01
+    items:
+      - name: site
+        label: 設定：基本情報（住所・電話・営業時間・お知らせバナー）
+        type: file
+        path: src/data/site.json
+        fields:
+          - { name: orgName, label: 正式名称, type: string, required: true }
+          - { name: catchcopy, label: キャッチコピー, type: string }
+          - { name: summary, label: 「ぐーぐーらいぶとは」の要約文（トップ・検索・AI向け。2〜3文）, type: text }
+          - name: address
+            label: 住所
+            type: object
+            fields:
+              - { name: postalCode, label: 郵便番号, type: string }
+              - { name: full, label: 表示用の住所（〒から）, type: string }
+              - { name: mapNote, label: 地図の注意書き, type: text }
+              - { name: station, label: 駅からの道のり, type: string }
+          - { name: tel, label: 電話番号, type: string }
+          - { name: fax, label: FAX, type: string }
+          - { name: email, label: メールアドレス, type: string }
+          - name: bunko
+            label: ぐーぐー子ども文庫（2階）
+            type: object
+            fields:
+              - { name: openDays, label: 開庫日（表示用）, type: string }
+              - { name: openHours, label: 開庫時間（表示用）, type: string }
+              - { name: feeAdult, label: 利用料（大人）, type: string }
+              - { name: feeChild, label: 利用料（子ども）, type: string }
+              - { name: feeNote, label: 利用料の注意, type: string }
+              - { name: timeLimit, label: 利用時間, type: string }
+          - name: books
+            label: ぐーぐーぶっくす（1階）
+            type: object
+            fields:
+              - { name: scheduleNote, label: 営業日の案内文, type: string }
+          - name: announcement
+            label: 全ページ上部の一行お知らせ（空なら出ません）
+            type: object
+            fields:
+              - { name: text, label: 文章, type: string }
+              - { name: url, label: リンク先（なくてもOK）, type: string }
+              - { name: from, label: 表示開始日（YYYY-MM-DD）, type: string }
+              - { name: until, label: 表示終了日（YYYY-MM-DD）, type: string }
+      - name: annual-reports
+        label: 設定：事業報告書（PDF）
+        type: file
+        path: src/data/annual-reports.json
+        fields:
+          - name: items
+            label: 事業報告書（年度の新しい順に自動で並びます）
+            type: object
+            list: true
+            fields:
+              - { name: fiscalYear, label: 年度（西暦の開始年。例：令和7年度なら2025）, type: number, required: true }
+              - { name: file, label: PDFファイル, type: file, required: true, options: { media: files, extensions: [pdf] } }
+              - { name: title, label: 表示名（空なら「令和○年度　事業報告書」と自動で表示）, type: string }
+      - name: faq
+        label: 設定：よくある質問
+        type: file
+        path: src/data/faq.json
+        fields:
+          - name: items
+            label: 質問と回答
+            type: object
+            list: true
+            fields:
+              - { name: q, label: 質問, type: string, required: true }
+              - { name: a, label: 回答, type: text, required: true }
+              - name: links
+                label: 関連リンク
+                type: object
+                list: true
+                fields:
+                  - { name: label, label: リンクの文字, type: string }
+                  - { name: href, label: リンク先, type: string }
+      - name: media
+        label: 設定：メディア掲載・助成の実績
+        type: file
+        path: src/data/media.json
+        fields:
+          - name: media
+            label: メディア掲載
+            type: object
+            list: true
+            fields:
+              - { name: when, label: 時期, type: string }
+              - { name: name, label: 媒体名, type: string }
+              - { name: title, label: 内容, type: string }
+              - { name: source, label: くわしいページ, type: string }
+          - name: grants
+            label: 助成の実績
+            type: object
+            list: true
+            fields:
+              - { name: period, label: 時期, type: string }
+              - { name: name, label: 助成・制度, type: string }
+              - { name: target, label: 対象の事業, type: string }
+              - { name: url, label: リンク, type: string }
+      - name: venues
+        label: 設定：会場（カレンダーの「場所」の名前を登録）
+        type: file
+        path: src/data/venues.json
+        fields:
+          - name: venues
+            label: 会場
+            type: object
+            list: true
+            fields:
+              - { name: key, label: 記号（英数字・変えない）, type: string, required: true }
+              - { name: name, label: 正式名, type: string, required: true }
+              - { name: aliases, label: カレンダーに書く名前（別名）, type: string, list: true }
+              - { name: address, label: 住所, type: string }
+
+  # ───────── めったに直さないもの ─────────
+  - name: pages
+    label: 固定ページの本文（旧サイトから移した文章）
+    icon: File01
+    type: collection
+    path: src/content/legacy
+    operations: false
+    view:
+      fields: [title, newPath]
+      primary: title
+    fields:
+      - { name: title, label: ページ名, type: string, readonly: true }
+      - { name: legacyPath, label: 旧サイトのURL, type: string, readonly: true }
+      - { name: newPath, label: 新しいサイトのURL, type: string, readonly: true }
+      - { name: modified, label: 旧サイトでの最終更新日, type: string, readonly: true }
+      - { name: body, label: 本文, type: rich-text }
+
+actions:
+  - name: publish-now
+    label: 今すぐサイトに反映する（カレンダーも更新）
+    icon: Rocket01
+    workflow: deploy.yml
+    confirm:
+      title: サイトに反映しますか？
+      message: Googleカレンダーの予定と、保存した内容をサイトに反映します。2〜3分かかります。
+      button: 反映する
+
+settings:
+  content:
+    merge: true

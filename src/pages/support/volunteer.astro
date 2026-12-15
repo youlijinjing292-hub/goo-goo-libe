@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import LegacyBody from '../../components/LegacyBody.astro';
+import ActionButton from '../../components/ActionButton.astro';
+const steps = ['体験・ご見学', '面談', 'ご登録（身分証明証のコピー）', '活動に参加'];
+---
+<BaseLayout
+  title="ボランティアに参加する"
+  description="NPO法人ぐーぐーらいぶのボランティア募集。必ず一度体験やご見学をいただき、面談後ご登録をいただいてから活動にご参加いただきます。"
+  crumbs={[{ name: '支援の方法', path: '/support/' }, { name: 'ボランティア', path: '/support/volunteer/' }]}
+>
+  <PageHeader title="ボランティアに参加する【再開しました！】" doodle="zigzag" />
+  <div class="wrap">
+    <ol class="steps" aria-label="参加までの流れ">{steps.map((s) => <li>{s}</li>)}</ol>
+    <LegacyBody id="volunteer" />
+    <p class="cta"><ActionButton href="/contact/?type=volunteer" icon="hand">ボランティアについて問い合わせる</ActionButton></p>
+  </div>
+</BaseLayout>
+
+<style>
+  .steps { list-style: none; counter-reset: s; padding: 0; margin: var(--space-2) 0 var(--space-3); display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .steps li { counter-increment: s; position: relative; padding: 0.5rem 1rem 0.5rem 2.6rem; background: var(--white); border: 2px solid var(--line); border-radius: 999px; font-weight: 700; }
+  .steps li::before { content: counter(s); position: absolute; left: 0.5rem; top: 50%; translate: 0 -50%; width: 1.6rem; height: 1.6rem; display: grid; place-items: center; background: var(--mustard); border: 2px solid var(--line); border-radius: 50%; font-size: 0.85rem; }
+  .cta { margin: var(--space-3) 0; padding-top: 0.6rem; }
+</style>

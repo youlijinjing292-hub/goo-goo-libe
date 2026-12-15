@@ -1,0 +1,26 @@
+{
+  "_comment": "メディア掲載と助成の実績（/about/media/）。すべて旧サイトのお知らせ・固定ページに書かれていた事実だけを集めています。",
+  "media": [
+    { "when": "2023年8月", "name": "毎日新聞（朝刊）東京のページ・ウェブ版", "title": "東京・武蔵野の民間図書館、移転先探す 行き場ない親子の居場所", "source": "/20230803/post36335/" },
+    { "when": "2019年7月号", "name": "クーヨン", "title": "「子どもの居場所・つくるひと」のコーナーで【ぐーぐー子ども文庫】がとりあげられました", "source": "/20190613/post35609/" },
+    { "when": "2019年3月12日版", "name": "夕刊フジ", "title": "「ボランティアガイド」コーナーにぐーぐーらいぶが掲載されました", "source": "/20190313/post34933/" },
+    { "when": "2018年10月17日付", "name": "読売新聞（首都圏版）朝刊", "title": "ぐーぐー放課後文庫", "source": "/activities/machinaka-afterschool/" },
+    { "when": "2018年 秋", "name": "光と愛つうしん", "title": "ぐーぐー放課後文庫", "source": "/activities/machinaka-afterschool/" },
+    { "when": "2017年10月", "name": "ＴＯＫＹＯ ＦＭ", "title": "ＴＯＫＹＯ ＦＭの番組でぐーぐーが取り上げられます！（お知らせ）", "source": "/20171025/post25579/" }
+  ],
+  "external": [
+    { "name": "国立国会図書館 カレントアウェアネス E2828", "title": "NPO法人ぐーぐーらいぶの活動：図書館司書が取り組む居場所づくり", "url": "https://current.ndl.go.jp/e2828" }
+  ],
+  "grants": [
+    { "period": "令和7年度", "name": "独立行政法人社会福祉医療機構 社会福祉振興助成事業（WAM助成）", "target": "ぐーぐー子ども文庫", "url": "https://www.wam.go.jp/hp/cat/wamjosei/" },
+    { "period": "令和5年度", "name": "独立行政法人社会福祉医療機構 社会福祉振興助成事業（WAM助成）", "target": "ぐーぐー子ども文庫／出張文庫", "url": "https://www.wam.go.jp/hp/cat/wamjosei/" },
+    { "period": "2021年度", "name": "日本郵便株式会社 年賀寄附金", "target": "あかちゃん文庫", "url": "https://www.post.japanpost.jp/kifu/" },
+    { "period": "2018年度", "name": "日本郵便株式会社 年賀寄附金", "target": "ぐーぐー子ども文庫", "url": "https://www.post.japanpost.jp/kifu/" },
+    { "period": "2018年〜", "name": "社会福祉法人 読売光と愛の事業団「子ども育成支援事業」", "target": "マチナカ子ども文庫／ぐーぐー放課後文庫", "url": "" },
+    { "period": "2016（平成28）年12月～2018（平成30年）3月末", "name": "公益財団法人 東京都福祉保健財団 東京子育て応援事業", "target": "ぐーぐー子ども文庫", "url": "" },
+    { "period": "—", "name": "公益財団法人 太陽生命厚生財団 事業助成", "target": "大人のための絵本読み聞かせ講座（講座づくり）", "url": "http://www.taiyolife-zaidan.or.jp/record/list.html" },
+    { "period": "平成25年10月～平成27年度末", "name": "武蔵野市 まちぐるみ子育て応援事業", "target": "『本でつながる！ひろがる！武蔵野の子育て支援』", "url": "" },
+    { "period": "—", "name": "東京都中野区 乳幼児親子支援活動助成事業", "target": "ぐーぐーひろば", "url": "" },
+    { "period": "2015年4月", "name": "READYFOR（クラウドファンディング）", "target": "5月に中野で乳幼児と親子向けに絵本の読み聞かせ会を開きたい！", "url": "https://readyfor.jp/projects/good-book3" }
+  ]
+}

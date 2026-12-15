@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import LegacyBody from '../../components/LegacyBody.astro';
+import ActionButton from '../../components/ActionButton.astro';
+import { site } from '../../lib/site';
+---
+<BaseLayout
+  title="サポーター会員・ぐーぐー文庫会員"
+  description="ぐーぐーらいぶのサポーター会員（おやつ会員 年3,000円・ランチ会員 年6,000円・ディナー会員 年12,000円）のご案内です。会員には年3回の会報をお送りします。"
+  crumbs={[{ name: '支援の方法', path: '/support/' }, { name: 'サポーター会員', path: '/support/membership/' }]}
+>
+  <PageHeader title="サポーター会員・寄付のお願い" doodle="wave" />
+  <div class="wrap">
+    <LegacyBody id="parts/donation-intro" class="prose--full photos-row intro-card" />
+    <LegacyBody id="parts/donation-membership" />
+    <p class="cta"><ActionButton href={site.social.syncableMembership} icon="heart">サポーター会員に申し込む（Syncable）</ActionButton></p>
+
+    <section class="prose" aria-labelledby="bunko-member">
+      <h2 id="bunko-member">ぐーぐー文庫会員（本の貸出）</h2>
+      <p>ぐーぐー子ども文庫で本を借りるには、別途ぐーぐー文庫の会員へのご登録が必要です（要身分証・会費別途あり）。会員制度の内容は、<a href="/20210401/post36013/">『ぐーぐー文庫会員』制度 導入いたします（2021年4月1日のお知らせ）</a>をご覧ください。</p>
+    </section>
+    <p>ほかの支援の方法：<a href="/support/donate/">寄付</a>／<a href="/support/book-donation/">本の寄贈</a>／<a href="/support/volunteer/">ボランティア</a></p>
+  </div>
+</BaseLayout>
+
+<style>.cta { margin: var(--space-3) 0; padding-top: 0.6rem; } section { margin-top: var(--space-4); }</style>

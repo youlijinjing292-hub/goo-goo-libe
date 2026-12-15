@@ -1,0 +1,38 @@
+---
+/**
+ * GGキャラクター（名前は表記しない）。サイト内のキャラクターはすべてこの「全身イラスト」に統一（顔だけの画像は廃止）。
+ * 素材：高画質の元画像1枚（_archive_保管用_編集不要/03_元素材（キャラクター）/高画質の元画像/character-hd.jpg）を背景透過したもの（同フォルダ群の 02_制作時に使用した処理/process-character.mjs）。
+ * 新しいポーズ・描き足し・色の変更はしない。
+ * 飾りなので alt は空。言葉を添えるときは吹き出しをテキストとして別に置く。
+ */
+import { Picture } from 'astro:assets';
+import full from '../assets/character/char-full.png';
+
+interface Props {
+  /** 表示幅（CSSピクセル） */
+  width: number;
+  class?: string;
+  eager?: boolean;
+}
+const { width, class: cls, eager = false } = Astro.props;
+const height = Math.round((full.height / full.width) * width);
+// 高解像度の画面（スマホは2〜3倍）でもくっきり見えるよう、1倍・2倍・3倍の画像を用意し、
+// 「表示幅は width px」と sizes で伝えて、ブラウザに画面に合う1枚を選ばせる
+//（densities 指定だと w 記述子だけが出て sizes が付かず、2倍の画面でも1倍の画像が選ばれていた）
+---
+<Picture
+  src={full}
+  alt=""
+  width={width}
+  height={height}
+  widths={[width, width * 2, width * 3]}
+  sizes={`${width}px`}
+  formats={['avif', 'webp']}
+  fallbackFormat="png"
+  quality={90}
+  loading={eager ? 'eager' : 'lazy'}
+  fetchpriority={eager ? 'high' : 'auto'}
+  decoding="async"
+  class:list={['gg-char', cls]}
+  pictureAttributes={{ class: 'gg-char-pic', 'aria-hidden': 'true' }}
+/>

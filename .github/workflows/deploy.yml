@@ -1,0 +1,46 @@
+# サイトのビルドと公開（Cloudflare）。次のときに自動で動きます：
+#  - Pages CMS で保存したとき（main へのコミット）
+#  - 毎時0分（日本時間 7時〜22時）… Googleカレンダーの予定を取り込むため
+#  - Pages CMS の「今すぐサイトに反映する」ボタン / GitHub の Actions 画面から手動
+# 検査（リンク切れ・構造化データ）に失敗したときは公開せず、前回のサイトがそのまま残ります。
+name: deploy
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 22,23,0-13 * * *' # UTC 22:00〜13:00 ＝ 日本時間 7:00〜22:00
+  workflow_dispatch:
+    inputs:
+      payload:
+        description: Pages CMS から渡される情報（手動実行のときは空でOK）
+        required: false
+        type: string
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: 担当者がアップロードした写真を軽くする（リポジトリの元画像は変えない）
+        run: node scripts/optimize-uploads.mjs
+      - name: カレンダー取り込み・ビルド・検査
+        run: npm run build
+        env:
+          ASTRO_TELEMETRY_DISABLED: '1'
+      - name: Cloudflare に公開
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy

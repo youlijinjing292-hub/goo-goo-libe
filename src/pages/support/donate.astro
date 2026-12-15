@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import LegacyBody from '../../components/LegacyBody.astro';
+---
+<BaseLayout
+  title="寄付でぐーぐーらいぶを応援する"
+  description="ゆうちょ銀行の寄附金口座（一口1,000円から）、郵便局の払込取扱票、Webサービスからのご寄付を受け付けています。"
+  crumbs={[{ name: '支援の方法', path: '/support/' }, { name: '寄付する', path: '/support/donate/' }]}
+>
+  <PageHeader title="寄付でぐーぐーらいぶを応援する" doodle="scribble" />
+  <div class="wrap">
+    <section class="copybox" aria-labelledby="bank">
+      <h2 id="bank">寄附金口座（コピー用）</h2>
+      <p class="small">下の本文と同じ内容です。番号をコピーしてお使いください。</p>
+      <dl>
+        <div><dt>銀行名</dt><dd>ゆうちょ銀行</dd></div>
+        <div><dt>金融機関コード</dt><dd class="num">9900 <button type="button" class="copy" data-copy="9900">コピー</button></dd></div>
+        <div><dt>店番</dt><dd class="num">019 <button type="button" class="copy" data-copy="019">コピー</button></dd></div>
+        <div><dt>預金種目</dt><dd>当座</dd></div>
+        <div><dt>店名</dt><dd>〇一九 店（ゼロイチキユウ店）</dd></div>
+        <div><dt>口座番号</dt><dd class="num">0650478 <button type="button" class="copy" data-copy="0650478">コピー</button></dd></div>
+        <div><dt>払込取扱票</dt><dd class="num">口座記号番号 00160-8-650478 <button type="button" class="copy" data-copy="00160-8-650478">コピー</button><br />加入者：特定非営利活動法人ぐーぐーらいぶ</dd></div>
+      </dl>
+    </section>
+    <LegacyBody id="parts/donation-donate" />
+    <section class="more" aria-labelledby="web">
+      <h2 id="web" class="visually-hidden">Webサービスから支援する</h2>
+      <LegacyBody id="social" />
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .copybox { margin: var(--space-2) 0 var(--space-4); padding: 1rem 1.2rem; max-width: 40rem; background: var(--white); border: 2px solid var(--line); border-radius: var(--radius-soft); box-shadow: var(--shadow-paper); }
+  .copybox h2 { font-size: var(--fs-h3); }
+  .copybox dl { margin: 0; display: grid; gap: 0.35rem; }
+  .copybox div { display: grid; grid-template-columns: 8em 1fr; gap: 0.6rem; }
+  .copybox dt { font-weight: 700; color: var(--green-deep); }
+  .copybox dd { margin: 0; }
+  .copy { margin-left: 0.4rem; font: inherit; font-size: 0.8rem; padding: 0.05rem 0.6rem; min-height: 32px; border: 2px solid var(--line); border-radius: 999px; background: var(--paper-2); cursor: pointer; }
+  .more { margin-top: var(--space-4); padding-top: var(--space-3); border-top: 2px dashed rgba(30,27,25,.25); }
+</style>

@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHeader from '../../../components/PageHeader.astro';
+import ReportList from '../../../components/ReportList.astro';
+import { reportsByYear } from '../../../lib/reportsIndex';
+export async function getStaticPaths() {
+  const years = await reportsByYear();
+  return [...years].map(([y, list]) => ({ params: { year: String(y) }, props: { list } }));
+}
+const { year } = Astro.params;
+const { list } = Astro.props;
+---
+<BaseLayout
+  title={`${year}年の活動レポート`}
+  description={`NPO法人ぐーぐーらいぶの${year}年の活動レポート（${list.length}件）です。`}
+  crumbs={[{ name: '活動レポート', path: '/reports/' }, { name: `${year}年`, path: `/reports/year/${year}/` }]}
+>
+  <PageHeader title={`${year}年の活動レポート`} doodle="zigzag" lead={`${list.length}件`} />
+  <div class="wrap"><ReportList list={list} /></div>
+</BaseLayout>

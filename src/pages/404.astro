@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Character from '../components/Character.astro';
+---
+<BaseLayout title="ページが見つかりませんでした" description="お探しのページは見つかりませんでした。" noindex>
+  <div class="wrap nf">
+    <!-- 演出⑨：キャラクターが首をかしげて探している -->
+    <div class="nf__char" data-once aria-hidden="true"><Character width={110} eager /></div>
+    <p class="nf__bubble hand">ページが みつからないよ…</p>
+    <h1>ページが見つかりませんでした</h1>
+    <p>お探しのページは、移動したか、なくなった可能性があります。</p>
+    <ul class="nf__links">
+      <li><a href="/">トップページ</a></li>
+      <li><a href="/books/">ぐーぐーぶっくす</a></li>
+      <li><a href="/bunko/">ぐーぐー子ども文庫</a></li>
+      <li><a href="/news/">お知らせ</a></li>
+      <li><a href="/reports/">活動レポート</a></li>
+      <li><a href="/contact/">お問い合わせ</a></li>
+    </ul>
+  </div>
+</BaseLayout>
+
+<style>
+  .nf { text-align: center; padding-top: var(--space-4); }
+  .nf__char { width: 110px; margin: 0 auto; transform-origin: 50% 90%; }
+  .nf__char:global(.is-in) { animation: tilt 900ms var(--ease-out) 1; }
+  .nf__bubble { display: inline-block; margin: 0.4rem 0 1rem; padding: 0.3rem 1rem; border: 2px solid var(--line); border-radius: 18px 18px 18px 4px; background: var(--white); }
+  .nf__links { list-style: none; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.2rem; }
+  @keyframes tilt { 0% { transform: rotate(0); } 30% { transform: rotate(-8deg); } 65% { transform: rotate(8deg); } 100% { transform: rotate(0); } }
+</style>

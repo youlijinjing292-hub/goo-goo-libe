@@ -1,0 +1,52 @@
+---
+/** 月のカレンダー（HTMLの表。JSなしで読める）。1F＝ぐーぐーぶっくす（赤）、2F＝子ども文庫（緑）、★＝イベント */
+import { monthGrid, timeRange, eventPath } from '../lib/events';
+import { jstToday } from '../lib/site';
+interface Props { year: number; month: number; only?: 'books' | 'bunko' }
+const { year, month, only } = Astro.props;
+const cells = monthGrid(year, month);
+const weeks: (typeof cells)[] = [];
+for (let i = 0; i < cells.length; i += 7) weeks.push(cells.slice(i, i + 7));
+const today = jstToday();
+const WD = ['日', '月', '火', '水', '木', '金', '土'];
+---
+<div class="cal-wrap">
+  <table class="cal">
+    <caption><span class="num">{year}年{month}月</span></caption>
+    <thead><tr>{WD.map((w, i) => <th scope="col" class:list={{ sun: i === 0, sat: i === 6 }}>{w}</th>)}</tr></thead>
+    <tbody>
+      {weeks.map((w) => (
+        <tr>
+          {w.map((c, i) => c ? (
+            <td class:list={{ sun: i === 0, sat: i === 6, today: c.ymd === today, past: c.ymd < today }}>
+              <span class="cal__d num">{c.d}</span>
+              {only !== 'bunko' && c.books.map((e) => <span class="cal__mark cal__mark--1f"><b>1F</b><span class="num">{timeRange(e)}</span></span>)}
+              {only !== 'books' && c.bunko.map((e) => <span class="cal__mark cal__mark--2f"><b>2F</b><span class="num">{timeRange(e)}</span></span>)}
+              {!only && c.event.map((e) => <a class="cal__mark cal__mark--ev" href={eventPath(e)}><b>★</b><span>{e.title}</span></a>)}
+            </td>
+          ) : <td class="empty"></td>)}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .cal-wrap { overflow-x: auto; }
+  .cal { width: 100%; min-width: 640px; border-collapse: separate; border-spacing: 4px; table-layout: fixed; }
+  .cal caption { text-align: left; font-weight: 700; font-size: var(--fs-h3); padding: 0 4px 0.3rem; }
+  .cal th { font-size: 0.85rem; padding: 0.2rem; }
+  .cal th.sun, .cal td.sun .cal__d { color: var(--red-deep); }
+  .cal th.sat, .cal td.sat .cal__d { color: var(--green-deep); }
+  .cal td { vertical-align: top; height: 5.4rem; padding: 0.3rem; background: var(--white); border: 2px solid var(--line); border-radius: 8px; font-size: 0.74rem; line-height: 1.35; }
+  .cal td.empty { background: transparent; border-color: transparent; }
+  .cal td.past { opacity: 0.55; }
+  .cal td.today { box-shadow: inset 0 0 0 3px var(--mustard); }
+  .cal__d { display: block; font-weight: 700; font-size: 0.9rem; }
+  .cal__mark { display: flex; gap: 0.25rem; align-items: baseline; margin-top: 0.15rem; color: var(--ink); text-decoration: none; }
+  .cal__mark b { flex: none; padding: 0 0.2em; border-radius: 3px; color: var(--white); font-size: 0.68rem; }
+  .cal__mark--1f b { background: var(--red); }
+  .cal__mark--2f b { background: var(--green); }
+  .cal__mark--ev b { background: var(--mustard); color: var(--ink); }
+  .cal__mark--ev span { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+</style>

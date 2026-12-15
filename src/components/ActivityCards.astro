@@ -1,0 +1,34 @@
+---
+/** 活動の一覧（本の背表紙が並ぶ棚のデザイン） */
+import activities from '../data/activities.json';
+interface Props { keys: string[]; headingLevel?: 'h3' | 'h4' }
+const { keys, headingLevel = 'h3' } = Astro.props;
+const items = activities.items as Record<string, { cardTitle: string; image: string; path: string; period?: string }>;
+const colors = ['var(--red)', 'var(--green)', 'var(--mustard)', 'var(--peach)', 'var(--mint)'];
+const H = headingLevel;
+---
+<ul class="shelf">
+  {keys.map((k, i) => {
+    const it = items[k];
+    return (
+      <li class="spine" style={`--spine:${colors[i % colors.length]};--lean:${[-1.2, 0.8, -0.4, 1.1, -0.8][i % 5]}deg`}>
+        <a href={it.path}>
+          {it.image ? <img src={it.image} alt="" loading="lazy" decoding="async" width="280" height="180" /> : <span class="spine__noimg" aria-hidden="true"></span>}
+          <H class="spine__title">{it.cardTitle}</H>
+          {it.period && <span class="spine__period small num">{it.period}</span>}
+        </a>
+      </li>
+    );
+  })}
+</ul>
+
+<style>
+  .shelf { list-style: none; margin: 0; padding: 0 0 14px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 1.1rem 1rem; background: linear-gradient(transparent calc(100% - 12px), var(--line) calc(100% - 12px) calc(100% - 9px), var(--paper-2) calc(100% - 9px)); }
+  .spine { transform: rotate(var(--lean)); }
+  .spine a { display: grid; grid-template-rows: auto 1fr auto; height: 100%; gap: 0.4rem; padding: 0.6rem 0.6rem 0.8rem 1.1rem; background: var(--white); border: 2px solid var(--line); border-radius: 3px 8px 8px 3px; box-shadow: inset 10px 0 0 var(--spine), var(--shadow-paper); color: var(--ink); text-decoration: none; transition: transform 180ms var(--ease-bounce); }
+  .spine a:hover { color: var(--ink); text-decoration: none; transform: translateY(-4px); }
+  .spine img { width: 100%; aspect-ratio: 14 / 9; object-fit: cover; border-radius: 3px; background: var(--paper-2); }
+  .spine__noimg { display: block; aspect-ratio: 14 / 9; background: var(--paper-2) url('/doodles/book-mark.svg') no-repeat center / 26%; border-radius: 3px; }
+  .spine__title { margin: 0; font-size: 1rem; line-height: 1.55; }
+  .spine__period { color: var(--ink-sub); }
+</style>

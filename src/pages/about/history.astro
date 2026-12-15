@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import LegacyBody from '../../components/LegacyBody.astro';
+---
+<BaseLayout
+  title="沿革"
+  description="2003年の設立から、中野区立中央図書館の業務受託（9年間）、武蔵野市での活動までの歩みです。"
+  crumbs={[{ name: 'ぐーぐーらいぶについて', path: '/about/' }, { name: '沿革', path: '/about/history/' }]}
+>
+  <PageHeader title="沿革" doodle="loop" />
+  <div class="wrap">
+    <section class="moved" aria-labelledby="moved" id="moved-2024">
+      <h2 id="moved">2024年　吉祥寺本町の「ぐーぐーさん家」へ移転</h2>
+      <div class="moved__card"><LegacyBody id="child-library/07b-moved-2024" class="prose--full card-prose" /></div>
+    </section>
+    <LegacyBody id="history" class="timeline" />
+  </div>
+</BaseLayout>
+
+<style>
+  /* 2024年の移転（子ども文庫ページから移設。いちばん新しい出来事として年表の上に置く） */
+  .moved { margin: var(--space-2) 0 var(--space-3); }
+  .moved__card { padding: 1rem 1.2rem; background: var(--white); border: 2px solid var(--line); border-radius: var(--radius-soft); box-shadow: var(--shadow-paper); }
+  .moved__card :global(p) { margin: 0 0 0.7em; }
+  .moved__card :global(p:last-child) { margin-bottom: 0; }
+  .moved__card :global(img) { float: right; width: min(42%, 16rem); height: auto; margin: 0 0 1rem 1.2rem; }
+  .moved__card :global(.card-prose)::after { content: ''; display: block; clear: both; }
+  @media (max-width: 640px) { .moved__card :global(img) { float: none; width: 100%; margin: 0.4rem 0 0.8rem; } }
+  .timeline :global(h3) { display: block; border-bottom: 0; margin: 1.6em 0 0.3em; padding-left: 1.6rem; position: relative; color: var(--green-deep); }
+  .timeline :global(h3)::before { content: ''; position: absolute; left: 0.1rem; top: 0.45em; width: 0.9rem; height: 0.9rem; border: 2.5px solid var(--line); border-radius: 50%; background: var(--mustard); }
+  .timeline :global(h3 + p) { margin-left: 1.6rem; padding-left: 1rem; border-left: 3px dotted rgba(30,27,25,.35); }
+</style>

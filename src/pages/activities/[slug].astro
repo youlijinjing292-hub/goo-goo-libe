@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import LegacyBody from '../../components/LegacyBody.astro';
+import RelatedReports from '../../components/RelatedReports.astro';
+import ActionButton from '../../components/ActionButton.astro';
+import activities from '../../data/activities.json';
+import { getEntry } from 'astro:content';
+
+type Item = { legacy: string; cardTitle: string; image: string; activity: string; path: string; period?: string };
+export function getStaticPaths() {
+  const items = activities.items as Record<string, Item>;
+  return Object.entries(items)
+    .filter(([, it]) => it.path.startsWith('/activities/'))
+    .map(([slug, it]) => ({ params: { slug }, props: { item: it } }));
+}
+const { item } = Astro.props as { item: Item };
+const entry = await getEntry('legacy', item.legacy);
+if (!entry) throw new Error(item.legacy);
+
+/** ページごとの meta description（site-blueprint.md §4-1。内容は本文の事実だけ） */
+const DESCRIPTIONS: Record<string, string> = {
+  panda: '図書館司書が年齢に合った絵本を選び、読み聞かせ・手遊び・わらべうた・紙芝居をお届けするおはなし会です。イベントや医療機関、学校、施設への出張も承ります。',
+  books: 'おはなし会などと合わせて本を届ける、ぐーぐーらいぶ独自の移動図書館です。絵本と大人向けの本を用意しています。',
+};
+const plain = (entry.body ?? '').replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/<[^>]+>/g, '').replace(/[#*>|_`\\]/g, '').replace(/\s+/g, ' ').trim();
+const description = DESCRIPTIONS[item.legacy] ?? plain.slice(0, 110);
+const titleSuffix: Record<string, string> = {
+  panda: '出張おはなし会・読み聞かせ（武蔵野市・中野区）',
+  books: '人力の移動図書館と貸出会員制度',
+};
+const docTitle = titleSuffix[item.legacy] ? `${entry.data.title}｜${titleSuffix[item.legacy]}` : entry.data.title;
+---
+<BaseLayout
+  title={docTitle}
+  description={description}
+  crumbs={[{ name: '活動内容', path: '/activities/' }, { name: entry.data.title, path: item.path }]}
+>
+  <PageHeader title={entry.data.title} doodle="zigzag">
+    {item.period && <p class="tag">期間：<span class="num">{item.period}</span></p>}
+  </PageHeader>
+  <div class="wrap">
+    <LegacyBody id={item.legacy} />
+    {item.legacy === 'panda' && (
+      <p class="cta"><ActionButton href="/contact/?type=ohanashi" icon="letter">出張おはなし会を相談する</ActionButton></p>
+    )}
+    {item.legacy === 'books' && (
+      <p class="cta"><a class="btn btn--paper" href="/20210401/post36013/">『ぐーぐー文庫会員』制度について（お知らせ）</a></p>
+    )}
+    <RelatedReports activity={item.activity} title={entry.data.title} />
+  </div>
+</BaseLayout>
+
+<style>
+  .cta { margin-top: var(--space-4); padding-top: 0.8rem; }
+</style>
