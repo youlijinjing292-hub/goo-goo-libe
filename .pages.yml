@@ -295,21 +295,21 @@ content:
                 fields:
                   - { name: name, label: 名前（例：おやつ会員）, type: string, required: true }
                   - { name: fee, label: 年会費（円・半角数字だけ。例：3000）, type: number, required: true }
-                  - { name: monthly, label: 月あたりの説明（例：毎月おやつ1回分（250円/月））, type: string }
-                  - { name: impact, label: できること（例：絵本2冊蔵書にいれることができます。）, type: string }
+                  - { name: monthly, label: 月あたりの説明（例：毎月おやつ1回分（250円/月））, type: string, required: true }
+                  - { name: impact, label: できること（例：絵本2冊蔵書にいれることができます。）, type: string, required: true }
           - name: donation
             label: 寄附金口座（寄付のページ・支援するページに出ます）
             type: object
             fields:
-              - { name: minimum, label: 金額の案内（例：一口1,000円から）, type: string }
+              - { name: minimum, label: 金額の案内（例：一口1,000円から）, type: string, required: true }
               - { name: bankName, label: 銀行名, type: string, required: true }
-              - { name: bankCode, label: 金融機関コード, type: string }
-              - { name: branchCode, label: 店番, type: string }
-              - { name: accountType, label: 預金種目, type: string }
-              - { name: branchName, label: 店名, type: string }
+              - { name: bankCode, label: 金融機関コード, type: string, required: true }
+              - { name: branchCode, label: 店番, type: string, required: true }
+              - { name: accountType, label: 預金種目, type: string, required: true }
+              - { name: branchName, label: 店名, type: string, required: true }
               - { name: accountNumber, label: 口座番号, type: string, required: true }
-              - { name: transferNumber, label: 払込取扱票の口座記号番号, type: string }
-              - { name: holder, label: 加入者名, type: string }
+              - { name: transferNumber, label: 払込取扱票の口座記号番号, type: string, required: true }
+              - { name: holder, label: 加入者名, type: string, required: true }
       - name: annual-reports
         label: 設定：事業報告書（PDF）
         type: file

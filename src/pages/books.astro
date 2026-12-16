@@ -13,7 +13,7 @@ import { inline } from '../lib/markdown';
 import page from '../data/books-page.json';
 
 type Service = { title: string; text: string; link?: { label?: string; href?: string } };
-const services = page.services as Service[];
+const services = (page.services ?? []) as Service[];
 
 const marche = upcoming('event').filter((e) => /ぶっくす|マルシェ/.test(e.title)).slice(0, 3);
 ---
@@ -52,7 +52,7 @@ const marche = upcoming('event').filter((e) => /ぶっくす|マルシェ/.test(
       <h2 id="order"><Icon name="picturebook" /> 司書に相談・注文する</h2>
       <p set:html={inline(page.order.lead)} />
       <ul class="facts">
-        {page.order.notes.map((n) => <li set:html={inline(n)} />)}
+        {(page.order.notes ?? []).map((n) => <li set:html={inline(n)} />)}
       </ul>
       {page.order.source && <p class="small" set:html={inline(page.order.source)} />}
       <ActionButton href="/contact/?type=books" icon="search">本の相談・注文をする</ActionButton>
@@ -64,7 +64,7 @@ const marche = upcoming('event').filter((e) => /ぶっくす|マルシェ/.test(
         <div>
           <p set:html={inline(page.shelf.lead)} />
           <ul class="facts">
-            {page.shelf.specs.map((t) => <li set:html={inline(t)} />)}
+            {(page.shelf.specs ?? []).map((t) => <li set:html={inline(t)} />)}
           </ul>
           {page.shelf.source && <p class="small" set:html={inline(page.shelf.source)} />}
         </div>

@@ -26,6 +26,7 @@ export const bunkoHours = (() => {
     days.some((d) => !DAY_JA[d]) && `曜日の値が正しくありません（${days.join(', ')}）`,
     !HM.test(s.opens) && `開始時刻「${s.opens}」は「13:00」の形で入力してください`,
     !HM.test(s.closes) && `終了時刻「${s.closes}」は「19:00」の形で入力してください`,
+    HM.test(s.opens) && HM.test(s.closes) && s.opens >= s.closes && `終了時刻（${s.closes}）が開始時刻（${s.opens}）より前になっています`,
   ].filter(Boolean);
   if (problems.length) throw new Error(`［設定：基本情報］子ども文庫の開庫日時：${problems.join('／')}`);
 

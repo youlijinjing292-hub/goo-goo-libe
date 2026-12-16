@@ -83,7 +83,7 @@ const reports = (await getReports()).slice(0, 3);
         <h2 id="about-title"><span class="doodle-title" data-doodle="wave">ぐーぐーらいぶとは</span></h2>
         <SummaryBlock label="ぐーぐーらいぶとは" hideLabel><p>{site.summary}</p></SummaryBlock>
         <ul class="facts">
-          {home.about.facts.map((f) => <li><b class="num">{f.big}</b><span set:html={inline(f.text)} /></li>)}
+          {(home.about.facts ?? []).map((f) => <li><b class="num">{f.big}</b><span set:html={inline(f.text)} /></li>)}
         </ul>
         <p set:html={inline(home.about.nameNote)} />
         <a href="/about/" class="btn btn--green">ミッション・組織概要</a>
@@ -142,7 +142,7 @@ const reports = (await getReports()).slice(0, 3);
     <div class="wrap">
       <h2 id="cycle-title"><span class="doodle-title" data-doodle="loop">本がめぐるしくみ</span></h2>
       <ol class="cycle">
-        {home.cycle.map((c, i) => <li><Icon name={cycleIcons[i % cycleIcons.length]} size={40} /><b>{c.title}</b><span set:html={inline(c.text)} /></li>)}
+        {(home.cycle ?? []).map((c, i) => <li><Icon name={cycleIcons[i % cycleIcons.length]} size={40} /><b>{c.title}</b><span set:html={inline(c.text)} /></li>)}
       </ol>
       <p><a href="/support/book-donation/">本の寄贈の方法・ブックポスト設置場所はこちら</a></p>
     </div>
