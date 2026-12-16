@@ -10,10 +10,16 @@ import EventCard from '../components/EventCard.astro';
 import ArticleCard from '../components/ArticleCard.astro';
 import SummaryBlock from '../components/SummaryBlock.astro';
 import BookFlip from '../components/BookFlip.astro';
-import { site } from '../lib/site';
+import { site, bunkoHours } from '../lib/site';
 import { upcoming } from '../lib/events';
 import { getNews, getReports } from '../lib/articles';
 import media from '../data/media.json';
+import { tiers, yen } from '../lib/support';
+import home from '../data/home.json';
+import { inline } from '../lib/markdown';
+
+// 「本がめぐるしくみ」の絵（並び順に使う）
+const cycleIcons = ['letter', 'picturebook', 'book', 'heart'] as const;
 
 const nextEvents = upcoming('event').slice(0, 3);
 const news = (await getNews()).slice(0, 3);
@@ -22,20 +28,20 @@ const reports = (await getReports()).slice(0, 3);
 <BaseLayout
   title="トップ"
   fullTitle="NPO法人ぐーぐーらいぶ｜吉祥寺の本屋ぐーぐーぶっくす・ぐーぐー子ども文庫"
-  description="図書館司書が中心のNPO法人ぐーぐーらいぶ。武蔵野市吉祥寺本町の「ぐーぐーさん家」1階で本屋ぐーぐーぶっくす、2階でぐーぐー子ども文庫を運営し、おはなし会や移動図書館にも取り組んでいます。"
+  description={home.description}
   about={['org', 'books', 'bunko']}
 >
   <!-- ① ヒーロー：ぐーぐーさん家の断面図 -->
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap hero__grid">
       <div class="hero__text">
-        <p class="hero__kicker hand">吉祥寺駅から徒歩5分ほど、一軒家の</p>
+        <p class="hero__kicker hand">{home.hero.kicker}</p>
         <h1 id="hero-title" class="hero__title">
-          <span class="hero__l1">吉祥寺の小さな本屋・図書館</span>
+          <span class="hero__l1">{home.hero.title}</span>
           <span class="hero__name hero__name--books">ぐーぐーぶっくす<span class="hero__to">と</span></span>
           <span class="hero__name hero__name--bunko">ぐーぐー子ども文庫</span>
         </h1>
-        <p class="hero__sub">図書館司書がつくったNPO法人<strong>ぐーぐーらいぶ</strong>が運営しています。</p>
+        <p class="hero__sub" set:html={inline(home.hero.sub)} />
         <div class="hero__cta">
           <ActionButton href="/books/" icon="book">ぐーぐーぶっくすを見る</ActionButton>
           <ActionButton href="/bunko/" icon="picturebook" tone="green">ぐーぐー子ども文庫を見る</ActionButton>
@@ -53,7 +59,7 @@ const reports = (await getReports()).slice(0, 3);
         <a href="/calendar/" class="more">カレンダーを見る <span aria-hidden="true">→</span></a>
       </div>
       <WeekStrip />
-      <p class="small">1F＝ぐーぐーぶっくす（不定期営業）、2F＝ぐーぐー子ども文庫（{site.bunko.openDays} {site.bunko.openHours}）。お休みや時間の変更は、このカレンダーでお知らせします。</p>
+      <p class="small">1F＝ぐーぐーぶっくす（不定期営業）、2F＝ぐーぐー子ども文庫（{bunkoHours.text}）。お休みや時間の変更は、このカレンダーでお知らせします。</p>
     </div>
   </section>
 
@@ -77,11 +83,9 @@ const reports = (await getReports()).slice(0, 3);
         <h2 id="about-title"><span class="doodle-title" data-doodle="wave">ぐーぐーらいぶとは</span></h2>
         <SummaryBlock label="ぐーぐーらいぶとは" hideLabel><p>{site.summary}</p></SummaryBlock>
         <ul class="facts">
-          <li><b class="num">2003年7月</b>情報格差の是正・支援をミッションとし、NPOを設立（同年12月 東京都より法人として認定）</li>
-          <li><b class="num">9年間</b>中野区立中央図書館業務の受託運営（2004年4月〜2013年3月末、委託制度全期間）</li>
-          <li><b class="num">54名</b>会員数（2026.3月現在）</li>
+          {home.about.facts.map((f) => <li><b class="num">{f.big}</b><span set:html={inline(f.text)} /></li>)}
         </ul>
-        <p>「ぐーぐーらいぶ」は「good-good-Librarian」（よい図書館員）を省略した名前です。</p>
+        <p set:html={inline(home.about.nameNote)} />
         <a href="/about/" class="btn btn--green">ミッション・組織概要</a>
       </div>
       <div>
@@ -102,8 +106,8 @@ const reports = (await getReports()).slice(0, 3);
       <div>
         <p class="tag tag--1f">1階・本屋</p>
         <h2 id="books-title" class="books-feature__title"><span class="doodle-title" data-doodle="wave">ぐーぐーぶっくす</span></h2>
-        <p class="books-feature__lead">NPO法人ぐーぐーらいぶが運営する本屋です。ぐーぐーさん家の1階で、古書を含む本を販売しています。</p>
-        <p>本の販売のほか、司書への本の相談、選書・お取り寄せ、マルシェでの出張販売、オリジナル本棚の受注もおこなっています。本のページをめくって見てください。</p>
+        <p class="books-feature__lead" set:html={inline(home.books.lead)} />
+        <p set:html={inline(home.books.text)} />
         <div class="hero__cta">
           <ActionButton href="/books/" icon="book">ぐーぐーぶっくすを見る</ActionButton>
           <a href="/calendar/" class="btn btn--paper">営業日を見る</a>
@@ -119,13 +123,13 @@ const reports = (await getReports()).slice(0, 3);
       <div>
         <p class="tag tag--2f">2階・子ども文庫</p>
         <h2 id="bunko-title"><span class="doodle-title" data-doodle="scribble">ぐーぐー子ども文庫</span></h2>
-        <p>NPO法人ぐーぐーらいぶが運営している、子ども優先の親子のための小さな図書館です。おばあちゃんの家に遊びに来るように、本や他の方にご配慮いただければ、おやつやお昼をもってきて食べても良いし、宿題をやったり、スタッフと一緒に遊んだり。</p>
+        <p set:html={inline(home.bunko.text)} />
       </div>
       <dl class="info-card">
-        <div><dt><Icon name="calendar" size={24} />開庫日時</dt><dd class="num">{site.bunko.openDays}<br />{site.bunko.openHours}</dd></div>
+        <div><dt><Icon name="calendar" size={24} />開庫日時</dt><dd class="num">{bunkoHours.days}<br />{bunkoHours.time}</dd></div>
         <div><dt><Icon name="yen" size={24} />利用料</dt><dd>{site.bunko.feeAdult}<br />{site.bunko.feeChild}<br /><small>{site.bunko.feeNote}</small></dd></div>
         <div><dt><Icon name="clock" size={24} />利用時間</dt><dd>{site.bunko.timeLimit}</dd></div>
-        <div><dt><Icon name="letter" size={24} />ご予約</dt><dd>ご予約優先です。<a href="/contact/?type=bunko">お問い合わせフォーム</a>やLINE公式アカウントなどSNSで</dd></div>
+        <div><dt><Icon name="letter" size={24} />ご予約</dt><dd set:html={inline(home.bunko.reservation)} /></div>
       </dl>
       <div class="hero__cta">
         <ActionButton href="/bunko/" icon="picturebook" tone="green">ぐーぐー子ども文庫を見る</ActionButton>
@@ -138,10 +142,7 @@ const reports = (await getReports()).slice(0, 3);
     <div class="wrap">
       <h2 id="cycle-title"><span class="doodle-title" data-doodle="loop">本がめぐるしくみ</span></h2>
       <ol class="cycle">
-        <li><Icon name="letter" size={40} /><b>本の寄贈</b><span>1点からでも、郵送・持参・ブックポストへ</span></li>
-        <li><Icon name="picturebook" size={40} /><b>2階の文庫資料に</b><span>ぐーぐー子ども文庫・ぐーぐー文庫の本として子どもたちへ</span></li>
-        <li><Icon name="book" size={40} /><b>1階で販売・運営費に</b><span>売却した本は、ぐーぐーらいぶの運営費に充てられます</span></li>
-        <li><Icon name="heart" size={40} /><b>また子どもたちへ</b><span>本の購入のポイントは、2階の子ども文庫の利用料に使えます</span></li>
+        {home.cycle.map((c, i) => <li><Icon name={cycleIcons[i % cycleIcons.length]} size={40} /><b>{c.title}</b><span set:html={inline(c.text)} /></li>)}
       </ol>
       <p><a href="/support/book-donation/">本の寄贈の方法・ブックポスト設置場所はこちら</a></p>
     </div>
@@ -154,7 +155,7 @@ const reports = (await getReports()).slice(0, 3);
         <h2 id="act-title"><span class="doodle-title" data-doodle="zigzag">おはなし会・活動</span></h2>
         <a href="/activities/" class="more">活動をすべて見る <span aria-hidden="true">→</span></a>
       </div>
-      <p class="measure">図書館司書が年齢に適したさまざまな絵本を紹介する「おはなしぱんだ」、人力の移動図書館「ぐーぐー文庫」、中野区の「ぐーぐーひろば」など。イベントや医療機関、学校や各種施設、ショッピングモールなど、規模の大小関わらず、おはなしぱんだは出張いたします！</p>
+      <p class="measure" set:html={inline(home.activities.lead)} />
       <ActivityCards keys={['ohanashi-panda', 'googoo-bunko', 'hiroba', 'seminar']} />
       <div class="hero__cta">
         <ActionButton href="/contact/?type=ohanashi" icon="letter" tone="paper">出張おはなし会を相談する</ActionButton>
@@ -188,11 +189,11 @@ const reports = (await getReports()).slice(0, 3);
   <section class="zone-paper2 section" aria-labelledby="support-title">
     <div class="wrap">
       <h2 id="support-title"><span class="doodle-title" data-doodle="loop">ぐーぐーらいぶを応援する</span></h2>
-      <p class="measure">わたしたちの活動に賛同され、サポーター会員として、また寄付という形で支援してくださる方を募集しています。</p>
+      <p class="measure" set:html={inline(home.support.lead)} />
       <ul class="tiers">
-        <li class="tier"><p class="tier__name">おやつ会員</p><p class="tier__fee num">年会費 3,000円</p><p class="small">毎月おやつ1回分（250円/月）で、絵本2冊蔵書にいれることができます。</p></li>
-        <li class="tier tier--mid"><p class="tier__name">ランチ会員</p><p class="tier__fee num">年会費 6,000円</p><p class="small">毎月ランチ1回分（500円/月）で、おはなし会を一回開くことができます。</p></li>
-        <li class="tier"><p class="tier__name">ディナー会員</p><p class="tier__fee num">年会費 12,000円</p><p class="small">毎月ディナー1回分（1,000円/月）で、子ども文庫を一回開くことができます。</p></li>
+        {tiers.map((t, i) => (
+          <li class:list={['tier', { 'tier--mid': i === Math.floor((tiers.length - 1) / 2) && tiers.length > 2 }]}><p class="tier__name">{t.name}</p><p class="tier__fee num">年会費 {yen(t.fee)}</p><p class="small">{t.monthly}で、{t.impact}</p></li>
+        ))}
       </ul>
       <div class="hero__cta">
         <ActionButton href="/support/membership/" icon="heart">サポーター会員になる</ActionButton>

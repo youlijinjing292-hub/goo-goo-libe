@@ -2,25 +2,26 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import LegacyBody from '../../components/LegacyBody.astro';
+import { donation as d } from '../../lib/support';
 ---
 <BaseLayout
   title="寄付でぐーぐーらいぶを応援する"
-  description="ゆうちょ銀行の寄附金口座（一口1,000円から）、郵便局の払込取扱票、Webサービスからのご寄付を受け付けています。"
+  description={`${d.bankName}の寄附金口座（${d.minimum}）、郵便局の払込取扱票、Webサービスからのご寄付を受け付けています。`}
   crumbs={[{ name: '支援の方法', path: '/support/' }, { name: '寄付する', path: '/support/donate/' }]}
 >
   <PageHeader title="寄付でぐーぐーらいぶを応援する" doodle="scribble" />
   <div class="wrap">
     <section class="copybox" aria-labelledby="bank">
       <h2 id="bank">寄附金口座（コピー用）</h2>
-      <p class="small">下の本文と同じ内容です。番号をコピーしてお使いください。</p>
+      <p class="small">{d.minimum}受け付けております。ネットなどでご入金の場合は下記宛にお願いいたします。番号は「コピー」でコピーできます。</p>
       <dl>
-        <div><dt>銀行名</dt><dd>ゆうちょ銀行</dd></div>
-        <div><dt>金融機関コード</dt><dd class="num">9900 <button type="button" class="copy" data-copy="9900">コピー</button></dd></div>
-        <div><dt>店番</dt><dd class="num">019 <button type="button" class="copy" data-copy="019">コピー</button></dd></div>
-        <div><dt>預金種目</dt><dd>当座</dd></div>
-        <div><dt>店名</dt><dd>〇一九 店（ゼロイチキユウ店）</dd></div>
-        <div><dt>口座番号</dt><dd class="num">0650478 <button type="button" class="copy" data-copy="0650478">コピー</button></dd></div>
-        <div><dt>払込取扱票</dt><dd class="num">口座記号番号 00160-8-650478 <button type="button" class="copy" data-copy="00160-8-650478">コピー</button><br />加入者：特定非営利活動法人ぐーぐーらいぶ</dd></div>
+        <div><dt>銀行名</dt><dd>{d.bankName}</dd></div>
+        <div><dt>金融機関コード</dt><dd class="num">{d.bankCode} <button type="button" class="copy" data-copy={d.bankCode}>コピー</button></dd></div>
+        <div><dt>店番</dt><dd class="num">{d.branchCode} <button type="button" class="copy" data-copy={d.branchCode}>コピー</button></dd></div>
+        <div><dt>預金種目</dt><dd>{d.accountType}</dd></div>
+        <div><dt>店名</dt><dd>{d.branchName}</dd></div>
+        <div><dt>口座番号</dt><dd class="num">{d.accountNumber} <button type="button" class="copy" data-copy={d.accountNumber}>コピー</button></dd></div>
+        <div><dt>払込取扱票</dt><dd class="num">口座記号番号 {d.transferNumber} <button type="button" class="copy" data-copy={d.transferNumber}>コピー</button><br />加入者：{d.holder}</dd></div>
       </dl>
     </section>
     <LegacyBody id="parts/donation-donate" />

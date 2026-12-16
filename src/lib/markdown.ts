@@ -22,3 +22,13 @@ export function marked(src: string): string {
     })
     .join('\n');
 }
+
+/**
+ * 設定ファイル（Pages CMS）の短い文章用。**太字** と [文字](URL) を解釈し、1段落なら <p> で包まない。
+ * 使い方：<span set:html={inline(text)} />
+ */
+export function inline(src: string): string {
+  const html = marked(src);
+  const m = html.match(/^<p>([\s\S]*)<\/p>$/);
+  return m && !m[1].includes('<p>') ? m[1] : html;
+}

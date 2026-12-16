@@ -132,8 +132,35 @@ content:
             label: ぐーぐー子ども文庫（2階）
             type: object
             fields:
-              - { name: openDays, label: 開庫日（表示用）, type: string }
-              - { name: openHours, label: 開庫時間（表示用）, type: string }
+              - name: schedule
+                label: 開庫日時（ここを変えると、トップ・文庫ページ・アクセス・カレンダー・検索結果の説明文・Google向けの情報がすべて変わります）
+                type: object
+                fields:
+                  - { name: prefix, label: 曜日の前に付ける言葉（例：基本毎週。なくてもOK）, type: string }
+                  - name: days
+                    label: 開庫する曜日
+                    type: select
+                    required: true
+                    options:
+                      multiple: true
+                      values:
+                        - { value: Monday, label: 月曜日 }
+                        - { value: Tuesday, label: 火曜日 }
+                        - { value: Wednesday, label: 水曜日 }
+                        - { value: Thursday, label: 木曜日 }
+                        - { value: Friday, label: 金曜日 }
+                        - { value: Saturday, label: 土曜日 }
+                        - { value: Sunday, label: 日曜日 }
+                  - name: opens
+                    label: 開始時刻（半角で 13:00 のように）
+                    type: string
+                    required: true
+                    pattern: { regex: '^([01][0-9]|2[0-3]):[0-5][0-9]$', message: '「13:00」のように半角で入力してください' }
+                  - name: closes
+                    label: 終了時刻（半角で 19:00 のように）
+                    type: string
+                    required: true
+                    pattern: { regex: '^([01][0-9]|2[0-3]):[0-5][0-9]$', message: '「19:00」のように半角で入力してください' }
               - { name: feeAdult, label: 利用料（大人）, type: string }
               - { name: feeChild, label: 利用料（子ども）, type: string }
               - { name: feeNote, label: 利用料の注意, type: string }
@@ -143,6 +170,14 @@ content:
             type: object
             fields:
               - { name: scheduleNote, label: 営業日の案内文, type: string }
+          - name: grantNotice
+            label: 助成の表示（フッター・「ぐーぐーらいぶについて」に出ます。年度が変わったら更新）
+            type: object
+            fields:
+              - { name: title, label: 助成事業の名前（例：令和7年度　独立行政法人社会福祉医療機構　社会福祉振興助成事業）, type: string }
+              - { name: text, label: 説明文, type: text }
+              - { name: url, label: リンク先, type: string }
+              - { name: banner, label: バナー画像, type: image, options: { media: images } }
           - name: announcement
             label: 全ページ上部の一行お知らせ（空なら出ません）
             type: object
@@ -151,6 +186,130 @@ content:
               - { name: url, label: リンク先（なくてもOK）, type: string }
               - { name: from, label: 表示開始日（YYYY-MM-DD）, type: string }
               - { name: until, label: 表示終了日（YYYY-MM-DD）, type: string }
+      - name: home
+        label: 設定：トップページの文章
+        type: file
+        path: src/data/home.json
+        fields:
+          - { name: description, label: 検索結果に出る説明文（120字くらいまで）, type: text, required: true }
+          - name: hero
+            label: いちばん上の大きな見出し
+            type: object
+            fields:
+              - { name: kicker, label: 見出しの上の小さな文字, type: string }
+              - { name: title, label: 見出しの1行目（その下に「ぐーぐーぶっくすと ぐーぐー子ども文庫」が続きます）, type: string, required: true }
+              - { name: sub, label: "見出しの下の文（**太字** が使えます）", type: string }
+          - name: about
+            label: 「ぐーぐーらいぶとは」
+            type: object
+            fields:
+              - name: facts
+                label: 数字で見るぐーぐーらいぶ（会員数などは時々更新）
+                type: object
+                list: true
+                fields:
+                  - { name: big, label: 大きく出す文字（例：54名）, type: string, required: true }
+                  - { name: text, label: 説明, type: string, required: true }
+              - { name: nameNote, label: 名前の由来のひとこと, type: string }
+          - name: books
+            label: 「ぐーぐーぶっくす」の紹介
+            type: object
+            fields:
+              - { name: lead, label: 大きめの1文, type: text }
+              - { name: text, label: 続きの文, type: text }
+          - name: bunko
+            label: 「ぐーぐー子ども文庫」の紹介（開庫日時・利用料は「設定：基本情報」から自動で入ります）
+            type: object
+            fields:
+              - { name: text, label: 紹介文, type: text }
+              - { name: reservation, label: "ご予約の案内（[リンクの文字](URL) が使えます）", type: text }
+          - name: cycle
+            label: 本がめぐるしくみ（4つ。絵は上から 手紙・絵本・本・ハートの順）
+            type: object
+            list: true
+            fields:
+              - { name: title, label: 見出し, type: string, required: true }
+              - { name: text, label: 説明, type: string }
+          - name: activities
+            label: 「おはなし会・活動」
+            type: object
+            fields:
+              - { name: lead, label: 紹介文, type: text }
+          - name: support
+            label: 「ぐーぐーらいぶを応援する」（会費は「設定：会費・寄付口座」から自動で入ります）
+            type: object
+            fields:
+              - { name: lead, label: 紹介文, type: text }
+      - name: books-page
+        label: 設定：ぐーぐーぶっくすの文章
+        type: file
+        path: src/data/books-page.json
+        fields:
+          - { name: description, label: 検索結果に出る説明文（120字くらいまで）, type: text, required: true }
+          - name: services
+            label: どんな本屋？（カード）
+            type: object
+            list: true
+            fields:
+              - { name: title, label: 見出し, type: string, required: true }
+              - { name: text, label: 説明, type: text, required: true }
+              - name: link
+                label: リンク（なくてもOK）
+                type: object
+                fields:
+                  - { name: label, label: リンクの文字, type: string }
+                  - { name: href, label: リンク先, type: string }
+          - name: order
+            label: 司書に相談・注文する
+            type: object
+            fields:
+              - { name: lead, label: 本文, type: text }
+              - { name: notes, label: 箇条書き, type: text, list: true }
+              - { name: source, label: "出典（[リンクの文字](URL) が使えます。なくてもOK）", type: string }
+          - name: shelf
+            label: ぐーぐーオリジナル本棚
+            type: object
+            fields:
+              - { name: lead, label: 本文, type: text }
+              - { name: specs, label: 箇条書き, type: string, list: true }
+              - { name: source, label: 出典（なくてもOK）, type: string }
+          - name: point
+            label: ポイントでつながる2階
+            type: object
+            fields:
+              - { name: text, label: 本文, type: text }
+              - { name: note, label: 注意書き（なくてもOK）, type: text }
+      - name: support
+        label: 設定：会費・寄付口座
+        type: file
+        path: src/data/support.json
+        fields:
+          - name: membership
+            label: サポーター会員
+            type: object
+            fields:
+              - name: tiers
+                label: 会員の種類（年会費の安い順に自動で並びます）
+                type: object
+                list: true
+                fields:
+                  - { name: name, label: 名前（例：おやつ会員）, type: string, required: true }
+                  - { name: fee, label: 年会費（円・半角数字だけ。例：3000）, type: number, required: true }
+                  - { name: monthly, label: 月あたりの説明（例：毎月おやつ1回分（250円/月））, type: string }
+                  - { name: impact, label: できること（例：絵本2冊蔵書にいれることができます。）, type: string }
+          - name: donation
+            label: 寄附金口座（寄付のページ・支援するページに出ます）
+            type: object
+            fields:
+              - { name: minimum, label: 金額の案内（例：一口1,000円から）, type: string }
+              - { name: bankName, label: 銀行名, type: string, required: true }
+              - { name: bankCode, label: 金融機関コード, type: string }
+              - { name: branchCode, label: 店番, type: string }
+              - { name: accountType, label: 預金種目, type: string }
+              - { name: branchName, label: 店名, type: string }
+              - { name: accountNumber, label: 口座番号, type: string, required: true }
+              - { name: transferNumber, label: 払込取扱票の口座記号番号, type: string }
+              - { name: holder, label: 加入者名, type: string }
       - name: annual-reports
         label: 設定：事業報告書（PDF）
         type: file

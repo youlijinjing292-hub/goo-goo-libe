@@ -2,7 +2,7 @@
  * 構造化データ（JSON-LD）。全ページで @graph にまとめて出力し、@id で互いを参照する（site-blueprint.md §4-3）。
  * 住所・電話は site.json だけを参照するので、表記ゆれが起きない。
  */
-import { site, absUrl, isConfigured } from './site';
+import { site, absUrl, isConfigured, bunkoHours } from './site';
 import type { CalEvent } from './events';
 import { venueOf } from './events';
 
@@ -102,7 +102,7 @@ export function bunkoNode(): Node {
     address: postalAddress(),
     telephone: telIntl(site.tel),
     isAccessibleForFree: false,
-    openingHoursSpecification: openingHours(site.bunko.openingHours),
+    openingHoursSpecification: openingHours(bunkoHours.openingHours),
   };
   const g = geo();
   if (g) node.geo = g;

@@ -7,28 +7,33 @@ import RelatedReports from '../components/RelatedReports.astro';
 import WeekStrip from '../components/WeekStrip.astro';
 import ActionButton from '../components/ActionButton.astro';
 import Icon from '../components/Icon.astro';
-import { site } from '../lib/site';
+import { site, bunkoHours } from '../lib/site';
+import type { ComponentProps } from 'astro/types';
 
-/** 旧サイト本文の「＜開庫日時＞〜＜キャンセル＞」の5つの節（src/content/legacy/child-library/05*.md） */
-const guideParts = [
-  { id: 'child-library/05a-guide-days', key: 'guide-days', label: '開庫日時', icon: 'calendar' },
-  { id: 'child-library/05b-guide-fee', key: 'guide-fee', label: '利用料', icon: 'yen' },
-  { id: 'child-library/05c-guide-time', key: 'guide-time', label: '利用時間', icon: 'clock' },
+/**
+ * ご利用案内の5つの節。開庫日時・利用料・利用時間の太字の行は「設定：基本情報」から作る（ほかのページと必ず同じになる）。
+ * その下の補足と、ご利用方法・キャンセルは旧サイトの本文（src/content/legacy/child-library/05*.md）。
+ */
+type GuidePart = { id?: string; key: string; label: string; icon: ComponentProps<typeof Icon>['name']; lead?: string; sub?: string };
+const guideParts: GuidePart[] = [
+  { key: 'guide-days', label: '開庫日時', icon: 'calendar', lead: bunkoHours.text },
+  { id: 'child-library/05b-guide-fee', key: 'guide-fee', label: '利用料', icon: 'yen', lead: `${site.bunko.feeAdult}　${site.bunko.feeChild}`, sub: site.bunko.feeNote },
+  { id: 'child-library/05c-guide-time', key: 'guide-time', label: '利用時間', icon: 'clock', lead: site.bunko.timeLimit },
   { id: 'child-library/05d-guide-how', key: 'guide-how', label: 'ご利用方法・予約', icon: 'letter' },
   { id: 'child-library/05e-guide-cancel', key: 'guide-cancel', label: 'キャンセル', icon: 'phone' },
-] as const;
+];
 /** 助成の実績（旧サイト本文のまま、新しい順） */
 ---
 <BaseLayout
   title="ぐーぐー子ども文庫｜吉祥寺の親子の小さな図書館・居場所"
-  description="NPO法人ぐーぐーらいぶが運営する、子ども優先の親子のための小さな図書館。基本毎週水・日の13:00〜19:00開庫、大人500円・子ども無料。ご予約優先、本の貸出もできます。"
+  description={`NPO法人ぐーぐーらいぶが運営する、子ども優先の親子のための小さな図書館。${bunkoHours.short}開庫、${`${site.bunko.feeAdult}・${site.bunko.feeChild}`.replace(/：(お一人)?/g, '')}。ご予約優先、本の貸出もできます。`}
   crumbs={[{ name: 'ぐーぐー子ども文庫', path: '/bunko/' }]}
   about={['bunko']}
   zone="2f"
 >
   <PageHeader title="ぐーぐー子ども文庫" doodle="scribble" tone="2f" floorLabel="ぐーぐーさん家 2階">
     <SummaryBlock label="ぐーぐー子ども文庫とは" wide withCharacter hideLabel>
-      <p>NPO法人ぐーぐーらいぶが運営している、子ども優先の親子のための小さな図書館です。{site.bunko.openDays} {site.bunko.openHours}に開庫しています（{site.bunko.feeAdult}、{site.bunko.feeChild}）。</p>
+      <p>NPO法人ぐーぐーらいぶが運営している、子ども優先の親子のための小さな図書館です。{bunkoHours.text}に開庫しています（{site.bunko.feeAdult}、{site.bunko.feeChild}）。</p>
     </SummaryBlock>
   </PageHeader>
 
@@ -49,7 +54,12 @@ const guideParts = [
         {guideParts.map((p, i) => (
           <article class:list={['rule-card', `rule-card--${i % 3}`]} id={p.key}>
             <p class="rule-card__label"><Icon name={p.icon} size={30} /><span>{p.label}</span></p>
-            <LegacyBody id={p.id} class="prose--full card-prose" />
+            {p.lead && (
+              <div class="prose prose--full card-prose">
+                <p><strong>{p.lead}</strong>{p.sub && <><br />{p.sub}</>}</p>
+              </div>
+            )}
+            {p.id && <LegacyBody id={p.id} class="prose--full card-prose" />}
           </article>
         ))}
       </div>

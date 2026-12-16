@@ -4,6 +4,7 @@ import PageHeader from '../../components/PageHeader.astro';
 import LegacyBody from '../../components/LegacyBody.astro';
 import ActionButton from '../../components/ActionButton.astro';
 import Icon from '../../components/Icon.astro';
+import { tiers, tiersSummary, donation } from '../../lib/support';
 // 助成の実績（旧サイトの子ども文庫ページの本文をそのまま。新しい順）
 const grantParts = [
   { id: 'child-library/07a-grant-r07', key: 'grant-r07' },
@@ -13,8 +14,8 @@ const grantParts = [
   { id: 'child-library/11-grant-tokyo', key: 'grant-tokyo' },
 ];
 const ways = [
-  { href: '/support/membership/', icon: 'heart', title: '会員になる', text: 'おやつ会員（年3,000円）・ランチ会員（年6,000円）・ディナー会員（年12,000円）の3種類のサポーター会員制度があります。' },
-  { href: '/support/donate/', icon: 'yen', title: '寄付する', text: 'ゆうちょ銀行の寄附金口座（一口1,000円から）や、Webサービスからご寄付いただけます。' },
+  { href: '/support/membership/', icon: 'heart', title: '会員になる', text: `${tiersSummary}の${tiers.length}種類のサポーター会員制度があります。` },
+  { href: '/support/donate/', icon: 'yen', title: '寄付する', text: `${donation.bankName}の寄附金口座（${donation.minimum}）や、Webサービスからご寄付いただけます。` },
   { href: '/support/book-donation/', icon: 'book', title: '本を寄贈する', text: '本の寄贈を1点から受け付けています。郵送・持参・ブックポストへの投函の3つの方法があります。' },
   { href: '/support/volunteer/', icon: 'hand', title: 'ボランティアに参加する', text: '体験やご見学、面談のあとにご登録いただき、活動にご参加いただけます。' },
 ] as const;
