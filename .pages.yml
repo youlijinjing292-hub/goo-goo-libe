@@ -7,6 +7,8 @@ media:
     label: 写真
     input: public/uploads
     output: /uploads
+    # 写真の形式だけ受け付ける（SVG・HTML などは、中に命令を書けるため受け付けない）
+    extensions: [jpg, jpeg, png, webp, gif]
   - name: files
     label: PDF（事業報告書など）
     input: public/files
