@@ -22,3 +22,12 @@ export function marked(src: string): string {
     })
     .join('\n');
 }
+
+/**
+ * 設定ファイル（Pages CMS）の短い文章用。**太字** と [文字](URL) を解釈し、<p> で包まずに返す。
+ * <p>・<span>・<dd> の中に入れるので、段落が2つ以上あるときは <p> を使わず、空行1つ分の改行でつなぐ。
+ * 使い方：<span set:html={inline(text)} />
+ */
+export function inline(src: string): string {
+  return [...marked((src ?? '').trim()).matchAll(/<p>([\s\S]*?)<\/p>/g)].map((m) => m[1]).join('<br /><br />');
+}

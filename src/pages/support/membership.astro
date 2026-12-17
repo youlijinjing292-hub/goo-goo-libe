@@ -4,17 +4,30 @@ import PageHeader from '../../components/PageHeader.astro';
 import LegacyBody from '../../components/LegacyBody.astro';
 import ActionButton from '../../components/ActionButton.astro';
 import { site } from '../../lib/site';
+import { tiers, yen } from '../../lib/support';
+// 旧サイトと同じく、年会費の高い順に並べる
+const tiersDesc = [...tiers].reverse();
 ---
 <BaseLayout
   title="サポーター会員・ぐーぐー文庫会員"
-  description="ぐーぐーらいぶのサポーター会員（おやつ会員 年3,000円・ランチ会員 年6,000円・ディナー会員 年12,000円）のご案内です。会員には年3回の会報をお送りします。"
+  description={`ぐーぐーらいぶのサポーター会員（${tiers.map((t) => `${t.name} 年${yen(t.fee)}`).join('・')}）のご案内です。会員には会報をお送りします。`}
   crumbs={[{ name: '支援の方法', path: '/support/' }, { name: 'サポーター会員', path: '/support/membership/' }]}
 >
   <PageHeader title="サポーター会員・寄付のお願い" doodle="wave" />
   <div class="wrap">
     <LegacyBody id="parts/donation-intro" class="prose--full photos-row intro-card" />
     <LegacyBody id="parts/donation-membership" />
+    <ul class="tiers" aria-label="サポーター会員の種類">
+      {tiersDesc.map((t, i) => (
+        <li class:list={['tier', { 'tier--mid': i === Math.floor((tiersDesc.length - 1) / 2) && tiersDesc.length > 2 }]}>
+          <p class="tier__name">{t.name}</p>
+          <p class="tier__fee num">年会費 {yen(t.fee)}</p>
+          <p class="tier__text">{t.monthly}をぐーぐーに支援していただければ、{t.impact}</p>
+        </li>
+      ))}
+    </ul>
     <p class="cta"><ActionButton href={site.social.syncableMembership} icon="heart">サポーター会員に申し込む（Syncable）</ActionButton></p>
+    <p><a href="/contact/">→ご不明点等はお問い合わせフォームでご連絡ください</a></p>
 
     <section class="prose" aria-labelledby="bunko-member">
       <h2 id="bunko-member">ぐーぐー文庫会員（本の貸出）</h2>
@@ -24,4 +37,16 @@ import { site } from '../../lib/site';
   </div>
 </BaseLayout>
 
-<style>.cta { margin: var(--space-3) 0; padding-top: 0.6rem; } section { margin-top: var(--space-4); }</style>
+<style>
+  /* サポーター会員の3つの枠（トップページの「応援する」と同じ見た目）。広い画面では横に3つ、せまい画面では縦に並ぶ */
+  .tiers { list-style: none; padding: 0; margin: var(--space-3) 0 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+  .tier { position: relative; display: flex; flex-direction: column; padding: 1.2rem 1rem 1rem; background: var(--white); border: 2px solid var(--line); border-radius: 4px 4px 14px 14px; box-shadow: var(--shadow-paper); }
+  .tier::before { content: ''; position: absolute; top: -2px; left: 1rem; width: 1.4rem; height: 2rem; background: var(--red); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 75%, 0 100%); }
+  .tier--mid::before { background: var(--green); }
+  .tier p { margin: 0; }
+  .tier .tier__name { margin-top: 0.6rem; font-weight: 700; font-size: 1.15rem; }
+  .tier .tier__fee { margin-bottom: 0.5rem; font-weight: 700; font-size: 1.1rem; color: var(--red-deep); }
+  .tier__text { font-size: 0.95rem; line-height: 1.8; }
+  .cta { margin: var(--space-3) 0; padding-top: 0.6rem; }
+  section { margin-top: var(--space-4); }
+</style>

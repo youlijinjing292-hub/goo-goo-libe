@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { site, SITE_URL } from '../lib/site';
+import { site, SITE_URL, bunkoHours } from '../lib/site';
 import { upcoming, timeRange } from '../lib/events';
 import { getNews, articlePath } from '../lib/articles';
 import { jstParts } from '../lib/site';
@@ -19,7 +19,7 @@ export const GET: APIRoute = async () => {
     `- 所在地：${site.address.full}（地図アプリでは2-19-11と表示されます）`,
     `- 電話：${site.tel}　FAX：${site.fax}`,
     `- ぐーぐーぶっくす（1階・本屋）：古書を含む本の販売。${site.books.scheduleNote}`,
-    `- ぐーぐー子ども文庫（2階）：${site.bunko.openDays} ${site.bunko.openHours}。${site.bunko.feeAdult}、${site.bunko.feeChild}（${site.bunko.feeNote}）`,
+    `- ぐーぐー子ども文庫（2階）：${bunkoHours.text}。${site.bunko.feeAdult}、${site.bunko.feeChild}（${site.bunko.feeNote}）`,
     '',
     '## 主要ページ',
     `- [ぐーぐーぶっくす（1階・本屋）](${u('/books/')}): 吉祥寺本町の小さな本屋さん。営業日カレンダー、司書への本の相談・受注販売、オリジナル本棚`,

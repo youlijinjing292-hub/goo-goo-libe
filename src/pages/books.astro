@@ -9,12 +9,17 @@ import EventCard from '../components/EventCard.astro';
 import RelatedReports from '../components/RelatedReports.astro';
 import { site } from '../lib/site';
 import { upcoming } from '../lib/events';
+import { inline } from '../lib/markdown';
+import page from '../data/books-page.json';
+
+type Service = { title: string; text: string; link?: { label?: string; href?: string } };
+const services = (page.services ?? []) as Service[];
 
 const marche = upcoming('event').filter((e) => /ぶっくす|マルシェ/.test(e.title)).slice(0, 3);
 ---
 <BaseLayout
   title="ぐーぐーぶっくす｜吉祥寺本町の小さな本屋さん（古書含む本の販売）"
-  description="吉祥寺駅から徒歩5分ほど、ぐーぐーさん家の1階にある本屋ぐーぐーぶっくす。古書を含む本の販売、司書への本の相談・受注販売、オリジナル本棚の受注を行っています。営業日はカレンダーでご確認ください。"
+  description={page.description}
   crumbs={[{ name: 'ぐーぐーぶっくす', path: '/books/' }]}
   about={['books']}
   zone="1f"
@@ -29,9 +34,9 @@ const marche = upcoming('event').filter((e) => /ぶっくす|マルシェ/.test(
     <section class="block" aria-labelledby="what">
       <h2 id="what"><Icon name="book" /> どんな本屋？</h2>
       <ul class="cards3">
-        <li><b>古書を含む本の販売</b><span>組織概要の活動内容「ぐーぐーぶっくす（古書含む本の販売）」のとおり、古書を含む本を販売しています。</span></li>
-        <li><b>ご寄贈いただいた本も</b><span>ご寄贈いただいた本は、文庫資料として所蔵し活用させて頂くほか、売却し、運営費に充てさせて頂きます。</span><a href="/support/book-donation/">本の寄贈について</a></li>
-        <li><b>マルシェにも出店</b><span>三鷹駅前タワーズマルシェなどに「ぐーぐーぶっくす」として出店し、絵本の古本などを販売することもあります。</span></li>
+        {services.map((sv) => (
+          <li><b>{sv.title}</b><span set:html={inline(sv.text)} />{sv.link?.href && <a href={sv.link.href}>{sv.link.label || sv.link.href}</a>}</li>
+        ))}
       </ul>
       {marche.length > 0 && <div class="stack">{marche.map((e) => <EventCard event={e} />)}</div>}
     </section>
@@ -45,13 +50,11 @@ const marche = upcoming('event').filter((e) => /ぶっくす|マルシェ/.test(
 
     <section class="block zone-card" aria-labelledby="order">
       <h2 id="order"><Icon name="picturebook" /> 司書に相談・注文する</h2>
-      <p>ぐーぐーらいぶでは、本の受注販売（ぐーぐーぶっくす）をおこなっています。これまでにクリスマス絵本の受注販売も行ってきました。お子さんに、お孫さんに、お友達に……絵本のご相談も、図書館司書スタッフがお受けします。</p>
+      <p set:html={inline(page.order.lead)} />
       <ul class="facts">
-        <li>お子さま用の大事な絵本には、サービスでビニールコーティングをしてお渡ししています（2016年のお知らせより）。</li>
-        <li>クリスマス絵本には、サービスで一冊ずつ手作業でラミネートをかけてお渡ししています（2019年のお知らせより）。</li>
-        <li>ご注文いただいた絵本が揃いましたらご連絡します。子ども文庫まで取りに来ていただくか、おはなし会など、ぐーぐーの定期イベントでのお渡しも可能です（配送は別途配送費をご負担いただく形でご対応可能）。</li>
+        {(page.order.notes ?? []).map((n) => <li set:html={inline(n)} />)}
       </ul>
-      <p class="small">出典：<a href="/20161128/post17103/">クリスマス絵本と2017年カレンダーご注文承っています！</a>／<a href="/20191116/post35804/">クリスマスプレゼント用の絵本受付中です！</a></p>
+      {page.order.source && <p class="small" set:html={inline(page.order.source)} />}
       <ActionButton href="/contact/?type=books" icon="search">本の相談・注文をする</ActionButton>
     </section>
 
@@ -59,15 +62,11 @@ const marche = upcoming('event').filter((e) => /ぶっくす|マルシェ/.test(
       <h2 id="shelf"><Icon name="house" /> ぐーぐーオリジナル本棚</h2>
       <div class="shelf-grid">
         <div>
-          <p>細部にまでこだわってつくった、木のオリジナル本棚です（受注生産）。</p>
+          <p set:html={inline(page.shelf.lead)} />
           <ul class="facts">
-            <li>サイズ：基本は幅・奥行ともに30㎝、高さ100㎝のコンパクトサイズ（45㎝幅もあります）</li>
-            <li>キャスター：移動も楽々。すべてのキャスターにストッパー付き（ご希望でキャスターなしも可能）</li>
-            <li>木の味わい：経年の味わいが出る、一緒に育てる本棚です</li>
-            <li>置き場所：ご自宅に、オフィスに、お店などに</li>
-            <li>実物を見る：ぐーぐーさん家で実物をご覧いただけます</li>
+            {(page.shelf.specs ?? []).map((t) => <li set:html={inline(t)} />)}
           </ul>
-          <p class="small">出典：<a href="/20210401/post36015/">ぐーぐーオリジナル本棚 販売スタート！（2021年4月1日）</a></p>
+          {page.shelf.source && <p class="small" set:html={inline(page.shelf.source)} />}
         </div>
         <figure class="shelf-photo"><img src="/media/site/original-shelf.webp" alt="ぐーぐーオリジナル本棚。屋根の形をした木の本棚" width="480" height="640" loading="lazy" decoding="async" /></figure>
       </div>
@@ -75,8 +74,8 @@ const marche = upcoming('event').filter((e) => /ぶっくす|マルシェ/.test(
 
     <section class="block zone-card zone-card--green" aria-labelledby="point">
       <h2 id="point"><Icon name="heart" /> ポイントでつながる2階</h2>
-      <p>ぐーぐーで本をご購入いただければ1冊1ポイント。ぐーぐーポイント5つで、2階のぐーぐー子ども文庫の大人1人1回のご利用が無料になります。ポイントカードは現在整備中につき仮のものですが、ぐーぐーぶっくすやイベント時など、スタッフにお声がけください。</p>
-      <p class="small">ただ、マルシェなどの出店ブースやぐーぐーぶっくすに来ただけではポイントはつけられません（<a href="/20251110/post40599/">ポイント制度のお知らせ</a>）。</p>
+      <p set:html={inline(page.point.text)} />
+      {page.point.note && <p class="small" set:html={inline(page.point.note)} />}
       <a href="/bunko/" class="btn btn--green">2階の子ども文庫へ</a>
     </section>
 

@@ -4,7 +4,7 @@
  * 演出③：2階の窓から、画面に入った時に1回だけ顔を出す（全身イラストの上半分が見え、体は窓枠に隠れる）
  */
 import Character from './Character.astro';
-import { site } from '../lib/site';
+import { site, bunkoHours } from '../lib/site';
 import { daysAhead, timeRange } from '../lib/events';
 const today = daysAhead(1)[0];
 const books = today.books[0];
@@ -24,7 +24,7 @@ const bunko = today.bunko[0];
     <span class="floor__no">2F</span>
     <span class="floor__name">ぐーぐー子ども文庫</span>
     <span class="floor__desc">子ども優先の、親子のための小さな図書館</span>
-    <span class="floor__time num">{site.bunko.openDays} {site.bunko.openHours}</span>
+    <span class="floor__time num">{bunkoHours.text}</span>
     <span class:list={['floor__today', { on: !!bunko }]}>きょう：{bunko ? `${timeRange(bunko)} ひらいてます` : 'おやすみ'}</span>
   </a>
 

@@ -4,7 +4,7 @@ import PageHeader from '../components/PageHeader.astro';
 import Icon from '../components/Icon.astro';
 import MapEmbed from '../components/MapEmbed.astro';
 import AddressText from '../components/AddressText.astro';
-import { site, telHref } from '../lib/site';
+import { site, telHref, bunkoHours } from '../lib/site';
 ---
 <BaseLayout
   title="アクセス｜吉祥寺駅から徒歩5分ほど・ぐーぐーさん家"
@@ -15,7 +15,7 @@ import { site, telHref } from '../lib/site';
   <PageHeader title="アクセス" doodle="wave" />
   <div class="wrap access">
     <div class="floors">
-      <a href="/bunko/" class="fl fl--2"><b>2F</b><span>{site.house.floor2.name}</span><small>{site.house.floor2.note}</small></a>
+      <a href="/bunko/" class="fl fl--2"><b>2F</b><span>{site.house.floor2.name}</span><small>{bunkoHours.short}開庫</small></a>
       <a href="/books/" class="fl fl--1"><b>1F</b><span>{site.house.floor1.name}</span><small>{site.house.floor1.note}</small></a>
     </div>
     <dl class="nap">

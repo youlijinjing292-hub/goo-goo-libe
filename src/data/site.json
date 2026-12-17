@@ -37,25 +37,22 @@
     },
     "floor2": {
       "name": "ぐーぐー子ども文庫",
-      "label": "2階",
-      "note": "基本毎週水・日の13:00～19:00開庫"
+      "label": "2階"
     },
     "bicycle": "駐輪場はありません。自転車をご利用の方は、近隣の駐輪場をご利用ください。",
     "bicycleUrl": "https://manqoo.jp/public/?station=0013"
   },
   "bunko": {
-    "openDays": "基本毎週 水曜日と日曜日",
-    "openHours": "13:00～19:00",
-    "openingHours": [
-      {
-        "days": [
-          "Wednesday",
-          "Sunday"
-        ],
-        "opens": "13:00",
-        "closes": "19:00"
-      }
-    ],
+    "_comment": "開庫日時は schedule の1か所だけに書く。トップ・文庫ページ・アクセス・カレンダー・検索結果の説明文・Google向けの営業時間（構造化データ）はすべてここから自動で作る。",
+    "schedule": {
+      "prefix": "基本毎週",
+      "days": [
+        "Wednesday",
+        "Sunday"
+      ],
+      "opens": "13:00",
+      "closes": "19:00"
+    },
     "feeAdult": "大人：お一人500円",
     "feeChild": "子ども：無料",
     "feeNote": "大人1人に対して子ども3人まで",
